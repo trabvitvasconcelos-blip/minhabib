@@ -369,4 +369,390 @@
 
     .spotlight {
       border: 1px solid rgba(91, 62, 140, 0.25);
-      background: linear-gradient(180deg, var(--purple-soft), #faf8
+      background: linear-gradient(180deg, var(--purple-soft), #faf8fe);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .status {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0.4rem 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>BiblioFólio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="./index.html" aria-current="page">Radar</a>
+        <a href="./pages/catalogo.html">Catálogo</a>
+        <a href="./pages/desejos.html">Desejos</a>
+        <a href="./pages/lidos-no-ano.html">Lidos no ano</a>
+        <a href="./pages/resenhas.html">Resenhas</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm" href="./pages/backup.html">Acessar acervo</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pill">✦ Pensamento estruturado para leitores</div>
+      <h1 id="hero-title">
+        Organize suas leituras.
+        <em>Amplie seu conhecimento.</em>
+      </h1>
+      <p>
+        Radar editorial com curadoria de notícias, atalhos para o PublishNews e lançamentos do Instagram,
+        integrado ao seu catálogo físico, digital, resenhas e backup local.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#radar-fontes">Explorar o Radar →</a>
+        <a class="btn" href="#catalogo-rapido">Conhecer o catálogo</a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sec-destaques">
+      <div class="panel-head">
+        <h2 id="sec-destaques">Destaques de notícias</h2>
+        <span class="badge badge-green">Curadoria editorial</span>
+      </div>
+      <div id="highlights-grid" class="highlights-grid"></div>
+    </section>
+
+    <div class="main-grid">
+      <div>
+        <section id="radar-fontes" class="panel" aria-labelledby="sec-fontes">
+          <div class="panel-head">
+            <h2 id="sec-fontes">Indexação de portais &amp; buscas</h2>
+            <span class="badge badge-purple">Mercado &amp; livros</span>
+          </div>
+
+          <form id="radar-search-form" class="toolbar">
+            <input
+              id="radar-query"
+              type="text"
+              placeholder="Buscar lançamentos, editoras, prêmios ou adaptações..."
+            />
+            <button class="btn btn-primary btn-sm" type="submit">Google Notícias</button>
+            <button id="btn-google-web" class="btn btn-sm" type="button">Pesquisa Web</button>
+          </form>
+
+          <article class="source-card">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <strong>PublishNews</strong>
+              <span class="badge badge-green">Portal de mercado</span>
+            </div>
+            <p class="status">
+              Listas, tiragens, movimentações de editoras e colunas. Portais de notícias costumam bloquear
+              <code>iframe</code>, então este bloco prioriza acesso direto e feed curado.
+            </p>
+            <div style="margin-top:0.65rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="https://www.publishnews.com.br/" target="_blank" rel="noopener noreferrer">
+                Abrir PublishNews
+              </a>
+            </div>
+          </article>
+
+          <article class="source-card ig">
+            <div style="display:flex; justify-content:space-between; gap:0.5rem; flex-wrap:wrap;">
+              <strong>Instagram — Lançamentos Literários</strong>
+              <span class="badge badge-purple">Social / Tópico</span>
+            </div>
+            <p class="status">
+              Páginas de tópicos do Instagram não carregam em <code>iframe</code> simples. Use o link direto
+              abaixo ou cole embeds oficiais de posts específicos na sua curadoria.
+            </p>
+            <div style="margin-top:0.65rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a class="btn btn-purple btn-sm" href="https://www.instagram.com/popular/lan%C3%A7amentos-liter%C3%A1rios/" target="_blank" rel="noopener noreferrer">
+                Abrir no Instagram
+              </a>
+            </div>
+          </article>
+
+          <div class="toolbar" style="margin-top:1rem;">
+            <span class="badge badge-gray">Feed curado</span>
+            <button type="button" class="filter-pill active" data-cat="todos">Todos</button>
+            <button type="button" class="filter-pill" data-cat="mercado">Mercado</button>
+            <button type="button" class="filter-pill" data-cat="lancamentos">Lançamentos</button>
+            <button type="button" class="filter-pill" data-cat="resenhas">Resenhas</button>
+          </div>
+          <div id="radar-feed"></div>
+        </section>
+
+        <section id="catalogo-rapido" class="panel" aria-labelledby="sec-catalogo">
+          <div class="panel-head">
+            <h2 id="sec-catalogo">Catálogo &amp; Backup rápido</h2>
+            <span class="badge badge-green">JSON / CSV</span>
+          </div>
+
+          <div class="toolbar">
+            <input id="search-input" type="search" placeholder="Filtrar livros por título, autor, ISBN ou estante..." />
+            <button id="export-json" class="btn btn-sm" type="button">Exportar JSON</button>
+            <button id="export-csv" class="btn btn-sm" type="button">Exportar CSV</button>
+            <label class="btn btn-sm">
+              Importar
+              <input id="import-file" type="file" accept=".json,.csv" hidden />
+            </label>
+          </div>
+          <p id="catalog-status" class="status" role="status"></p>
+          <div id="books-grid" class="highlights-grid" style="margin-top:0.85rem;"></div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel" aria-labelledby="sec-destaque-semana">
+          <div id="spotlight-box" class="spotlight">
+            <span class="badge badge-purple">Destaque da semana</span>
+            <h3 class="font-serif-editorial" style="margin:0.5rem 0 0.25rem; font-size:1.2rem;">
+              Radar de Lançamentos &amp; Bastidores
+            </h3>
+            <p class="status">
+              Combine notas do PublishNews com referências visuais do Instagram para decidir sua próxima compra.
+            </p>
+          </div>
+
+          <h2 id="sec-destaque-semana" class="font-serif-editorial" style="font-size:1.15rem; margin:0 0 0.4rem;">
+            Sortear próxima leitura
+          </h2>
+          <p class="status">Puxa um título da sua lista de desejos ou do acervo local.</p>
+          <div class="toolbar" style="margin-top:0.7rem;">
+            <button id="btn-draw-book" class="btn btn-primary btn-sm" type="button">Sortear livro</button>
+            <a id="draw-book-link" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              Buscar resenha
+            </a>
+          </div>
+          <p id="draw-result" class="status"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="sec-embed-fallback">
+          <div class="panel-head">
+            <h2 id="sec-embed-fallback" style="font-size:1.15rem;">Bloco de Embeds</h2>
+            <span class="badge badge-gray">Fallback seguro</span>
+          </div>
+          <div id="embed-host" class="fallback-box">
+            Nenhum embed fixado ainda. Quando quiser exibir um post específico do Instagram ou vídeo de resenha,
+            adicione-o em <code>data/radar.json</code>.
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module">
+    const FALLBACK_RADAR = {
+      spotlight: {
+        title: 'Radar de Lançamentos & Bastidores',
+        hook: 'Acompanhe o mercado no PublishNews e salve capas de interesse no Instagram.'
+      },
+      items: [
+        {
+          category: 'mercado',
+          source: 'PublishNews',
+          publishedAt: 'Atualizado',
+          title: 'Acompanhar listas, tiragens e novidades do mercado editorial',
+          note: 'Consulte o portal para notas diárias, colunas e movimentos de editoras.',
+          url: 'https://www.publishnews.com.br/'
+        },
+        {
+          category: 'lancamentos',
+          source: 'Instagram',
+          publishedAt: 'Tópico',
+          title: 'Lançamentos literários em destaque no Instagram',
+          note: 'Veja divulgações, capas e reações da comunidade leitora.',
+          url: 'https://www.instagram.com/popular/lan%C3%A7amentos-liter%C3%A1rios/'
+        },
+        {
+          category: 'resenhas',
+          source: 'Google Notícias',
+          publishedAt: 'Pesquisa',
+          title: 'Cobertura recente sobre livros, feiras e adaptações',
+          note: 'Abre uma busca filtrada em português no Google Notícias.',
+          url: 'https://news.google.com/search?q=livros%20lancamentos%20resenhas&hl=pt-BR&gl=BR&ceid=BR:pt-419'
+        }
+      ]
+    };
+
+    const FALLBACK_BOOKS = [
+      { title: 'Exemplo: Edição Anotada', author: 'Autor(a)', format: 'Físico', status: 'Não lido', bucket: 'Acervo', location: 'Estante A', isbn: '-' },
+      { title: 'Exemplo: Próxima Aquisição', author: 'Autor(a)', format: 'E-book', status: 'Desejo', bucket: 'Desejos', location: 'Kindle', isbn: '-' }
+    ];
+
+    const esc = (v = '') => String(v)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+    const buildNewsUrl = (q) =>
+      `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+    const buildWebUrl = (q) =>
+      `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+
+    async function loadJsonSafe(url, fallback) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return fallback;
+        return await res.json();
+      } catch {
+        return fallback;
+      }
+    }
+
+    const radarData = await loadJsonSafe('./data/radar.json', FALLBACK_RADAR);
+    const booksRaw = await loadJsonSafe('./data/books.json', FALLBACK_BOOKS);
+    let books = Array.isArray(booksRaw) ? booksRaw : (booksRaw.books || FALLBACK_BOOKS);
+    const radarItems = Array.isArray(radarData.items) ? radarData.items : FALLBACK_RADAR.items;
+    let activeCat = 'todos';
+
+    // Destaques
+    const highlightsGrid = document.getElementById('highlights-grid');
+    highlightsGrid.innerHTML = radarItems.slice(0, 3).map((item) => `
+      <article class="card">
+        <div>
+          <span class="badge ${item.category === 'lancamentos' ? 'badge-purple' : 'badge-green'}">${esc(item.source || item.category)}</span>
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.note || '')}</p>
+        </div>
+        <div>
+          <a class="btn btn-sm" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Abrir fonte →</a>
+        </div>
+      </article>
+    `).join('');
+
+    // Spotlight
+    if (radarData.spotlight) {
+      document.getElementById('spotlight-box').innerHTML = `
+        <span class="badge badge-purple">Destaque da semana</span>
+        <h3 class="font-serif-editorial" style="margin:0.5rem 0 0.25rem; font-size:1.2rem;">${esc(radarData.spotlight.title)}</h3>
+        <p class="status">${esc(radarData.spotlight.hook || '')}</p>
+      `;
+    }
+
+    // Feed filtrável
+    const feedEl = document.getElementById('radar-feed');
+    function renderFeed() {
+      const list = activeCat === 'todos' ? radarItems : radarItems.filter((i) => i.category === activeCat);
+      feedEl.innerHTML = list.map((item) => `
+        <article class="feed-item">
+          <div class="feed-meta">${esc(item.source || 'Radar')} · ${esc(item.category || 'geral')}</div>
+          <strong><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;">${esc(item.title)}</a></strong>
+          <p class="status">${esc(item.note || '')}</p>
+        </article>
+      `).join('');
+    }
+    renderFeed();
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.toggle('active', b === btn));
+        renderFeed();
+      });
+    });
+
+    // Busca Google
+    const queryInput = document.getElementById('radar-query');
+    document.getElementById('radar-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = queryInput.value.trim() || 'livros lançamentos editoras';
+      window.open(buildNewsUrl(q), '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('btn-google-web').addEventListener('click', () => {
+      const q = queryInput.value.trim() || 'publishnews lançamentos literários';
+      window.open(buildWebUrl(q), '_blank', 'noopener,noreferrer');
+    });
+
+    // Catálogo & Backup
+    const searchInput = document.getElementById('search-input');
+    const booksGrid = document.getElementById('books-grid');
+    const catalogStatus = document.getElementById('catalog-status');
+
+    function renderBooks() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = books.filter((b) =>
+        !q || [b.title, b.author, b.isbn, b.location, b.format].some((v) => String(v || '').toLowerCase().includes(q))
+      );
+      catalogStatus.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
+      booksGrid.innerHTML = filtered.slice(0, 6).map((b) => `
+        <article class="card">
+          <div>
+            <span class="badge badge-green">${esc(b.format || 'Livro')}</span>
+            <span class="badge badge-gray">${esc(b.status || '')}</span>
+            <h3>${esc(b.title)}</h3>
+            <p>${esc(b.author || '')}</p>
+          </div>
+          <p class="status">Local: ${esc(b.location || '-')}</p>
+        </article>
+      `).join('');
+    }
+    renderBooks();
+    searchInput.addEventListener('input', renderBooks);
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('export-json').addEventListener('click', () => {
+      downloadFile('biblioteca-backup.json', JSON.stringify(books, null, 2), 'application/json');
+    });
+
+    document.getElementById('export-csv').addEventListener('click', () => {
+      const headers = ['title', 'author', 'format', 'status', 'bucket', 'location', 'isbn'];
+      const rows = books.map((b) => headers.map((h) => `"${String(b[h] ?? '').replaceAll('"', '""')}"`).join(','));
+      downloadFile('biblioteca-backup.csv', [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+    });
+
+    document.getElementById('import-file').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      try {
+        if (file.name.endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          books = Array.isArray(parsed) ? parsed : (parsed.books || []);
+        } else {
+          const [headerLine, ...lines] = text.split(/\r?\n/).filter(Boolean);
+          const cols = headerLine.split(',').map((c) => c.replaceAll('"', '').trim());
+          books = lines.map((line) => {
+            const vals = line.split(',').map((v) => v.replaceAll('"', '').trim());
+            return Object.fromEntries(cols.map((c, idx) => [c, vals[idx] ?? '']));
+          });
+        }
+        renderBooks();
+        catalogStatus.textContent = `Importado "${file.name}" (${books.length} livro(s)).`;
+      } catch (err) {
+        catalogStatus.textContent = `Erro ao importar: ${err.message}`;
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    // Sorteio
+    document.getElementById('btn-draw-book').addEventListener('click', () => {
+      const wishes = books.filter((b) => String(b.bucket || b.status).toLowerCase().includes('desej'));
+      const pool = wishes.length ? wishes : books;
+      if (!pool.length) return;
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById('draw-result').innerHTML =
+        `<strong>${esc(picked.title)}</strong> — ${esc(picked.author || '')}`;
+      const link = document.getElementById('draw-book-link');
+      link.href = buildWebUrl(`${picked.title} ${picked.author || ''} resenha`);
+      link.hidden = false;
+    });
+  </script>
+</body>
+</html>
