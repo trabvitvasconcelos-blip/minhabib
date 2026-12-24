@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biblioteca Pessoal — Radar Literário</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    header, section { margin-bottom: 2rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+    input[type="search"] { flex: 1; min-width: 220px; padding: 0.5rem 0.75rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
+    .badge { display: inline-block; font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #eee; margin-right: 0.25rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Biblioteca Pessoal</h1>
+    <p>Radar literário, busca rápida e backup local em JSON/CSV.</p>
+    <nav class="toolbar" aria-label="Acessos externos">
+      <a href="https://www.skoob.com.br/" target="_blank" rel="noopener noreferrer">Abrir Skoob</a>
+      <a href="https://ler.amazon.com.br/" target="_blank" rel="noopener noreferrer">Abrir Kindle Cloud Reader</a>
+    </nav>
+  </header>
 
+  <section>
+    <h2>Catálogo &amp; Backup</h2>
+    <div class="toolbar">
+      <input id="search-input" type="search" placeholder="Buscar por título, autor, ISBN ou tag..." />
+      <button id="export-json" type="button">Exportar JSON</button>
+      <button id="export-csv" type="button">Exportar CSV</button>
+      <label>
+        Importar JSON/CSV
+        <input id="import-file" type="file" accept=".json,.csv" />
+      </label>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="books-list" class="grid"></div>
+  </section>
+
+  <script type="module">
+    import {
+      loadInitialBooks,
+      filterBooks,
+      exportJSON,
+      exportCSV,
+      importBooksFile
+    } from './js/io.js';
+
+    const listEl = document.getElementById('books-list');
+    const statusEl = document.getElementById('status');
+    const searchEl = document.getElementById('search-input');
+
+    let books = await loadInitialBooks('./data/books.json');
+
+    function render() {
+      const filtered = filterBooks(books, searchEl.value);
+      statusEl.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
+
+      listEl.innerHTML = filtered.map((b) => `
+        <article class="card">
+          <h3>${escapeHtml(b.title)}</h3>
+          <p><strong>Autor:</strong> ${escapeHtml(b.author)}</p>
+          <p>
+            <span class="badge">${escapeHtml(b.format)}</span>
+            <span class="badge">${escapeHtml(b.status)}</span>
+            <span class="badge">${escapeHtml(b.bucket)}</span>
+          </p>
+          <p><small>Local: ${escapeHtml(b.location || '-')} · ISBN: ${escapeHtml(b.isbn || '-')}</small></p>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(value = '') {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    }
+
+    searchEl.addEventListener('input', render);
+
+    document.getElementById('export-json').addEventListener('click', () => {
+      exportJSON(books);
+    });
+
+    document.getElementById('export-csv').addEventListener('click', () => {
+      exportCSV(books);
+    });
+
+    document.getElementById('import-file').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        books = await importBooksFile(file);
+        render();
+        statusEl.textContent = `Importado "${file.name}" (${books.length} livro(s)).`;
+      } catch (err) {
+        statusEl.textContent = `Erro ao importar: ${err.message}`;
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
