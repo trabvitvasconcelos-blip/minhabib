@@ -3,435 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Biblioteca Pessoal — Radar Literário</title>
+  <title>BiblioFólio — Radar Literário &amp; Biblioteca Pessoal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #faf9f6;
-      --surface: #ffffff;
-      --ink: #1e1d1b;
-      --muted: #5c5852;
-      --border: #e2ddd5;
-      --accent: #2b4c7e;
-      --accent-soft: #eef3fa;
-      --radius: 10px;
+      /* Estilo BiblioFólio + paleta bege, cinza, verde e roxo */
+      --bg-canvas: #f5f6f2;
+      --bg-beige: #f3efe6;
+      --surface: #fcfbf8;
+      --surface-soft: #f7f5ef;
+      --border-gray: #dcd9d0;
+      --border-soft: #e6e3da;
+      --ink-forest: #1c2f23;
+      --ink-green: #2c4a39;
+      --ink-muted: #5c5e5b;
+      --green-btn: #355443;
+      --green-btn-hover: #274032;
+      --green-soft: #e7efe9;
+      --purple: #5b3e8c;
+      --purple-soft: #efeaf8;
+      --radius-pill: 999px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-cta: 0 10px 24px -12px rgba(28, 47, 35, 0.35);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink-forest);
+      background:
+        radial-gradient(circle at 82% 18%, rgba(164, 193, 168, 0.34), transparent 44%),
+        radial-gradient(circle at 12% 75%, rgba(181, 164, 214, 0.14), transparent 42%),
+        linear-gradient(180deg, #f6f7f3 0%, var(--bg-beige) 100%);
+      min-height: 100vh;
       line-height: 1.55;
     }
 
+    .font-serif-editorial {
+      font-family: "Fraunces", Georgia, serif;
+    }
+
     .container {
-      max-width: 1080px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 2rem 1.25rem 3.5rem;
+      padding: 0 1.25rem 4rem;
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 2rem;
+    /* Topbar no estilo BiblioFólio */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: rgba(246, 247, 243, 0.85);
+      border-bottom: 1px solid rgba(220, 217, 208, 0.7);
     }
 
-    h1 { margin: 0 0 0.25rem; font-size: 1.85rem; }
-    h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
-    h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
-
-    .subtitle { margin: 0; color: var(--muted); }
-
-    .nav-links, .toolbar {
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
       align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    a.btn, button, .file-btn {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.5rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      gap: 0.6rem;
       text-decoration: none;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    a.btn.primary, button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    a.btn.active, button.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      color: var(--ink-green);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
       font-weight: 600;
     }
 
-    .file-btn input[type="file"] { display: none; }
-
-    input[type="search"], input[type="text"] {
-      flex: 1;
-      min-width: 220px;
-      padding: 0.55rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--ink);
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #68946e, var(--green-btn));
+      display: grid;
+      place-items: center;
+      color: #fff;
       font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(53, 84, 67, 0.25);
     }
 
-    section {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--ink-forest);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-gray);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem;
-      margin-bottom: 1.75rem;
+      color: var(--ink-forest);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .radar-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 1.25rem;
-      margin-top: 1rem;
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--green-btn);
+      border-color: var(--green-btn);
+      color: #f6f8f6;
+      box-shadow: var(--shadow-cta);
     }
 
-    @media (max-width: 820px) {
-      .radar-grid { grid-template-columns: 1fr; }
+    .btn-primary:hover { background: var(--green-btn-hover); }
+
+    .btn-purple {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
     }
 
-    .radar-fallback {
-      border: 1px dashed var(--border);
+    .btn-sm {
+      padding: 0.42rem 0.8rem;
+      font-size: 0.84rem;
       border-radius: 8px;
-      padding: 1rem;
-      background: var(--bg);
     }
 
-    .spotlight-box {
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 0.9rem 1rem;
-      background: var(--accent-soft);
-      margin-bottom: 1rem;
+    /* Hero central */
+    .hero {
+      text-align: center;
+      padding: 3.4rem 0 2.6rem;
     }
 
-    .feed-list {
-      display: grid;
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-gray);
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero h1 {
+      margin: 0 auto 1rem;
+      max-width: 780px;
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.35rem, 5.4vw, 4.15rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: var(--ink-forest);
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      font-weight: 400;
+      color: #3f634d;
+    }
+
+    .hero p {
+      margin: 0 auto 1.85rem;
+      max-width: 640px;
+      color: var(--ink-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    /* Painéis e seções */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border-gray);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 0.75rem;
-      margin-top: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.1rem;
     }
 
-    .feed-item {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.85rem 1rem;
-    }
-
-    .feed-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 1rem;
-      margin-top: 0.75rem;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-      background: var(--surface);
+    .panel-head h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
     }
 
     .badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
       font-size: 0.78rem;
-      padding: 0.15rem 0.5rem;
-      border-radius: 999px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      margin-right: 0.25rem;
+      font-weight: 600;
+    }
+
+    .badge-green { background: var(--green-soft); color: var(--green-btn); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: #eceae3; color: var(--ink-muted); }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card h3 {
+      margin: 0.35rem 0 0.25rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.12rem;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    input[type="search"],
+    input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-gray);
+      background: #fff;
+      color: var(--ink-forest);
+      font-size: 0.94rem;
+    }
+
+    .source-card {
+      border: 1px solid var(--border-gray);
+      border-left: 4px solid var(--green-btn);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      background: #fff;
+      margin-bottom: 0.85rem;
+    }
+
+    .source-card.ig { border-left-color: var(--purple); }
+
+    .fallback-box {
+      border: 1px dashed var(--border-gray);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .filter-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-gray);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .feed-item {
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      background: #fff;
+      margin-bottom: 0.7rem;
+    }
+
+    .feed-meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
       margin-bottom: 0.25rem;
     }
 
-    .status { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0 0; }
-    .muted { color: var(--muted); font-size: 0.92rem; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Biblioteca Pessoal</h1>
-        <p class="subtitle">Radar literário, catálogo local e backup em JSON/CSV.</p>
-      </div>
-      <nav class="nav-links" aria-label="Acessos externos">
-        <a class="btn" href="https://www.skoob.com.br/" target="_blank" rel="noopener noreferrer">Skoob</a>
-        <a class="btn" href="https://ler.amazon.com.br/" target="_blank" rel="noopener noreferrer">Kindle Cloud Reader</a>
-      </nav>
-    </header>
-
-    <!-- RADAR LITERÁRIO -->
-    <section id="radar-literario" aria-labelledby="radar-title">
-      <h2 id="radar-title">Radar Literário</h2>
-      <p class="muted">
-        Lançamentos, bastidores do mercado editorial e atalhos para pesquisar no Google.
-      </p>
-
-      <form id="radar-search-form" class="toolbar">
-        <input
-          id="radar-query"
-          type="text"
-          value="livros lançamentos mercado editorial"
-          placeholder="Tema para pesquisar (ex.: prêmio jabuti, ficção científica, editoras)..."
-        />
-        <button class="primary" type="submit">Google Notícias</button>
-        <button id="btn-google-web" type="button">Pesquisa Google</button>
-      </form>
-
-      <div class="radar-grid">
-        <div>
-          <div id="radar-embed-host"></div>
-
-          <div class="toolbar" style="margin-top: 1rem;">
-            <span class="muted">Feed curado:</span>
-            <button type="button" class="filter-cat active" data-cat="todos">Todos</button>
-            <button type="button" class="filter-cat" data-cat="lancamentos">Lançamentos</button>
-            <button type="button" class="filter-cat" data-cat="mercado">Mercado</button>
-            <button type="button" class="filter-cat" data-cat="resenhas">Resenhas</button>
-          </div>
-          <div id="radar-feed" class="feed-list"></div>
-        </div>
-
-        <aside>
-          <div id="radar-spotlight" class="spotlight-box">
-            <p class="muted">Carregando destaque da semana...</p>
-          </div>
-
-          <div class="card">
-            <h3>Sortear próxima leitura</h3>
-            <p class="muted">Puxa um título da sua lista de desejos (ou do acervo) para destravar a fila.</p>
-            <div class="toolbar">
-              <button id="btn-draw-book" class="primary" type="button">Sortear livro</button>
-              <a id="draw-book-search" class="btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                Pesquisar no Google
-              </a>
-            </div>
-            <div id="draw-result" class="status"></div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- CATÁLOGO & BACKUP -->
-    <section id="catalogo" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Catálogo &amp; Backup</h2>
-      <div class="toolbar">
-        <input id="search-input" type="search" placeholder="Buscar por título, autor, ISBN ou tag..." />
-        <button id="export-json" type="button">Exportar JSON</button>
-        <button id="export-csv" type="button">Exportar CSV</button>
-        <label class="file-btn">
-          Importar JSON/CSV
-          <input id="import-file" type="file" accept=".json,.csv" />
-        </label>
-      </div>
-      <p id="status" class="status" role="status"></p>
-      <div id="books-list" class="grid"></div>
-    </section>
-  </div>
-
-  <script type="module">
-    import {
-      loadInitialBooks,
-      filterBooks,
-      exportJSON,
-      exportCSV,
-      importBooksFile
-    } from './js/io.js';
-
-    import {
-      loadRadar,
-      buildGoogleNewsUrl,
-      buildGoogleSearchUrl,
-      mountIframeWithFallback,
-      pickRandomWishOrBook
-    } from './js/radar.js';
-
-    const listEl = document.getElementById('books-list');
-    const statusEl = document.getElementById('status');
-    const searchEl = document.getElementById('search-input');
-
-    const radarForm = document.getElementById('radar-search-form');
-    const radarQueryEl = document.getElementById('radar-query');
-    const btnGoogleWeb = document.getElementById('btn-google-web');
-    const embedHost = document.getElementById('radar-embed-host');
-    const feedEl = document.getElementById('radar-feed');
-    const spotlightEl = document.getElementById('radar-spotlight');
-
-    const btnDraw = document.getElementById('btn-draw-book');
-    const drawSearchLink = document.getElementById('draw-book-search');
-    const drawResultEl = document.getElementById('draw-result');
-
-    let books = [];
-    let radarItems = [];
-    let activeCategory = 'todos';
-
-    function escapeHtml(value = '') {
-      return String(value)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
-    }
-
-    function renderBooks() {
-      const filtered = filterBooks(books, searchEl.value);
-      statusEl.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
-
-      listEl.innerHTML = filtered.map((b) => `
-        <article class="card">
-          <h3>${escapeHtml(b.title)}</h3>
-          <p class="muted"><strong>Autor:</strong> ${escapeHtml(b.author)}</p>
-          <div>
-            <span class="badge">${escapeHtml(b.format || '-')}</span>
-            <span class="badge">${escapeHtml(b.status || '-')}</span>
-            <span class="badge">${escapeHtml(b.bucket || '-')}</span>
-          </div>
-          <p class="status">Local: ${escapeHtml(b.location || '-')} · ISBN: ${escapeHtml(b.isbn || '-')}</p>
-        </article>
-      `).join('');
-    }
-
-    function renderRadarFeed() {
-      const items = activeCategory === 'todos'
-        ? radarItems
-        : radarItems.filter((item) => item.category === activeCategory);
-
-      if (!items.length) {
-        feedEl.innerHTML = '<p class="muted">Nenhum item nessa categoria.</p>';
-        return;
-      }
-
-      feedEl.innerHTML = items.map((item) => `
-        <article class="feed-item">
-          <div class="feed-meta">
-            ${escapeHtml(item.source || 'Radar')} · ${escapeHtml(item.category || 'geral')} · ${escapeHtml(item.publishedAt || '')}
-          </div>
-          <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
-          <p class="muted">${escapeHtml(item.note || '')}</p>
-        </article>
-      `).join('');
-    }
-
-    function renderSpotlight(radarData) {
-      const sp = radarData?.spotlight;
-      if (!sp) {
-        spotlightEl.innerHTML = '<p class="muted">Sem destaque configurado em data/radar.json.</p>';
-        return;
-      }
-      const refBook = books.find((b) => b.id === sp.bookRefId);
-      spotlightEl.innerHTML = `
-        <div class="feed-meta">Destaque da semana</div>
-        <h3>${escapeHtml(sp.title)}</h3>
-        <p class="muted">${escapeHtml(sp.hook || '')}</p>
-        ${refBook ? `<p class="status">Livro conectado: <strong>${escapeHtml(refBook.title)}</strong> (${escapeHtml(refBook.author)})</p>` : ''}
-      `;
-    }
-
-    // Eventos do Radar
-    radarForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const q = radarQueryEl.value.trim();
-      if (!q) return;
-      window.open(buildGoogleNewsUrl(q), '_blank', 'noopener,noreferrer');
-    });
-
-    btnGoogleWeb.addEventListener('click', () => {
-      const q = radarQueryEl.value.trim();
-      if (!q) return;
-      window.open(buildGoogleSearchUrl(q), '_blank', 'noopener,noreferrer');
-    });
-
-    document.querySelectorAll('.filter-cat').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.cat;
-        document.querySelectorAll('.filter-cat').forEach((b) => b.classList.toggle('active', b === btn));
-        renderRadarFeed();
-      });
-    });
-
-    btnDraw.addEventListener('click', () => {
-      const picked = pickRandomWishOrBook(books);
-      if (!picked) {
-        drawResultEl.textContent = 'Nenhum livro disponível para sorteio.';
-        drawSearchLink.hidden = true;
-        return;
-      }
-      drawResultEl.innerHTML = `<strong>${escapeHtml(picked.title)}</strong> — ${escapeHtml(picked.author)} <em>(${escapeHtml(picked.bucket)})</em>`;
-      drawSearchLink.href = buildGoogleSearchUrl(`${picked.title} ${picked.author} resenha`);
-      drawSearchLink.hidden = false;
-    });
-
-    // Eventos do Catálogo & Backup
-    searchEl.addEventListener('input', renderBooks);
-    document.getElementById('export-json').addEventListener('click', () => exportJSON(books));
-    document.getElementById('export-csv').addEventListener('click', () => exportCSV(books));
-
-    document.getElementById('import-file').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        books = await importBooksFile(file);
-        renderBooks();
-        statusEl.textContent = `Importado "${file.name}" (${books.length} livro(s)).`;
-      } catch (err) {
-        statusEl.textContent = `Erro ao importar: ${err.message}`;
-      } finally {
-        e.target.value = '';
-      }
-    });
-
-    // Inicialização
-    try {
-      books = await loadInitialBooks('./data/books.json');
-    } catch (err) {
-      statusEl.textContent = `Erro ao carregar catálogo: ${err.message}`;
-    }
-    renderBooks();
-
-    try {
-      const radarData = await loadRadar('./data/radar.json');
-      radarItems = Array.isArray(radarData.items) ? radarData.items : [];
-      renderSpotlight(radarData);
-      renderRadarFeed();
-
-      const firstEmbed = radarData.embeds?.[0];
-      if (firstEmbed) {
-        mountIframeWithFallback(embedHost, firstEmbed);
-      }
-    } catch (err) {
-      embedHost.innerHTML = `<div class="radar-fallback"><p>Não foi possível carregar <code>data/radar.json</code>: ${escapeHtml(err.message)}</p></div>`;
-    }
-  </script>
-</body>
-</html>
+    .spotlight {
+      border: 1px solid rgba(91, 62, 140, 0.25);
+      background: linear-gradient(180deg, var(--purple-soft), #faf8
