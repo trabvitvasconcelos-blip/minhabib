@@ -1,1 +1,35 @@
-
+[
+  {
+    "id": "bk-001",
+    "title": "Dom Casmurro",
+    "author": "Machado de Assis",
+    "format": "físico",
+    "bucket": "acervo",
+    "status": "lido",
+    "location": "Estante A - Prateleira 2",
+    "isbn": "9788535910663",
+    "tags": ["clássico", "brasileiro"]
+  },
+  {
+    "id": "bk-002",
+    "title": "Hábitos Atômicos",
+    "author": "James Clear",
+    "format": "e-book",
+    "bucket": "acervo",
+    "status": "em_andamento",
+    "location": "Kindle",
+    "isbn": "9788550807566",
+    "tags": ["não-ficção", "produtividade"]
+  },
+  {
+    "id": "bk-003",
+    "title": "Piranesi",
+    "author": "Susanna Clarke",
+    "format": "físico",
+    "bucket": "desejos",
+    "status": "nao_lido",
+    "location": "Prioridade alta",
+    "isbn": "9788551006487",
+    "tags": ["fantasia"]
+  }
+]
