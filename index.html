@@ -5,39 +5,260 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Biblioteca Pessoal — Radar Literário</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
-    header, section { margin-bottom: 2rem; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
-    input[type="search"] { flex: 1; min-width: 220px; padding: 0.5rem 0.75rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; }
-    .badge { display: inline-block; font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 999px; background: #eee; margin-right: 0.25rem; }
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #1e1d1b;
+      --muted: #5c5852;
+      --border: #e2ddd5;
+      --accent: #2b4c7e;
+      --accent-soft: #eef3fa;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    h1 { margin: 0 0 0.25rem; font-size: 1.85rem; }
+    h2 { margin: 0 0 0.5rem; font-size: 1.3rem; }
+    h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+
+    .subtitle { margin: 0; color: var(--muted); }
+
+    .nav-links, .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+
+    a.btn, button, .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    a.btn.primary, button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    a.btn.active, button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .file-btn input[type="file"] { display: none; }
+
+    input[type="search"], input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .radar-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .radar-grid { grid-template-columns: 1fr; }
+    }
+
+    .radar-fallback {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--bg);
+    }
+
+    .spotlight-box {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      background: var(--accent-soft);
+      margin-bottom: 1rem;
+    }
+
+    .feed-list {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .feed-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .feed-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--surface);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .status { color: var(--muted); font-size: 0.9rem; margin: 0.5rem 0 0; }
+    .muted { color: var(--muted); font-size: 0.92rem; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Biblioteca Pessoal</h1>
-    <p>Radar literário, busca rápida e backup local em JSON/CSV.</p>
-    <nav class="toolbar" aria-label="Acessos externos">
-      <a href="https://www.skoob.com.br/" target="_blank" rel="noopener noreferrer">Abrir Skoob</a>
-      <a href="https://ler.amazon.com.br/" target="_blank" rel="noopener noreferrer">Abrir Kindle Cloud Reader</a>
-    </nav>
-  </header>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Biblioteca Pessoal</h1>
+        <p class="subtitle">Radar literário, catálogo local e backup em JSON/CSV.</p>
+      </div>
+      <nav class="nav-links" aria-label="Acessos externos">
+        <a class="btn" href="https://www.skoob.com.br/" target="_blank" rel="noopener noreferrer">Skoob</a>
+        <a class="btn" href="https://ler.amazon.com.br/" target="_blank" rel="noopener noreferrer">Kindle Cloud Reader</a>
+      </nav>
+    </header>
 
-  <section>
-    <h2>Catálogo &amp; Backup</h2>
-    <div class="toolbar">
-      <input id="search-input" type="search" placeholder="Buscar por título, autor, ISBN ou tag..." />
-      <button id="export-json" type="button">Exportar JSON</button>
-      <button id="export-csv" type="button">Exportar CSV</button>
-      <label>
-        Importar JSON/CSV
-        <input id="import-file" type="file" accept=".json,.csv" />
-      </label>
-    </div>
-    <p id="status" role="status"></p>
-    <div id="books-list" class="grid"></div>
-  </section>
+    <!-- RADAR LITERÁRIO -->
+    <section id="radar-literario" aria-labelledby="radar-title">
+      <h2 id="radar-title">Radar Literário</h2>
+      <p class="muted">
+        Lançamentos, bastidores do mercado editorial e atalhos para pesquisar no Google.
+      </p>
+
+      <form id="radar-search-form" class="toolbar">
+        <input
+          id="radar-query"
+          type="text"
+          value="livros lançamentos mercado editorial"
+          placeholder="Tema para pesquisar (ex.: prêmio jabuti, ficção científica, editoras)..."
+        />
+        <button class="primary" type="submit">Google Notícias</button>
+        <button id="btn-google-web" type="button">Pesquisa Google</button>
+      </form>
+
+      <div class="radar-grid">
+        <div>
+          <div id="radar-embed-host"></div>
+
+          <div class="toolbar" style="margin-top: 1rem;">
+            <span class="muted">Feed curado:</span>
+            <button type="button" class="filter-cat active" data-cat="todos">Todos</button>
+            <button type="button" class="filter-cat" data-cat="lancamentos">Lançamentos</button>
+            <button type="button" class="filter-cat" data-cat="mercado">Mercado</button>
+            <button type="button" class="filter-cat" data-cat="resenhas">Resenhas</button>
+          </div>
+          <div id="radar-feed" class="feed-list"></div>
+        </div>
+
+        <aside>
+          <div id="radar-spotlight" class="spotlight-box">
+            <p class="muted">Carregando destaque da semana...</p>
+          </div>
+
+          <div class="card">
+            <h3>Sortear próxima leitura</h3>
+            <p class="muted">Puxa um título da sua lista de desejos (ou do acervo) para destravar a fila.</p>
+            <div class="toolbar">
+              <button id="btn-draw-book" class="primary" type="button">Sortear livro</button>
+              <a id="draw-book-search" class="btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                Pesquisar no Google
+              </a>
+            </div>
+            <div id="draw-result" class="status"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO & BACKUP -->
+    <section id="catalogo" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Catálogo &amp; Backup</h2>
+      <div class="toolbar">
+        <input id="search-input" type="search" placeholder="Buscar por título, autor, ISBN ou tag..." />
+        <button id="export-json" type="button">Exportar JSON</button>
+        <button id="export-csv" type="button">Exportar CSV</button>
+        <label class="file-btn">
+          Importar JSON/CSV
+          <input id="import-file" type="file" accept=".json,.csv" />
+        </label>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="books-list" class="grid"></div>
+    </section>
+  </div>
 
   <script type="module">
     import {
@@ -48,29 +269,32 @@
       importBooksFile
     } from './js/io.js';
 
+    import {
+      loadRadar,
+      buildGoogleNewsUrl,
+      buildGoogleSearchUrl,
+      mountIframeWithFallback,
+      pickRandomWishOrBook
+    } from './js/radar.js';
+
     const listEl = document.getElementById('books-list');
     const statusEl = document.getElementById('status');
     const searchEl = document.getElementById('search-input');
 
-    let books = await loadInitialBooks('./data/books.json');
+    const radarForm = document.getElementById('radar-search-form');
+    const radarQueryEl = document.getElementById('radar-query');
+    const btnGoogleWeb = document.getElementById('btn-google-web');
+    const embedHost = document.getElementById('radar-embed-host');
+    const feedEl = document.getElementById('radar-feed');
+    const spotlightEl = document.getElementById('radar-spotlight');
 
-    function render() {
-      const filtered = filterBooks(books, searchEl.value);
-      statusEl.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
+    const btnDraw = document.getElementById('btn-draw-book');
+    const drawSearchLink = document.getElementById('draw-book-search');
+    const drawResultEl = document.getElementById('draw-result');
 
-      listEl.innerHTML = filtered.map((b) => `
-        <article class="card">
-          <h3>${escapeHtml(b.title)}</h3>
-          <p><strong>Autor:</strong> ${escapeHtml(b.author)}</p>
-          <p>
-            <span class="badge">${escapeHtml(b.format)}</span>
-            <span class="badge">${escapeHtml(b.status)}</span>
-            <span class="badge">${escapeHtml(b.bucket)}</span>
-          </p>
-          <p><small>Local: ${escapeHtml(b.location || '-')} · ISBN: ${escapeHtml(b.isbn || '-')}</small></p>
-        </article>
-      `).join('');
-    }
+    let books = [];
+    let radarItems = [];
+    let activeCategory = 'todos';
 
     function escapeHtml(value = '') {
       return String(value)
@@ -80,22 +304,105 @@
         .replaceAll('"', '&quot;');
     }
 
-    searchEl.addEventListener('input', render);
+    function renderBooks() {
+      const filtered = filterBooks(books, searchEl.value);
+      statusEl.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
 
-    document.getElementById('export-json').addEventListener('click', () => {
-      exportJSON(books);
+      listEl.innerHTML = filtered.map((b) => `
+        <article class="card">
+          <h3>${escapeHtml(b.title)}</h3>
+          <p class="muted"><strong>Autor:</strong> ${escapeHtml(b.author)}</p>
+          <div>
+            <span class="badge">${escapeHtml(b.format || '-')}</span>
+            <span class="badge">${escapeHtml(b.status || '-')}</span>
+            <span class="badge">${escapeHtml(b.bucket || '-')}</span>
+          </div>
+          <p class="status">Local: ${escapeHtml(b.location || '-')} · ISBN: ${escapeHtml(b.isbn || '-')}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderRadarFeed() {
+      const items = activeCategory === 'todos'
+        ? radarItems
+        : radarItems.filter((item) => item.category === activeCategory);
+
+      if (!items.length) {
+        feedEl.innerHTML = '<p class="muted">Nenhum item nessa categoria.</p>';
+        return;
+      }
+
+      feedEl.innerHTML = items.map((item) => `
+        <article class="feed-item">
+          <div class="feed-meta">
+            ${escapeHtml(item.source || 'Radar')} · ${escapeHtml(item.category || 'geral')} · ${escapeHtml(item.publishedAt || '')}
+          </div>
+          <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
+          <p class="muted">${escapeHtml(item.note || '')}</p>
+        </article>
+      `).join('');
+    }
+
+    function renderSpotlight(radarData) {
+      const sp = radarData?.spotlight;
+      if (!sp) {
+        spotlightEl.innerHTML = '<p class="muted">Sem destaque configurado em data/radar.json.</p>';
+        return;
+      }
+      const refBook = books.find((b) => b.id === sp.bookRefId);
+      spotlightEl.innerHTML = `
+        <div class="feed-meta">Destaque da semana</div>
+        <h3>${escapeHtml(sp.title)}</h3>
+        <p class="muted">${escapeHtml(sp.hook || '')}</p>
+        ${refBook ? `<p class="status">Livro conectado: <strong>${escapeHtml(refBook.title)}</strong> (${escapeHtml(refBook.author)})</p>` : ''}
+      `;
+    }
+
+    // Eventos do Radar
+    radarForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = radarQueryEl.value.trim();
+      if (!q) return;
+      window.open(buildGoogleNewsUrl(q), '_blank', 'noopener,noreferrer');
     });
 
-    document.getElementById('export-csv').addEventListener('click', () => {
-      exportCSV(books);
+    btnGoogleWeb.addEventListener('click', () => {
+      const q = radarQueryEl.value.trim();
+      if (!q) return;
+      window.open(buildGoogleSearchUrl(q), '_blank', 'noopener,noreferrer');
     });
+
+    document.querySelectorAll('.filter-cat').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.filter-cat').forEach((b) => b.classList.toggle('active', b === btn));
+        renderRadarFeed();
+      });
+    });
+
+    btnDraw.addEventListener('click', () => {
+      const picked = pickRandomWishOrBook(books);
+      if (!picked) {
+        drawResultEl.textContent = 'Nenhum livro disponível para sorteio.';
+        drawSearchLink.hidden = true;
+        return;
+      }
+      drawResultEl.innerHTML = `<strong>${escapeHtml(picked.title)}</strong> — ${escapeHtml(picked.author)} <em>(${escapeHtml(picked.bucket)})</em>`;
+      drawSearchLink.href = buildGoogleSearchUrl(`${picked.title} ${picked.author} resenha`);
+      drawSearchLink.hidden = false;
+    });
+
+    // Eventos do Catálogo & Backup
+    searchEl.addEventListener('input', renderBooks);
+    document.getElementById('export-json').addEventListener('click', () => exportJSON(books));
+    document.getElementById('export-csv').addEventListener('click', () => exportCSV(books));
 
     document.getElementById('import-file').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
         books = await importBooksFile(file);
-        render();
+        renderBooks();
         statusEl.textContent = `Importado "${file.name}" (${books.length} livro(s)).`;
       } catch (err) {
         statusEl.textContent = `Erro ao importar: ${err.message}`;
@@ -104,7 +411,27 @@
       }
     });
 
-    render();
+    // Inicialização
+    try {
+      books = await loadInitialBooks('./data/books.json');
+    } catch (err) {
+      statusEl.textContent = `Erro ao carregar catálogo: ${err.message}`;
+    }
+    renderBooks();
+
+    try {
+      const radarData = await loadRadar('./data/radar.json');
+      radarItems = Array.isArray(radarData.items) ? radarData.items : [];
+      renderSpotlight(radarData);
+      renderRadarFeed();
+
+      const firstEmbed = radarData.embeds?.[0];
+      if (firstEmbed) {
+        mountIframeWithFallback(embedHost, firstEmbed);
+      }
+    } catch (err) {
+      embedHost.innerHTML = `<div class="radar-fallback"><p>Não foi possível carregar <code>data/radar.json</code>: ${escapeHtml(err.message)}</p></div>`;
+    }
   </script>
 </body>
 </html>
