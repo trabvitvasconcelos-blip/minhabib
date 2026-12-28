@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo — Entre Páginas</title>
-  <link rel="stylesheet" href="../css/styles.css" />
-  <link rel="stylesheet" href="../css/pages.css" />
+  <link rel="stylesheet" href="./css/token.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
   <style>
     .catalog-shell { max-width: 1200px; margin: 0 auto; padding: 24px 16px 64px; }
     .catalog-topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 16px; }
@@ -171,7 +171,7 @@
       importBooksFile,
       resetCatalogToBase,
       saveCatalogToRepo,
-    } from '../js/io.js';
+    } from './js/io.js';
 
     const CATALOG_URL = '../data/catalogo.json';
     const REPO_CFG_KEY = 'biblioteca_pessoal_repo_cfg_v1';
