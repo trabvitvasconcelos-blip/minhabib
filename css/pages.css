@@ -1,5 +1,5 @@
 /* css/pages.css
-   Layout específico do Entre Páginas — reutilizável nas abas
+   Entre Páginas — Layout principal e navegação editorial com sublinhado roxo
 */
 
 .container {
@@ -8,16 +8,20 @@
   padding: var(--space-6) var(--space-4) 3.5rem;
 }
 
-/* Cabeçalho e navegação entre abas */
+/* === Cabeçalho === */
 .site-header {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--border);
-  margin-bottom: var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .brand-lockup {
@@ -26,36 +30,92 @@
   gap: var(--space-3);
 }
 
+.brand-lockup .icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  border: 1px solid #c2d9cb;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: 1.15;
+}
+
+.brand-text .subtitle {
+  margin: 0.2rem 0 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+  padding: 0.42rem 0.78rem;
+  font-size: 0.88rem;
+}
+
+/* === Navegação editorial (sublinhado roxo) === */
 .site-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-5);
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  margin: 0;
 }
 
 .site-nav a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  padding: 0.65rem 0.1rem 0.7rem;
+  margin-bottom: -1px; /* sobrepõe a linha cinza base */
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav a:hover {
   color: var(--ink);
-  font-size: 0.9rem;
+  border-bottom-color: var(--border-strong);
+  text-decoration: none;
 }
 
 .site-nav a[aria-current="page"] {
-  background: var(--green-soft);
-  border-color: var(--green);
-  color: var(--green);
+  color: var(--purple);
+  border-bottom: 2px solid var(--purple);
   font-weight: 600;
 }
 
-/* Tipografia interna das páginas */
-h1 { margin: 0 0 0.2rem; font-size: 1.9rem; }
-h2 { margin: 0 0 0.45rem; font-size: 1.3rem; display: inline-flex; align-items: center; gap: 0.45rem; }
-h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.site-nav a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* === Tipografia interna === */
+h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.3rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
 
 .subtitle,
 .muted {
@@ -70,8 +130,7 @@ h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
   margin: var(--space-2) 0 0;
 }
 
-/* Barras de ferramentas e campos */
-.nav-links,
+/* === Barras de ferramentas e campos === */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -104,7 +163,7 @@ select:focus {
   border-color: var(--purple);
 }
 
-/* Painéis e grades */
+/* === Painéis e grades === */
 section.panel {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -121,7 +180,7 @@ section.panel {
   margin-top: var(--space-3);
 }
 
-/* Radar Literário */
+/* === Radar Literário === */
 .radar-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
