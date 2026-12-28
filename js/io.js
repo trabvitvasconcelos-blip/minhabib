@@ -126,7 +126,6 @@ export function normalizeBook(raw = {}, index = 0) {
     avaliacao_estrelas,
     obs,
     tags,
-    // aliases para compatibilidade com módulos antigos
     title: titulo,
     author: autor,
     format: formato,
@@ -182,17 +181,14 @@ function buildCatalogCandidates(primaryUrl) {
     if (u && !candidates.includes(u)) candidates.push(u);
   };
 
-  // 1. Relativo ao próprio js/io.js -> garante ../data/catalogo.json em subpastas (GitHub Pages)
   try {
     pushUnique(new URL('../data/catalogo.json', import.meta.url).href);
   } catch {
     // ignora fora de contexto ESM
   }
 
-  // 2. Caminho explícito informado pela página
   pushUnique(primaryUrl);
 
-  // 3. Inverso simples (./ <-> ../)
   if (primaryUrl.startsWith('./')) {
     pushUnique(primaryUrl.replace('./', '../'));
   } else if (primaryUrl.startsWith('../')) {
@@ -273,7 +269,7 @@ export function upsertBook(books = [], inputBook = {}, options = {}) {
 
   const nextBooks = exists
     ? books.map((b) => (String(b.id) === String(normalized.id) ? normalized : b))
-    : [...books, normalized];
+    : [normalized, ...books];
 
   writeStorage(nextBooks, options);
   return nextBooks;
@@ -423,7 +419,9 @@ export function parseCatalogCSV(text) {
   });
 
   const hasHeader = headerIdx >= 0;
-  const headers = hasHeader ? rows[headerIdx].map((h) => cleanText(h).toLowerCase()) : null;
+  const headers = hasHeader
+    ? rows[headerIdx].map((h) => cleanText(h).toLowerCase())
+    : null;
   const dataRows = hasHeader ? rows.slice(headerIdx + 1) : rows;
 
   const items = [];
@@ -473,26 +471,24 @@ export async function saveCatalogToRepo(books, { owner, repo, token }) {
   const payload = {
     total: items.length,
     version: CATALOG_VERSION,
+    updatedAt: new Date().toISOString(),
     items,
   };
 
-  const res = await fetch(
-    `https://api.github.com/repos/${owner}/${repo}/dispatches`,
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json',
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/dispatches`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      event_type: 'update-catalogo',
+      client_payload: {
+        payload_b64: toBase64Utf8(JSON.stringify(payload)),
       },
-      body: JSON.stringify({
-        event_type: 'update-catalogo',
-        client_payload: {
-          payload_b64: toBase64Utf8(JSON.stringify(payload)),
-        },
-      }),
-    }
-  );
+    }),
+  });
 
   if (!res.ok) {
     const errText = await res.text();
