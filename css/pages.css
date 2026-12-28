@@ -17,7 +17,39 @@ body {
 .sans {
   font-family: var(--font-sans);
 }
+.site-nav {
+  max-width: var(--container-max, 1180px);
+  margin: var(--space-4, 1.25rem) auto 0;
+  padding: 0 var(--space-4, 1.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.88rem;
+}
 
+.site-nav a {
+  text-decoration: none;
+  color: var(--shelf-muted);
+  background: var(--shelf-surface);
+  border: 1px solid var(--shelf-border);
+  padding: 0.42rem 0.82rem;
+  border-radius: 999px;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.site-nav a:hover {
+  color: var(--shelf-ink);
+  border-color: var(--shelf-accent);
+}
+
+.site-nav a[aria-current="page"] {
+  background: var(--shelf-accent);
+  border-color: var(--shelf-accent);
+  color: var(--shelf-accent-ink);
+  font-weight: 600;
+}
 /* Barra superior */
 .topbar {
   position: sticky;
