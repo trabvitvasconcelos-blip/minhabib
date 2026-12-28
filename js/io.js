@@ -70,7 +70,10 @@ function toIntOrNull(val) {
 function normalizeStars(rawStars, numericRating) {
   const text = cleanText(rawStars);
   const filledFromText = (text.match(/★/g) || []).length;
-  const hasNumeric = numericRating !== undefined && numericRating !== null && cleanText(numericRating) !== '';
+  const hasNumeric =
+    numericRating !== undefined &&
+    numericRating !== null &&
+    cleanText(numericRating) !== '';
   const rating = hasNumeric
     ? Math.max(0, Math.min(5, Math.trunc(Number(numericRating) || 0)))
     : Math.max(0, Math.min(5, filledFromText));
@@ -173,39 +176,65 @@ export function clearCatalogCache() {
   localStorage.removeItem(STORAGE_KEY);
 }
 
-async function fetchJsonWithFallback(primaryUrl) {
-  const candidates = [primaryUrl];
-  if (primaryUrl.startsWith('./')) {
-    candidates.push(primaryUrl.replace('./', '../'));
-  } else if (primaryUrl.startsWith('../')) {
-    candidates.push(primaryUrl.replace('../', './'));
+function buildCatalogCandidates(primaryUrl) {
+  const candidates = [];
+  const pushUnique = (u) => {
+    if (u && !candidates.includes(u)) candidates.push(u);
+  };
+
+  // 1. Relativo ao próprio js/io.js -> garante ../data/catalogo.json em subpastas (GitHub Pages)
+  try {
+    pushUnique(new URL('../data/catalogo.json', import.meta.url).href);
+  } catch {
+    // ignora fora de contexto ESM
   }
 
-  let lastError;
-  for (const candidate of [...new Set(candidates)]) {
+  // 2. Caminho explícito informado pela página
+  pushUnique(primaryUrl);
+
+  // 3. Inverso simples (./ <-> ../)
+  if (primaryUrl.startsWith('./')) {
+    pushUnique(primaryUrl.replace('./', '../'));
+  } else if (primaryUrl.startsWith('../')) {
+    pushUnique(primaryUrl.replace('../', './'));
+  }
+
+  return candidates;
+}
+
+async function fetchJsonWithFallback(primaryUrl) {
+  const candidates = buildCatalogCandidates(primaryUrl);
+  const errors = [];
+
+  for (const candidate of candidates) {
     try {
       const res = await fetch(candidate, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
+      if (!res.ok) {
+        errors.push(`${candidate} -> HTTP ${res.status}`);
+        continue;
+      }
+      const text = await res.text();
+      return JSON.parse(text);
     } catch (err) {
-      lastError = err;
+      errors.push(`${candidate} -> ${err?.message || err}`);
     }
   }
-  throw lastError || new Error(`Falha ao carregar ${primaryUrl}`);
+
+  throw new Error(`Falha ao carregar catálogo. Tentativas: ${errors.join(' | ')}`);
 }
 
 export async function loadInitialBooks(
   url = '../data/catalogo.json',
-  { forceReload = false } = {}
+  { forceReload = false, preferRemote = false } = {}
 ) {
-  if (!forceReload) {
+  if (!forceReload && !preferRemote) {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
         const cachedItems = Array.isArray(parsed)
           ? parsed
-          : parsed?.version === CATALOG_VERSION && Array.isArray(parsed?.items)
+          : Array.isArray(parsed?.items)
             ? parsed.items
             : null;
         if (cachedItems && cachedItems.length > 0) {
@@ -219,13 +248,15 @@ export async function loadInitialBooks(
 
   const data = await fetchJsonWithFallback(url);
   const items = normalizeCatalogPayload(data);
-  writeStorage(items);
+  if (items.length > 0) {
+    writeStorage(items);
+  }
   return items;
 }
 
 export async function resetCatalogToBase(url = '../data/catalogo.json') {
   clearCatalogCache();
-  return loadInitialBooks(url, { forceReload: true });
+  return loadInitialBooks(url, { forceReload: true, preferRemote: true });
 }
 
 export function nextBookId(books = []) {
