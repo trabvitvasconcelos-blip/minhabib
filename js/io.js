@@ -1,7 +1,6 @@
 const STORAGE_KEY = 'biblioteca_pessoal_books_v1';
 const CATALOG_VERSION = 1;
 
-// Colunas exatas do CSV do catálogo (sem a linha de título "MINHA BIBLIOTECA")
 export const CATALOG_CSV_HEADERS = [
   'Autor',
   'Título',
@@ -50,6 +49,7 @@ const HEADER_ALIASES = {
   observacao: 'obs',
   observação: 'obs',
   notes: 'obs',
+  tags: 'tags',
   id: 'id',
 };
 
@@ -61,8 +61,7 @@ function cleanText(val) {
 function toIntOrNull(val) {
   const s = cleanText(val);
   if (!s) return null;
-  const normalized = s.replace(',', '.');
-  const num = Number(normalized);
+  const num = Number(s.replace(',', '.'));
   if (Number.isFinite(num)) return Math.trunc(num);
   const digits = Number.parseInt(s.replace(/[^\d-]/g, ''), 10);
   return Number.isFinite(digits) ? digits : null;
@@ -71,13 +70,15 @@ function toIntOrNull(val) {
 function normalizeStars(rawStars, numericRating) {
   const text = cleanText(rawStars);
   const filledFromText = (text.match(/★/g) || []).length;
-  const rating = Number.isFinite(Number(numericRating)) && cleanText(numericRating) !== ''
-    ? Math.max(0, Math.min(5, Math.trunc(Number(numericRating))))
+  const hasNumeric = numericRating !== undefined && numericRating !== null && cleanText(numericRating) !== '';
+  const rating = hasNumeric
+    ? Math.max(0, Math.min(5, Math.trunc(Number(numericRating) || 0)))
     : Math.max(0, Math.min(5, filledFromText));
 
-  const stars = text.length === 5 && /^[★☆]{5}$/.test(text)
-    ? text
-    : ('★'.repeat(rating) + '☆'.repeat(5 - rating));
+  const stars =
+    text.length === 5 && /^[★☆]{5}$/.test(text)
+      ? text
+      : '★'.repeat(rating) + '☆'.repeat(5 - rating);
 
   return { avaliacao: rating, avaliacao_estrelas: stars };
 }
@@ -122,7 +123,7 @@ export function normalizeBook(raw = {}, index = 0) {
     avaliacao_estrelas,
     obs,
     tags,
-    // aliases para módulos antigos que ainda consultam chaves em inglês
+    // aliases para compatibilidade com módulos antigos
     title: titulo,
     author: autor,
     format: formato,
@@ -143,7 +144,33 @@ export function normalizeCatalogPayload(data) {
 
   return rawItems
     .map((item, idx) => normalizeBook(item, idx))
-    .filter((b) => b.titulo || (b.autor && b.autor !== '-'));
+    .filter((b) => {
+      const isHeaderRow =
+        b.autor.toLowerCase() === 'autor' && /^t[ií]tulo$/i.test(b.titulo);
+      const isTitleBanner =
+        b.autor.toLowerCase() === 'minha biblioteca' && !b.titulo;
+      return !isHeaderRow && !isTitleBanner && (b.titulo || (b.autor && b.autor !== '-'));
+    });
+}
+
+function writeStorage(items, { onQuotaError } = {}) {
+  const payload = {
+    version: CATALOG_VERSION,
+    updatedAt: new Date().toISOString(),
+    items,
+  };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    return true;
+  } catch (err) {
+    console.error('Erro ao salvar catálogo no localStorage:', err);
+    if (typeof onQuotaError === 'function') onQuotaError(err);
+    return false;
+  }
+}
+
+export function clearCatalogCache() {
+  localStorage.removeItem(STORAGE_KEY);
 }
 
 async function fetchJsonWithFallback(primaryUrl) {
@@ -178,7 +205,9 @@ export async function loadInitialBooks(
         const parsed = JSON.parse(saved);
         const cachedItems = Array.isArray(parsed)
           ? parsed
-          : (parsed?.version === CATALOG_VERSION && Array.isArray(parsed?.items) ? parsed.items : null);
+          : parsed?.version === CATALOG_VERSION && Array.isArray(parsed?.items)
+            ? parsed.items
+            : null;
         if (cachedItems && cachedItems.length > 0) {
           return normalizeCatalogPayload(cachedItems);
         }
@@ -190,19 +219,42 @@ export async function loadInitialBooks(
 
   const data = await fetchJsonWithFallback(url);
   const items = normalizeCatalogPayload(data);
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({ version: CATALOG_VERSION, items })
-  );
+  writeStorage(items);
   return items;
 }
 
-export function clearCatalogCache() {
-  localStorage.removeItem(STORAGE_KEY);
+export async function resetCatalogToBase(url = '../data/catalogo.json') {
+  clearCatalogCache();
+  return loadInitialBooks(url, { forceReload: true });
 }
 
-export function filterBooks(books, query = '') {
+export function nextBookId(books = []) {
+  const maxId = books.reduce((acc, b) => {
+    const n = Number(b?.id);
+    return Number.isFinite(n) && n > acc ? n : acc;
+  }, 0);
+  return maxId + 1;
+}
+
+export function upsertBook(books = [], inputBook = {}, options = {}) {
+  const normalized = normalizeBook(inputBook, books.length);
+  const exists = books.some((b) => String(b.id) === String(normalized.id));
+
+  const nextBooks = exists
+    ? books.map((b) => (String(b.id) === String(normalized.id) ? normalized : b))
+    : [...books, normalized];
+
+  writeStorage(nextBooks, options);
+  return nextBooks;
+}
+
+export function removeBook(books = [], bookId, options = {}) {
+  const nextBooks = books.filter((b) => String(b.id) !== String(bookId));
+  writeStorage(nextBooks, options);
+  return nextBooks;
+}
+
+export function filterBooks(books = [], query = '') {
   const q = cleanText(query).toLowerCase();
   if (!q) return books;
 
@@ -226,17 +278,22 @@ export function filterBooks(books, query = '') {
   });
 }
 
-export function exportJSON(books, filename = 'catalogo-backup.json') {
+export function exportJSON(books = [], filename = 'catalogo.json') {
   const items = normalizeCatalogPayload(books);
   const payload = {
     total: items.length,
     version: CATALOG_VERSION,
+    updatedAt: new Date().toISOString(),
     items,
   };
-  downloadFile(JSON.stringify(payload, null, 2), filename, 'application/json;charset=utf-8');
+  downloadFile(
+    JSON.stringify(payload, null, 2),
+    filename,
+    'application/json;charset=utf-8'
+  );
 }
 
-export function exportCSV(books, filename = 'catalogo - Minha Biblioteca.csv') {
+export function exportCSV(books = [], filename = 'catalogo - Minha Biblioteca.csv') {
   const lines = [
     'MINHA BIBLIOTECA,,,,,,,,,,,',
     CATALOG_CSV_HEADERS.join(','),
@@ -258,13 +315,15 @@ export function exportCSV(books, filename = 'catalogo - Minha Biblioteca.csv') {
       b.avaliacao_estrelas,
       b.obs,
     ];
-    lines.push(cells.map((v) => `"${String(v ?? '').replaceAll('"', '""')}"`).join(','));
+    lines.push(
+      cells.map((v) => `"${String(v ?? '').replaceAll('"', '""')}"`).join(',')
+    );
   }
 
   downloadFile(lines.join('\n'), filename, 'text/csv;charset=utf-8');
 }
 
-export async function importBooksFile(file) {
+export async function importBooksFile(file, options = {}) {
   const text = await file.text();
   let books;
 
@@ -275,14 +334,14 @@ export async function importBooksFile(file) {
     }
   } else if (file.name.toLowerCase().endsWith('.csv')) {
     books = parseCatalogCSV(text);
+    if (!books.length) {
+      throw new Error('Nenhum livro válido encontrado no CSV.');
+    }
   } else {
     throw new Error('Use um arquivo .json ou .csv.');
   }
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({ version: CATALOG_VERSION, items: books })
-  );
+  writeStorage(books, options);
   return books;
 }
 
@@ -326,7 +385,6 @@ export function parseCatalogCSV(text) {
   const rows = splitCSVRows(String(text || '').replace(/^\uFEFF/, ''));
   if (!rows.length) return [];
 
-  // Localiza a linha do cabeçalho ("Autor, Título, ...") ignorando "MINHA BIBLIOTECA"
   const headerIdx = rows.findIndex((r) => {
     const c0 = cleanText(r[0]).toLowerCase();
     const c1 = cleanText(r[1]).toLowerCase();
@@ -347,7 +405,6 @@ export function parseCatalogCSV(text) {
         if (key) record[key] = cells[i] ?? '';
       });
     } else {
-      // Fallback posicional para as 12 colunas do CSV da biblioteca
       record.autor = cells[0] ?? '';
       record.titulo = cells[1] ?? '';
       record.pais = cells[2] ?? '';
@@ -371,6 +428,45 @@ export function parseCatalogCSV(text) {
   }
 
   return items;
+}
+
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (const b of bytes) bin += String.fromCharCode(b);
+  return btoa(bin);
+}
+
+export async function saveCatalogToRepo(books, { owner, repo, token }) {
+  const items = normalizeCatalogPayload(books);
+  const payload = {
+    total: items.length,
+    version: CATALOG_VERSION,
+    items,
+  };
+
+  const res = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/dispatches`,
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        event_type: 'update-catalogo',
+        client_payload: {
+          payload_b64: toBase64Utf8(JSON.stringify(payload)),
+        },
+      }),
+    }
+  );
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Falha ao salvar no GitHub (${res.status}): ${errText}`);
+  }
 }
 
 function downloadFile(content, filename, mimeType) {
