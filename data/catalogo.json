@@ -1,32 +1,23 @@
 [
-  {
-    "MINHA BIBLIOTECA": "Autor",
-    "": "Título",
-    "__1": "País",
-    "__2": "Editora",
-    "__3": "Lançamento",
-    "__4": "Edição",
-    "__5": "Páginas",
-    "__6": "Gênero",
-    "__7": "Formato",
-    "__8": "Status",
-    "__9": "Avaliação",
-    "__10": "OBS"
-  },
-  {
-    "MINHA BIBLIOTECA": "Itamar Vieira Jr",
-    "": "Torto Arado",
-    "__1": "Brasil",
-    "__2": "Todavia",
-    "__3": 2018,
-    "__4": 2019,
-    "__5": 262,
-    "__6": "Ficção",
-    "__7": "Físico",
-    "__8": "Abandonado",
-    "__9": "☆☆☆☆☆",
-    "__10": "não consegui engatar"
-  },
+  "total": 219,
+  "version": 1,
+  "items": [
+    {
+      "id": 1,
+      "autor": "Itamar Vieira Jr",
+      "titulo": "Torto Arado",
+      "pais": "Brasil",
+      "editora": "Todavia",
+      "lancamento": 2018,
+      "edicao": 2019,
+      "paginas": 262,
+      "genero": "Ficção",
+      "formato": "Físico",
+      "status": "Abandonado",
+      "avaliacao": 0,
+      "avaliacao_estrelas": "☆☆☆☆☆",
+      "obs": "não consegui engatar"
+    },
   {
     "MINHA BIBLIOTECA": "John Tiffany",
     "": "Harry Potter e a criança amaldiçoada",
