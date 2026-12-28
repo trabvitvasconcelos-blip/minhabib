@@ -1,1 +1,44 @@
-
+{
+  "updatedAt": "2026-12-28",
+  "spotlight": {
+    "title": "Leituras que atravessam a estação",
+    "hook": "Cruze lançamentos de editoras independentes com os títulos que já aguardam na sua lista de desejos.",
+    "bookRefId": "bk-003"
+  },
+  "embeds": [
+    {
+      "id": "google-news-livros",
+      "title": "Google Notícias — Livros e Mercado Editorial",
+      "url": "https://news.google.com/search?q=livros%20lancamentos%20mercado%20editorial&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "allowIframe": false,
+      "fallbackNote": "O Google bloqueia exibição em iframe por segurança; use os botões acima para abrir em nova aba."
+    }
+  ],
+  "feeds": [],
+  "items": [
+    {
+      "title": "PublishNews — bastidores, tiragens e movimento do mercado",
+      "source": "PublishNews",
+      "category": "mercado",
+      "publishedAt": "2026-12-20",
+      "url": "https://www.publishnews.com.br/",
+      "note": "Referência rápida para acompanhar tendências editoriais e listas."
+    },
+    {
+      "title": "Pré-vendas e catálogos: o que vale acompanhar antes de comprar",
+      "source": "Entre Páginas",
+      "category": "lancamentos",
+      "publishedAt": "2026-12-18",
+      "url": "https://news.google.com/search?q=pre-venda%20livros%20editoras%20brasil&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "note": "Bom para comparar edições e evitar compras por impulso."
+    },
+    {
+      "title": "Ensaios e críticas: como filtrar resenhas sem spoiler",
+      "source": "Curadoria",
+      "category": "resenhas",
+      "publishedAt": "2026-12-12",
+      "url": "https://news.google.com/search?q=resenha%20literaria%20critica%20livros&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+      "note": "Ajuda a medir ritmo e estilo antes de iniciar uma obra longa."
+    }
+  ]
+}
