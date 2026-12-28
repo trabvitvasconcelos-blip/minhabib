@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catálogo Literário — Entre Páginas</title>
+  <title>Estante — Biblioteca Pessoal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,233 +11,530 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../css/token.css" />
-  <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/pages.css" />
   <style>
-    .catalog-shell {
-      max-width: var(--container-max, 1160px);
+    :root {
+      --shelf-bg: var(--bg, #f6f4ef);
+      --shelf-surface: var(--surface, #fbfaf7);
+      --shelf-ink: var(--ink, #1f1d1a);
+      --shelf-muted: var(--muted, #6f6a62);
+      --shelf-border: var(--border, #e2ddd3);
+      --shelf-accent: var(--green, #6b4423);
+      --shelf-accent-ink: #ffffff;
+    }
+
+    .shelf-shell {
+      max-width: var(--container-max, 1180px);
       margin: 0 auto;
-      padding: var(--space-5, 1.75rem) var(--space-4, 1.25rem) var(--space-6, 2.75rem);
-      color: var(--ink, #222027);
+      padding: var(--space-5, 1.75rem) var(--space-4, 1.25rem) var(--space-6, 3rem);
+      color: var(--shelf-ink);
       font-family: var(--font-serif, "Newsreader", Georgia, serif);
       font-optical-sizing: auto;
     }
 
-    .catalog-shell :is(h1, h2, h3, strong, .book-meta, .stat-card > span) {
+    .shelf-shell :is(h1, h2, h3, strong) {
       border-bottom: 0 !important;
       box-shadow: none !important;
     }
 
-    .catalog-shell h1,
-    .catalog-shell h2,
-    .catalog-shell h3 {
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      color: var(--ink, #222027);
-      margin: 0;
+    /* Topo editorial */
+    .shelf-kicker {
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--shelf-muted);
+      margin: 0 0 0.35rem;
     }
 
-    .catalog-topbar {
+    .shelf-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: var(--space-3, 0.85rem);
-      align-items: center;
-      margin-bottom: var(--space-4, 1.25rem);
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
     }
 
-    .catalog-actions,
-    .catalog-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2, 0.5rem);
-      align-items: center;
-    }
-
-    .catalog-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: var(--space-3, 0.85rem);
-      margin-bottom: var(--space-4, 1.25rem);
-    }
-
-    .stat-card,
-    .panel-box,
-    .book-card {
-      background: var(--surface, #fbf9f5);
-      border: 1px solid var(--border, #d7d2c8);
-      border-radius: var(--radius-sm, 10px);
-      padding: var(--space-4, 1.25rem);
-    }
-
-    .stat-card strong {
-      display: block;
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-weight: 400;
-      font-size: 1.6rem;
-      color: var(--green, #2c6b5a);
-      margin-top: var(--space-1, 0.25rem);
-    }
-
-    .panel-box {
-      margin-bottom: var(--space-4, 1.25rem);
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: var(--space-3, 0.85rem);
-    }
-
-    .book-card {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2, 0.5rem);
-    }
-
-    .book-card strong {
+    .shelf-title {
       font-family: var(--font-serif, "Newsreader", Georgia, serif);
-      font-size: 1.1rem;
-      line-height: 1.25;
-      color: var(--ink, #222027);
-    }
-
-    .book-meta {
-      font-size: 0.88rem;
-      color: var(--muted, #5c5966);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
       margin: 0;
     }
 
-    .book-actions {
+    .shelf-header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--space-2, 0.5rem);
-      margin-top: auto;
-      padding-top: var(--space-2, 0.5rem);
+      align-items: center;
+      gap: 0.65rem;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: var(--space-3, 0.85rem);
+    .view-switch {
+      display: inline-flex;
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      border-radius: 10px;
+      padding: 3px;
     }
 
-    .form-grid label {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-1, 0.25rem);
-      font-size: 0.85rem;
-      color: var(--muted, #5c5966);
-    }
-
-    .form-grid input,
-    .form-grid select,
-    .form-grid textarea,
-    .catalog-filters input,
-    .catalog-filters select {
-      padding: 0.55rem 0.75rem;
-      border-radius: var(--radius-sm, 10px);
-      border: 1px solid var(--border-strong, #bdb6a8);
-      background: var(--bg, #f4efe6);
-      color: var(--ink, #222027);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.92rem;
-    }
-
-    .catalog-shell button,
-    .catalog-actions label,
-    .book-actions button,
-    .panel-box button,
-    .inline-confirm button {
+    .view-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 0.55rem 0.9rem;
-      border-radius: var(--radius-pill, 999px);
-      border: 1px solid var(--border-strong, #bdb6a8);
-      background: var(--surface, #fbf9f5);
-      color: var(--ink, #222027);
+      gap: 0.38rem;
+      border: 0;
+      background: transparent;
+      color: var(--shelf-muted);
       font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.45rem 0.78rem;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .catalog-shell button:hover,
-    .catalog-actions label:hover,
-    .book-actions button:hover,
-    .panel-box button:hover,
-    .inline-confirm button:hover {
-      background: var(--green-soft, #e5efe9);
-      border-color: var(--green, #2c6b5a);
+    .view-btn[aria-pressed="true"] {
+      background: var(--shelf-bg);
+      color: var(--shelf-ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
-    #btnNewBook,
-    #bookForm button[type="submit"],
-    #btnPushRepo {
-      background: var(--green, #2c6b5a);
-      border-color: var(--green, #2c6b5a);
-      color: var(--surface, #fbf9f5);
+    .btn-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid var(--shelf-accent);
+      background: var(--shelf-accent);
+      color: var(--shelf-accent-ink);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.56rem 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
     }
 
-    #btnNewBook:hover,
-    #bookForm button[type="submit"]:hover,
-    #btnPushRepo:hover {
-      filter: brightness(0.94);
+    .btn-add:hover {
+      filter: brightness(0.95);
     }
 
-    .inline-confirm {
+    /* Barra de busca + filtro principal + filtro secundário A-Z */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 250px;
+      min-width: 220px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.58rem 0.85rem 0.58rem 2.2rem;
+      border-radius: 10px;
+      border: 1px solid var(--shelf-border);
+      background: var(--shelf-surface);
+      color: var(--shelf-ink);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.9rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.72rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--shelf-muted);
+      pointer-events: none;
+      font-size: 0.9rem;
+    }
+
+    .toolbar-select {
+      padding: 0.58rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--shelf-border);
+      background: var(--shelf-surface);
+      color: var(--shelf-ink);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .secondary-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--shelf-border);
+      border-radius: 10px;
+      background: var(--shelf-surface);
+      overflow: hidden;
+    }
+
+    .secondary-group select {
+      border: 0;
+      border-right: 1px solid var(--shelf-border);
+      border-radius: 0;
+      background: var(--shelf-bg);
+      color: var(--shelf-muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      padding: 0.58rem 0.65rem;
+      cursor: pointer;
+    }
+
+    .secondary-group select:last-child {
+      border-right: 0;
+      background: var(--shelf-surface);
+      color: var(--shelf-ink);
+      font-weight: 400;
+      font-size: 0.88rem;
+    }
+
+    .result-counter {
+      margin-left: auto;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.8rem;
+      color: var(--shelf-muted);
+      white-space: nowrap;
+    }
+
+    /* Painel de distribuição por gênero */
+    .genre-panel {
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .genre-panel-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: var(--space-3, 0.85rem);
       align-items: center;
-      background: var(--purple-soft, #efeaf7);
-      border: 1px solid var(--purple, #5a3d8a);
-      border-radius: var(--radius-sm, 10px);
-      padding: var(--space-3, 0.85rem) var(--space-4, 1.25rem);
-      margin-bottom: var(--space-4, 1.25rem);
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.84rem;
+      color: var(--shelf-muted);
     }
 
-    .modal-backdrop {
+    .genre-panel-head strong {
+      color: var(--shelf-ink);
+      font-weight: 600;
+    }
+
+    .genre-bar {
+      display: flex;
+      height: 11px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--shelf-border);
+      gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+
+    .genre-bar-seg {
+      height: 100%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .genre-bar-seg:hover {
+      opacity: 0.82;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .genre-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.3rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--shelf-border);
+      background: var(--shelf-bg);
+      color: var(--shelf-ink);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .genre-pill.is-active {
+      border-color: var(--shelf-accent);
+      background: var(--green-soft, rgba(107, 68, 35, 0.12));
+      font-weight: 600;
+    }
+
+    .genre-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .genre-pill-count {
+      color: var(--shelf-muted);
+      font-size: 0.76rem;
+    }
+
+    /* Utilitários secundários (backup / base) */
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.8rem;
+      color: var(--shelf-muted);
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--shelf-border);
+      background: var(--shelf-surface);
+      color: var(--shelf-ink);
+      border-radius: 8px;
+      padding: 0.34rem 0.65rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--shelf-accent);
+    }
+
+    /* Modo Estante (cards) */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .shelf-card {
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      border-radius: 14px;
+      padding: 1.2rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-height: 175px;
+    }
+
+    .shelf-card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      align-self: flex-start;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: var(--shelf-bg);
+      border: 1px solid var(--shelf-border);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.76rem;
+      color: var(--shelf-ink);
+    }
+
+    .shelf-card-title {
+      font-family: var(--font-serif, "Newsreader", Georgia, serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0.1rem 0 0;
+    }
+
+    .shelf-card-author {
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.86rem;
+      color: var(--shelf-muted);
+      margin: 0;
+    }
+
+    .shelf-card-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.8rem;
+      color: var(--shelf-muted);
+    }
+
+    .card-icon-actions {
+      display: inline-flex;
+      gap: 0.25rem;
+    }
+
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      color: var(--shelf-muted);
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+    }
+
+    .icon-btn:hover {
+      background: var(--shelf-bg);
+      color: var(--shelf-ink);
+    }
+
+    /* Modo Lista (tabela) */
+    .list-table-wrap {
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.88rem;
+    }
+
+    .list-table th {
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--shelf-muted);
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--shelf-border);
+      white-space: nowrap;
+    }
+
+    .list-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--shelf-border);
+      vertical-align: middle;
+    }
+
+    .list-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Drawer lateral de Adicionar / Editar livro */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(34, 32, 39, 0.55);
+      background: rgba(31, 29, 26, 0.35);
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-4, 1.25rem);
-      z-index: calc(var(--z-topbar, 20) + 40);
+      justify-content: flex-end;
+      z-index: 80;
     }
 
-    .modal-backdrop.is-open {
+    .drawer-backdrop.is-open {
       display: flex;
     }
 
-    .modal-card {
-      max-width: 560px;
-      width: 100%;
-      background: var(--surface, #fbf9f5);
-      color: var(--ink, #222027);
-      border: 1px solid var(--border-strong, #bdb6a8);
-      border-radius: var(--radius, 16px);
-      padding: var(--space-5, 1.75rem);
+    .drawer-panel {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: var(--shelf-surface);
+      border-left: 1px solid var(--shelf-border);
+      padding: 1.5rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--shelf-border);
+    }
+
+    .drawer-head h2 {
+      font-family: var(--font-serif, "Newsreader", Georgia, serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .field-label {
+      display: grid;
+      gap: 0.35rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--shelf-muted);
+    }
+
+    .field-label input,
+    .field-label select,
+    .field-label textarea {
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid var(--shelf-border);
+      background: #fff;
+      color: var(--shelf-ink);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.92rem;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .drawer-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--shelf-border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
     }
 
     .toast-msg {
       position: fixed;
-      right: var(--space-4, 1.25rem);
-      bottom: var(--space-4, 1.25rem);
-      z-index: calc(var(--z-topbar, 20) + 50);
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 100;
+      background: var(--shelf-ink);
+      color: #fff;
       padding: 0.65rem 1rem;
-      border-radius: var(--radius-pill, 999px);
-      background: var(--ink, #222027);
-      color: var(--surface, #fbf9f5);
+      border-radius: 999px;
       font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.84rem;
     }
 
     [hidden] {
@@ -246,66 +543,128 @@
   </style>
 </head>
 <body>
-  <main class="catalog-shell">
-    <header class="catalog-topbar">
-      <div>
-        <a href="../index.html" class="book-meta">&larr; Início</a>
-        <h1>Catálogo — Entre Páginas</h1>
-        <p id="saveStatus" class="book-meta">Pronto</p>
-      </div>
+  <main class="shelf-shell">
+    <p class="shelf-kicker" id="shelfKicker">ESTANTE PESSOAL · CARREGANDO...</p>
 
-      <div class="catalog-actions">
-        <button id="btnNewBook" type="button">+ Novo livro</button>
-        <button id="btnExportJson" type="button">Exportar JSON</button>
-        <button id="btnExportCsv" type="button">Exportar CSV</button>
-        <label style="cursor:pointer;">
-          Importar JSON/CSV
-          <input id="importFileInput" type="file" accept=".json,.csv" hidden />
-        </label>
-        <button id="btnReloadBase" type="button">Recarregar</button>
-        <button id="btnResetConfirm" type="button">Resetar</button>
-        <button id="btnToggleRepoSync" type="button">GitHub</button>
+    <header class="shelf-header">
+      <h1 class="shelf-title">Minha estante</h1>
+
+      <div class="shelf-header-actions">
+        <div class="view-switch" role="group" aria-label="Modo de visualização">
+          <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
+          <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
+        </div>
+        <button id="btnOpenDrawer" class="btn-add" type="button">+ Adicionar livro</button>
       </div>
     </header>
 
-    <div id="resetConfirmBar" class="inline-confirm" hidden>
-      <span>Descartar alterações locais e voltar ao <code>data/catalogo.json</code>?</span>
-      <div class="catalog-actions">
-        <button id="btnCancelReset" type="button">Cancelar</button>
-        <button id="btnConfirmReset" type="button">Sim, resetar</button>
+    <!-- Barra principal de busca + gênero + filtro secundário A–Z -->
+    <section class="filter-toolbar" aria-label="Filtros da estante">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar título ou autor..." aria-label="Buscar título ou autor" />
+      </div>
+
+      <select id="genreSelect" class="toolbar-select" aria-label="Filtrar por gênero">
+        <option value="all">Todos os gêneros</option>
+      </select>
+
+      <div class="secondary-group" aria-label="Filtro secundário categorizado de A a Z">
+        <select id="secondaryFieldSelect" aria-label="Escolher categoria secundária">
+          <option value="status">Status (A–Z)</option>
+          <option value="formato">Formato (A–Z)</option>
+          <option value="autor">Autor (A–Z)</option>
+          <option value="editora">Editora (A–Z)</option>
+          <option value="pais">País (A–Z)</option>
+        </select>
+        <select id="secondaryValueSelect" aria-label="Valor da categoria secundária">
+          <option value="all">Todos</option>
+        </select>
+      </div>
+
+      <span id="resultCounter" class="result-counter">Exibindo 0 de 0</span>
+    </section>
+
+    <!-- Distribuição por gênero (barra proporcional + pílulas clicáveis) -->
+    <section class="genre-panel" aria-label="Distribuição por gênero">
+      <div class="genre-panel-head">
+        <span><strong>Distribuição por gênero</strong> · Clique em um gênero para filtrar a estante</span>
+        <button id="btnClearFilters" class="mini-btn" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="genreBar" class="genre-bar"></div>
+      <div id="genrePills" class="genre-pills"></div>
+    </section>
+
+    <!-- Barra auxiliar de backup e base -->
+    <div class="sub-toolbar">
+      <span id="saveStatus">Pronto</span>
+      <div class="sub-actions">
+        <button id="btnExportJson" class="mini-btn" type="button">Exportar JSON</button>
+        <button id="btnExportCsv" class="mini-btn" type="button">Exportar CSV</button>
+        <label class="mini-btn" style="cursor:pointer;">
+          Importar JSON/CSV
+          <input id="importFileInput" type="file" accept=".json,.csv" hidden />
+        </label>
+        <button id="btnReloadBase" class="mini-btn" type="button">Recarregar</button>
+        <button id="btnResetBase" class="mini-btn" type="button">Resetar base</button>
       </div>
     </div>
 
-    <section id="repoSyncPanel" class="panel-box" hidden>
-      <h2>Sincronizar direto com <code>data/catalogo.json</code> (GitHub)</h2>
-      <p class="book-meta">Evite usar token de escrita em repositório público.</p>
-      <div class="form-grid" style="margin:10px 0;">
-        <label>Owner <input id="repoOwner" type="text" placeholder="seu-usuario" /></label>
-        <label>Repo <input id="repoName" type="text" placeholder="entre-paginas" /></label>
-        <label>Token (PAT) <input id="repoToken" type="password" placeholder="github_pat_..." /></label>
-      </div>
-      <button id="btnPushRepo" type="button">Enviar para GitHub</button>
-    </section>
+    <!-- Visualização 1: Estante (cards) -->
+    <section id="shelfGrid" class="shelf-grid" aria-label="Estante em grade"></section>
 
-    <section id="bookFormPanel" class="panel-box" hidden>
-      <form id="bookForm">
-        <div class="catalog-topbar" style="margin-bottom:10px;">
-          <h2 id="bookFormTitle">Novo livro</h2>
-          <button id="btnCancelForm" type="button">Cancelar</button>
+    <!-- Visualização 2: Lista (tabela) -->
+    <section id="listView" class="list-table-wrap" aria-label="Estante em lista" hidden>
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Gênero</th>
+            <th>Status / Formato</th>
+            <th>Edição</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Drawer lateral: Adicionar / Editar livro -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <form id="bookForm" class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Adicionar livro</h2>
+        <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <input id="bookId" name="id" type="hidden" />
+
+      <div class="field-grid">
+        <label class="field-label">
+          Título *
+          <input name="titulo" type="text" required placeholder="Ex.: Cem anos de solidão" />
+        </label>
+
+        <label class="field-label">
+          Autor *
+          <input name="autor" type="text" required placeholder="Ex.: Gabriel García Márquez" />
+        </label>
+
+        <div class="field-row">
+          <label class="field-label">
+            Gênero
+            <input name="genero" type="text" list="genreSuggestions" placeholder="Ex.: Nacional" />
+          </label>
+          <label class="field-label">
+            Edição / Ano
+            <input name="edicao" type="number" placeholder="Ex.: 2024" />
+          </label>
         </div>
 
-        <input id="bookId" name="id" type="hidden" />
-        <div class="form-grid">
-          <label>Título * <input name="titulo" type="text" required /></label>
-          <label>Autor * <input name="autor" type="text" required /></label>
-          <label>País <input name="pais" type="text" /></label>
-          <label>Editora <input name="editora" type="text" /></label>
-          <label>Lançamento <input name="lancamento" type="number" /></label>
-          <label>Edição <input name="edicao" type="number" /></label>
-          <label>Páginas <input name="paginas" type="number" min="0" /></label>
-          <label>Gênero <input name="genero" type="text" /></label>
-          <label>Formato <input name="formato" type="text" placeholder="Físico, eBook..." /></label>
-          <label>
+        <div class="field-row">
+          <label class="field-label">
             Status
             <select name="status">
               <option value="">—</option>
@@ -318,7 +677,29 @@
               <option value="Abandonado">Abandonado</option>
             </select>
           </label>
-          <label>
+          <label class="field-label">
+            Formato
+            <input name="formato" type="text" placeholder="Físico, eBook..." />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label">
+            Editora
+            <input name="editora" type="text" placeholder="Ex.: Companhia das Letras" />
+          </label>
+          <label class="field-label">
+            País
+            <input name="pais" type="text" placeholder="Ex.: Brasil" />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field-label">
+            Páginas
+            <input name="paginas" type="number" min="0" placeholder="Ex.: 320" />
+          </label>
+          <label class="field-label">
             Avaliação (0–5)
             <select name="avaliacao">
               <option value="0">0 (☆☆☆☆☆)</option>
@@ -329,55 +710,21 @@
               <option value="5">5 (★★★★★)</option>
             </select>
           </label>
-          <label>Tags (separadas por |) <input name="tags" type="text" placeholder="clássico|nacional" /></label>
         </div>
 
-        <label style="display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:.85rem;">
+        <label class="field-label">
           Observações
-          <textarea name="obs" rows="2"></textarea>
+          <textarea name="obs" rows="3" placeholder="Notas pessoais sobre o livro..."></textarea>
         </label>
-
-        <div class="catalog-actions" style="margin-top:12px;">
-          <button type="submit">Salvar livro</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="catalog-stats" aria-label="Estatísticas">
-      <div class="stat-card"><span class="book-meta">Total</span><strong id="statTotal">0</strong></div>
-      <div class="stat-card"><span class="book-meta">Lidos</span><strong id="statRead">0</strong></div>
-      <div class="stat-card"><span class="book-meta">Lendo</span><strong id="statReading">0</strong></div>
-      <div class="stat-card"><span class="book-meta">Páginas</span><strong id="statPages">0</strong></div>
-    </section>
-
-    <section class="panel-box catalog-filters">
-      <input id="searchInput" type="search" placeholder="Buscar por título, autor, editora, gênero, obs..." style="flex:1;min-width:220px;" />
-      <select id="statusFilter">
-        <option value="all">Todos os status</option>
-        <option value="Lido">Lido</option>
-        <option value="Lendo">Lendo</option>
-        <option value="Relendo">Relendo</option>
-        <option value="Quero Ler">Quero Ler</option>
-        <option value="Na fila infinita">Na fila infinita</option>
-        <option value="Meh">Meh</option>
-        <option value="Abandonado">Abandonado</option>
-      </select>
-      <select id="formatFilter">
-        <option value="all">Todos os formatos</option>
-      </select>
-    </section>
-
-    <section id="catalogGrid" class="catalog-grid"></section>
-  </main>
-
-  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="catalog-topbar">
-        <h2 id="modalTitle"></h2>
-        <button id="btnCloseModal" type="button">Fechar</button>
       </div>
-      <div id="modalBody" class="book-meta" style="display:grid;gap:6px;"></div>
-    </div>
+
+      <datalist id="genreSuggestions"></datalist>
+
+      <div class="drawer-foot">
+        <button id="btnCancelDrawer" class="mini-btn" type="button" style="padding:0.6rem 1rem;">Cancelar</button>
+        <button class="btn-add" type="submit">✓ Salvar</button>
+      </div>
+    </form>
   </div>
 
   <div id="toast" class="toast-msg" hidden></div>
@@ -393,14 +740,20 @@
       exportCSV,
       importBooksFile,
       resetCatalogToBase,
-      saveCatalogToRepo,
     } from '../js/io.js';
 
     const CATALOG_URL = '../data/catalogo.json';
-    const REPO_CFG_KEY = 'biblioteca_pessoal_repo_cfg_v1';
+    const PALETTE = [
+      '#7a4923', '#d48b1b', '#276b53', '#496d88', '#b84a39',
+      '#8d5b34', '#5b3922', '#556b58', '#8c4a12', '#2f6d5d',
+      '#43617a', '#9e3b2b', '#b8ae9f',
+    ];
 
     let books = [];
-    let statusTimer = null;
+    let viewMode = 'shelf'; // 'shelf' | 'list'
+    let activeGenre = 'all';
+    let secondaryField = 'status';
+    let secondaryValue = 'all';
     let toastTimer = null;
 
     const $ = (id) => document.getElementById(id);
@@ -416,157 +769,343 @@
       el.textContent = msg;
       el.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
     }
 
-    function markSaved(text = 'Salvo agora') {
-      const el = $('saveStatus');
-      el.textContent = text;
-      clearTimeout(statusTimer);
-      statusTimer = setTimeout(() => {
-        el.textContent = `Salvo automaticamente · ${books.length} livros`;
-      }, 1800);
+    function getGenreColor(genre) {
+      if (!genre) return '#b8ae9f';
+      let hash = 0;
+      for (let i = 0; i < genre.length; i++) {
+        hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
+      }
+      return PALETTE[hash % PALETTE.length];
     }
 
-    const quotaHandler = () =>
-      showToast('Limite do navegador atingido. Exporte um backup JSON.');
+    function getGenreCounts() {
+      const map = new Map();
+      for (const b of books) {
+        const key = (b.genero || '').trim() || 'Sem gênero';
+        map.set(key, (map.get(key) || 0) + 1);
+      }
+      return [...map.entries()].sort((a, b) => {
+        if (a[0] === 'Sem gênero') return 1;
+        if (b[0] === 'Sem gênero') return -1;
+        return b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR');
+      });
+    }
 
-    function syncFormatFilter() {
-      const sel = $('formatFilter');
-      const current = sel.value;
-      const formats = [...new Set(books.map((b) => b.formato).filter(Boolean))].sort((a, b) =>
-        a.localeCompare(b, 'pt-BR')
-      );
+    function renderHeaderMeta() {
+      const withPages = books.filter((b) => Number(b.paginas) > 0).length;
+      $('shelfKicker').textContent = `ESTANTE PESSOAL · ${books.length} LIVROS · ${withPages} COM PÁGINAS`;
+      $('saveStatus').textContent = `Base local · ${books.length} livros`;
+    }
+
+    function syncGenreControls() {
+      const counts = getGenreCounts();
+      const sel = $('genreSelect');
+      const datalist = $('genreSuggestions');
+
       sel.innerHTML =
-        '<option value="all">Todos os formatos</option>' +
-        formats.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
-      if (formats.includes(current)) sel.value = current;
+        `<option value="all">Todos os gêneros (${books.length})</option>` +
+        counts
+          .map(([g, n]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${n})</option>`)
+          .join('');
+      sel.value = [...sel.options].some((o) => o.value === activeGenre) ? activeGenre : 'all';
+      activeGenre = sel.value;
+
+      datalist.innerHTML = counts
+        .filter(([g]) => g !== 'Sem gênero')
+        .map(([g]) => `<option value="${escapeHtml(g)}"></option>`)
+        .join('');
     }
 
-    function renderStats() {
-      $('statTotal').textContent = String(books.length);
-      $('statRead').textContent = String(books.filter((b) => b.status === 'Lido').length);
-      $('statReading').textContent = String(
-        books.filter((b) => b.status === 'Lendo' || b.status === 'Relendo').length
-      );
-      const totalPages = books.reduce((sum, b) => sum + (Number(b.paginas) || 0), 0);
-      $('statPages').textContent = totalPages.toLocaleString('pt-BR');
+    function syncSecondaryControls() {
+      const values = [
+        ...new Set(
+          books
+            .map((b) => String(b[secondaryField] ?? '').trim())
+            .filter(Boolean)
+        ),
+      ].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
+
+      const sel = $('secondaryValueSelect');
+      sel.innerHTML =
+        '<option value="all">Todos (A–Z)</option>' +
+        values.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
+
+      sel.value = values.includes(secondaryValue) ? secondaryValue : 'all';
+      secondaryValue = sel.value;
     }
 
-    function renderGrid() {
+    function renderGenreDistribution() {
+      const counts = getGenreCounts();
+      const total = books.length || 1;
+
+      $('genreBar').innerHTML = counts
+        .map(([g, n]) => {
+          const pct = Math.max((n / total) * 100, 1.2);
+          return `<button type="button" class="genre-bar-seg" style="width:${pct}%;background:${getGenreColor(g)}" title="${escapeHtml(g)} (${n})" data-genre="${escapeHtml(g)}"></button>`;
+        })
+        .join('');
+
+      $('genrePills').innerHTML = counts
+        .map(([g, n]) => {
+          const active = activeGenre === g ? ' is-active' : '';
+          return `
+            <button type="button" class="genre-pill${active}" data-genre="${escapeHtml(g)}">
+              <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
+              <span>${escapeHtml(g)}</span>
+              <span class="genre-pill-count">${n}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function getFilteredBooks() {
       const q = $('searchInput').value;
-      const st = $('statusFilter').value;
-      const fmt = $('formatFilter').value;
-
-      const list = filterBooks(books, q).filter((b) => {
-        if (st !== 'all' && b.status !== st) return false;
-        if (fmt !== 'all' && b.formato !== fmt) return false;
+      return filterBooks(books, q).filter((b) => {
+        if (activeGenre !== 'all') {
+          const g = (b.genero || '').trim() || 'Sem gênero';
+          if (g !== activeGenre) return false;
+        }
+        if (secondaryValue !== 'all') {
+          const v = String(b[secondaryField] ?? '').trim();
+          if (v !== secondaryValue) return false;
+        }
         return true;
       });
+    }
 
-      const grid = $('catalogGrid');
-      if (!list.length) {
-        grid.innerHTML = '<p class="book-meta">Nenhum livro encontrado.</p>';
+    function renderViews() {
+      const filtered = getFilteredBooks();
+      $('resultCounter').textContent = `Exibindo ${filtered.length} de ${books.length}`;
+
+      const hasFilter = Boolean($('searchInput').value.trim()) || activeGenre !== 'all' || secondaryValue !== 'all';
+      $('btnClearFilters').hidden = !hasFilter;
+
+      $('btnViewShelf').setAttribute('aria-pressed', String(viewMode === 'shelf'));
+      $('btnViewList').setAttribute('aria-pressed', String(viewMode === 'list'));
+      $('shelfGrid').hidden = viewMode !== 'shelf';
+      $('listView').hidden = viewMode !== 'list';
+
+      if (!filtered.length) {
+        $('shelfGrid').innerHTML = '<div class="shelf-card">Nenhum livro encontrado para os filtros atuais.</div>';
+        $('listBody').innerHTML = '<tr><td colspan="6">Nenhum livro encontrado.</td></tr>';
         return;
       }
 
-      grid.innerHTML = list
-        .map(
-          (b) => `
-          <article class="book-card" data-id="${escapeHtml(b.id)}">
-            <strong>${escapeHtml(b.titulo || '(Sem título)')}</strong>
-            <div class="book-meta">${escapeHtml(b.autor || '-')}</div>
-            <div class="book-meta">
-              ${[b.status, b.formato, b.genero].filter(Boolean).map(escapeHtml).join(' · ') || 'Sem classificação'}
-            </div>
-            <div class="book-meta">
-              ${b.paginas ? `${escapeHtml(b.paginas)} págs` : ''}
-              ${b.avaliacao_estrelas ? ` · ${escapeHtml(b.avaliacao_estrelas)}` : ''}
-            </div>
-            ${b.obs ? `<p class="book-meta">${escapeHtml(b.obs)}</p>` : ''}
-            <div class="book-actions">
-              <button type="button" data-action="view" data-id="${escapeHtml(b.id)}">Detalhes</button>
-              <button type="button" data-action="edit" data-id="${escapeHtml(b.id)}">Editar</button>
-              <button type="button" data-action="delete" data-id="${escapeHtml(b.id)}">Excluir</button>
-            </div>
-          </article>`
-        )
-        .join('');
+      if (viewMode === 'shelf') {
+        $('shelfGrid').innerHTML = filtered
+          .map((b) => {
+            const g = (b.genero || '').trim() || 'Sem gênero';
+            const meta = [b.edicao ? `Ed. ${b.edicao}` : '', b.status || '', b.formato || '']
+              .filter(Boolean)
+              .join(' · ');
+            return `
+              <article class="shelf-card" data-id="${escapeHtml(b.id)}">
+                <span class="shelf-card-badge">
+                  <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
+                  ${escapeHtml(g)}
+                </span>
+                <h2 class="shelf-card-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
+                <p class="shelf-card-author">✎ ${escapeHtml(b.autor || '-')}</p>
+                <div class="shelf-card-footer">
+                  <span>${escapeHtml(meta || '—')}</span>
+                  <div class="card-icon-actions">
+                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
+                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      } else {
+        $('listBody').innerHTML = filtered
+          .map((b) => {
+            const g = (b.genero || '').trim() || 'Sem gênero';
+            const statusFmt = [b.status, b.formato].filter(Boolean).join(' · ') || '—';
+            return `
+              <tr data-id="${escapeHtml(b.id)}">
+                <td><strong>${escapeHtml(b.titulo || '(Sem título)')}</strong></td>
+                <td>${escapeHtml(b.autor || '-')}</td>
+                <td>
+                  <span class="shelf-card-badge">
+                    <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
+                    ${escapeHtml(g)}
+                  </span>
+                </td>
+                <td>${escapeHtml(statusFmt)}</td>
+                <td>${escapeHtml(b.edicao || '—')}</td>
+                <td>
+                  <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
+                  <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
     }
 
     function renderAll() {
-      syncFormatFilter();
-      renderStats();
-      renderGrid();
-      $('saveStatus').textContent = `Catálogo carregado · ${books.length} livros`;
+      renderHeaderMeta();
+      syncGenreControls();
+      syncSecondaryControls();
+      renderGenreDistribution();
+      renderViews();
     }
 
-    function openForm(book = null) {
+    function openDrawer(book = null) {
       const form = $('bookForm');
-      $('bookFormPanel').hidden = false;
-      $('bookFormTitle').textContent = book ? 'Editar livro' : 'Novo livro';
+      $('drawerTitle').textContent = book ? 'Editar livro' : 'Adicionar livro';
       form.elements.id.value = book ? String(book.id) : String(nextBookId(books));
       form.elements.titulo.value = book?.titulo ?? '';
       form.elements.autor.value = book?.autor && book.autor !== '-' ? book.autor : '';
-      form.elements.pais.value = book?.pais ?? '';
-      form.elements.editora.value = book?.editora ?? '';
-      form.elements.lancamento.value = book?.lancamento ?? '';
-      form.elements.edicao.value = book?.edicao ?? '';
-      form.elements.paginas.value = book?.paginas ?? '';
       form.elements.genero.value = book?.genero ?? '';
-      form.elements.formato.value = book?.formato ?? '';
+      form.elements.edicao.value = book?.edicao ?? '';
       form.elements.status.value = book?.status ?? '';
+      form.elements.formato.value = book?.formato ?? '';
+      form.elements.editora.value = book?.editora ?? '';
+      form.elements.pais.value = book?.pais ?? '';
+      form.elements.paginas.value = book?.paginas ?? '';
       form.elements.avaliacao.value = String(book?.avaliacao ?? 0);
-      form.elements.tags.value = Array.isArray(book?.tags) ? book.tags.join('|') : '';
       form.elements.obs.value = book?.obs ?? '';
+      $('drawerBackdrop').classList.add('is-open');
       form.elements.titulo.focus();
     }
 
-    function closeForm() {
+    function closeDrawer() {
       $('bookForm').reset();
-      $('bookFormPanel').hidden = true;
+      $('drawerBackdrop').classList.remove('is-open');
     }
 
-    function openModal(book) {
-      $('modalTitle').textContent = book.titulo || '(Sem título)';
-      const rows = [
-        ['Autor', book.autor],
-        ['País', book.pais],
-        ['Editora', book.editora],
-        ['Lançamento', book.lancamento],
-        ['Edição', book.edicao],
-        ['Páginas', book.paginas],
-        ['Gênero', book.genero],
-        ['Formato', book.formato],
-        ['Status', book.status],
-        ['Avaliação', book.avaliacao_estrelas],
-        ['Tags', Array.isArray(book.tags) ? book.tags.join(', ') : ''],
-        ['Observações', book.obs],
-      ].filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '');
+    function handleActionClick(e) {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const book = books.find((b) => String(b.id) === String(btn.dataset.id));
+      if (!book) return;
 
-      $('modalBody').innerHTML = rows
-        .map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`)
-        .join('');
-      $('bookModal').classList.add('is-open');
+      if (btn.dataset.action === 'edit') openDrawer(book);
+      if (btn.dataset.action === 'delete') {
+        books = removeBook(books, book.id, {
+          onQuotaError: () => showToast('Limite do navegador atingido.'),
+        });
+        renderAll();
+        showToast('Livro removido.');
+      }
     }
 
-    function closeModal() {
-      $('bookModal').classList.remove('is-open');
+    function handleGenreClick(e) {
+      const el = e.target.closest('[data-genre]');
+      if (!el) return;
+      const picked = el.dataset.genre;
+      activeGenre = activeGenre === picked ? 'all' : picked;
+      renderAll();
     }
 
-    function loadRepoConfig() {
+    // Eventos
+    $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
+    $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
+
+    $('btnOpenDrawer').addEventListener('click', () => openDrawer(null));
+    $('btnCloseDrawer').addEventListener('click', closeDrawer);
+    $('btnCancelDrawer').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'drawerBackdrop') closeDrawer();
+    });
+
+    $('searchInput').addEventListener('input', renderViews);
+    $('genreSelect').addEventListener('change', (e) => { activeGenre = e.target.value; renderAll(); });
+    $('secondaryFieldSelect').addEventListener('change', (e) => {
+      secondaryField = e.target.value;
+      secondaryValue = 'all';
+      renderAll();
+    });
+    $('secondaryValueSelect').addEventListener('change', (e) => {
+      secondaryValue = e.target.value;
+      renderViews();
+    });
+
+    $('btnClearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      activeGenre = 'all';
+      secondaryValue = 'all';
+      renderAll();
+    });
+
+    $('genreBar').addEventListener('click', handleGenreClick);
+    $('genrePills').addEventListener('click', handleGenreClick);
+    $('shelfGrid').addEventListener('click', handleActionClick);
+    $('listBody').addEventListener('click', handleActionClick);
+
+    $('bookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const existing = books.find((b) => String(b.id) === String(fd.get('id')));
+      const rating = Number(fd.get('avaliacao') || 0);
+
+      books = upsertBook(
+        books,
+        {
+          id: fd.get('id') || nextBookId(books),
+          titulo: fd.get('titulo'),
+          autor: fd.get('autor'),
+          genero: fd.get('genero'),
+          edicao: fd.get('edicao'),
+          status: fd.get('status'),
+          formato: fd.get('formato'),
+          editora: fd.get('editora'),
+          pais: fd.get('pais'),
+          paginas: fd.get('paginas'),
+          avaliacao: rating,
+          avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
+          obs: fd.get('obs'),
+          tags: existing?.tags ?? [],
+        },
+        { onQuotaError: () => showToast('Limite do navegador atingido.') }
+      );
+      closeDrawer();
+      renderAll();
+      showToast('Livro salvo.');
+    });
+
+    $('btnExportJson').addEventListener('click', () => exportJSON(books, 'catalogo.json'));
+    $('btnExportCsv').addEventListener('click', () => exportCSV(books, 'catalogo - Minha Biblioteca.csv'));
+    $('importFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
       try {
-        const cfg = JSON.parse(sessionStorage.getItem(REPO_CFG_KEY) || '{}');
-        $('repoOwner').value = cfg.owner || '';
-        $('repoName').value = cfg.repo || '';
-      } catch {}
-    }
+        books = await importBooksFile(file);
+        renderAll();
+        showToast('Arquivo importado.');
+      } catch (err) {
+        showToast(err.message || 'Arquivo inválido.');
+      }
+      e.target.value = '';
+    });
+
+    $('btnReloadBase').addEventListener('click', async () => {
+      books = await loadInitialBooks(CATALOG_URL, { forceReload: true });
+      renderAll();
+      showToast('Catálogo recarregado.');
+    });
+
+    $('btnResetBase').addEventListener('click', async () => {
+      books = await resetCatalogToBase(CATALOG_URL);
+      renderAll();
+      showToast('Base restaurada.');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDrawer();
+    });
 
     async function boot() {
-      loadRepoConfig();
-      const firstRun = new URLSearchParams(location.search).get('reload') === '1';
+      const forceReload = new URLSearchParams(location.search).get('reload') === '1';
       try {
-        books = await loadInitialBooks(CATALOG_URL, { forceReload: firstRun });
+        books = await loadInitialBooks(CATALOG_URL, { forceReload });
       } catch (err) {
         console.error(err);
         books = [];
@@ -575,125 +1114,7 @@
       renderAll();
     }
 
-    $('btnNewBook').addEventListener('click', () => openForm(null));
-    $('btnCancelForm').addEventListener('click', closeForm);
-
-    $('bookForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fd = new FormData(e.currentTarget);
-      const rating = Number(fd.get('avaliacao') || 0);
-      books = upsertBook(
-        books,
-        {
-          id: fd.get('id') || nextBookId(books),
-          titulo: fd.get('titulo'),
-          autor: fd.get('autor'),
-          pais: fd.get('pais'),
-          editora: fd.get('editora'),
-          lancamento: fd.get('lancamento'),
-          edicao: fd.get('edicao'),
-          paginas: fd.get('paginas'),
-          genero: fd.get('genero'),
-          formato: fd.get('formato'),
-          status: fd.get('status'),
-          avaliacao: rating,
-          avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
-          tags: fd.get('tags'),
-          obs: fd.get('obs'),
-        },
-        { onQuotaError: quotaHandler }
-      );
-      closeForm();
-      renderAll();
-      markSaved();
-      showToast('Livro salvo.');
-    });
-
-    $('catalogGrid').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const book = books.find((b) => String(b.id) === String(id));
-      if (!book) return;
-
-      if (btn.dataset.action === 'view') openModal(book);
-      if (btn.dataset.action === 'edit') openForm(book);
-      if (btn.dataset.action === 'delete') {
-        books = removeBook(books, id, { onQuotaError: quotaHandler });
-        renderAll();
-        markSaved();
-        showToast('Livro removido.');
-      }
-    });
-
-    $('btnCloseModal').addEventListener('click', closeModal);
-    $('bookModal').addEventListener('click', (e) => {
-      if (e.target.id === 'bookModal') closeModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    $('searchInput').addEventListener('input', renderGrid);
-    $('statusFilter').addEventListener('change', renderGrid);
-    $('formatFilter').addEventListener('change', renderGrid);
-
-    $('btnReloadBase').addEventListener('click', async () => {
-      books = await loadInitialBooks(CATALOG_URL, { forceReload: true });
-      renderAll();
-      showToast('Catálogo recarregado do JSON.');
-    });
-
-    $('btnExportJson').addEventListener('click', () => exportJSON(books, 'catalogo.json'));
-    $('btnExportCsv').addEventListener('click', () => exportCSV(books, 'catalogo - Minha Biblioteca.csv'));
-
-    $('importFileInput').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        books = await importBooksFile(file, { onQuotaError: quotaHandler });
-        renderAll();
-        markSaved();
-        showToast('Arquivo importado.');
-      } catch (err) {
-        showToast(err.message || 'Arquivo inválido.');
-      }
-      e.target.value = '';
-    });
-
-    $('btnResetConfirm').addEventListener('click', () => { $('resetConfirmBar').hidden = false; });
-    $('btnCancelReset').addEventListener('click', () => { $('resetConfirmBar').hidden = true; });
-    $('btnConfirmReset').addEventListener('click', async () => {
-      books = await resetCatalogToBase(CATALOG_URL);
-      $('resetConfirmBar').hidden = true;
-      renderAll();
-      showToast('Base restaurada.');
-    });
-
-    $('btnToggleRepoSync').addEventListener('click', () => {
-      const panel = $('repoSyncPanel');
-      panel.hidden = !panel.hidden;
-    });
-
-    $('btnPushRepo').addEventListener('click', async () => {
-      const owner = $('repoOwner').value.trim();
-      const repo = $('repoName').value.trim();
-      const token = $('repoToken').value.trim();
-      if (!owner || !repo || !token) {
-        showToast('Preencha owner, repo e token.');
-        return;
-      }
-      sessionStorage.setItem(REPO_CFG_KEY, JSON.stringify({ owner, repo }));
-      try {
-        await saveCatalogToRepo(books, { owner, repo, token });
-        showToast('Workflow disparado no GitHub.');
-      } catch (err) {
-        showToast(err.message || 'Falha ao enviar.');
-      }
-    });
-
     boot();
   </script>
 </body>
 </html>
-```[cite: 1, 2, 3]
