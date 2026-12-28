@@ -1,1 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — Radar Literário</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    .catalog-header {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .catalog-header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3) var(--space-4);
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      line-height: 1.05;
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--purple);
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .field-grow {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 720px) {
+      .field-grow {
+        grid-column: span 1;
+      }
+    }
+
+    .field-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding-left: 0.25rem;
+    }
+
+    .filter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .chip.is-active,
+    .chip:hover {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 40%, transparent);
+      color: var(--green);
+    }
+
+    .toggle-obs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple);
+    }
+
+    .book-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .badge.green {
+      background: var(--green-soft);
+      border-color: color-mix(in srgb, var(--green) 35%, transparent);
+      color: var(--green);
+    }
+
+    .badge.purple {
+      background: var(--purple-soft);
+      border-color: color-mix(in srgb, var(--purple) 35%, transparent);
+      color: var(--purple);
+    }
+
+    .book-title {
+      margin: 0.25rem 0 0.2rem;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.15;
+      color: var(--green);
+      font-weight: 400;
+    }
+
+    .book-author {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.9rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.65rem;
+    }
+
+    .book-stars {
+      color: var(--purple);
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+    }
+
+    .book-obs {
+      margin: 0.55rem 0 0;
+      padding: 0.55rem 0.75rem;
+      border-left: 3px solid var(--purple);
+      background: var(--purple-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Radar Literário — Início">
+        <span class="brand-mark">RL</span>
+        <span>Radar Literário</span>
+      </a>
+
+      <nav class="nav sans" aria-label="Navegação principal">
+        <a href="../index.html">Radar</a>
+        <a href="./catalogo.html" aria-current="page">Catálogo</a>
+        <a href="./desejos.html">Desejos</a>
+        <a href="./lidos-no-ano.html">Lidos no ano</a>
+        <a href="./resenhas.html">Resenhas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="catalog-header" aria-label="Resumo e filtros do catálogo">
+      <div class="catalog-header-top">
+        <div>
+          <p class="eyebrow sans">Acervo Pessoal • Minha Biblioteca</p>
+          <h1>Catálogo</h1>
+          <p class="muted sans" id="catalog-summary-line">
+            Carregando métricas do acervo…
+          </p>
+        </div>
+
+        <div class="catalog-actions sans">
+          <button class="btn alt" type="button" id="clear-filters-btn">
+            Limpar filtros
+          </button>
+        </div>
+      </div>
+
+      <section class="stats-grid sans" aria-label="Estatísticas do catálogo">
+        <article class="stat-card">
+          <span class="stat-label">Total de livros</span>
+          <strong class="stat-value" id="stat-total">—</strong>
+          <span class="stat-sub" id="stat-filtered-sub">0 exibidos</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Lidos</span>
+          <strong class="stat-value" id="stat-read">—</strong>
+          <span class="stat-sub" id="stat-read-pct">0% do acervo</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Formatos</span>
+          <strong class="stat-value" id="stat-formats">—</strong>
+          <span class="stat-sub" id="stat-formats-sub">Físico • eBook</span>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">5 estrelas</span>
+          <strong class="stat-value" id="stat-5stars">—</strong>
+          <span class="stat-sub" id="stat-obs-sub">0 com observações</span>
+        </article>
+      </section>
+
+      <form class="filter-panel sans" id="catalog-filters" autocomplete="off">
+        <div class="filter-row">
+          <label class="field field-grow">
+            <span class="field-label">Buscar</span>
+            <input
+              type="search"
+              id="filter-search"
+              placeholder="Título, autor, editora, país ou OBS…"
+            />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Status</span>
+            <select id="filter-status">
+              <option value="">Todos</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Formato</span>
+            <select id="filter-format">
+              <option value="">Todos</option>
+              <option value="Físico">Físico</option>
+              <option value="eBook">eBook</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Gênero</span>
+            <select id="filter-genre">
+              <option value="">Todos</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Avaliação</span>
+            <select id="filter-rating">
+              <option value="">Todas</option>
+              <option value="5">★★★★★ (5)</option>
+              <option value="4">★★★★☆+ (4+)</option>
+              <option value="3">★★★☆☆+ (3+)</option>
+              <option value="0">Sem avaliação</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Ordenar por</span>
+            <select id="filter-sort">
+              <option value="autor">Autor (A–Z)</option>
+              <option value="titulo">Título (A–Z)</option>
+              <option value="avaliacao">Maior avaliação</option>
+              <option value="paginas">Mais páginas</option>
+              <option value="recente">Edição mais recente</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-meta">
+          <div class="quick-chips" id="quick-status-chips" role="group" aria-label="Atalhos de status">
+            <button type="button" class="chip is-active" data-status="">Todos</button>
+            <button type="button" class="chip" data-status="Lido">Lidos</button>
+            <button type="button" class="chip" data-status="Quero Ler">Quero ler</button>
+            <button type="button" class="chip" data-status="Na fila infinita">Fila infinita</button>
+            <button type="button" class="chip" data-status="Lendo">Lendo</button>
+            <button type="button" class="chip" data-status="Relendo">Relendo</button>
+            <button type="button" class="chip" data-status="Abandonado">Abandonados</button>
+          </div>
+
+          <label class="toggle-obs">
+            <input type="checkbox" id="filter-obs-only" />
+            <span>Apenas com OBS</span>
+          </label>
+        </div>
+      </form>
+    </header>
+
+    <section class="block" style="border-bottom: 0; padding-top: 2rem;">
+      <div id="book-grid" class="book-grid"></div>
+    </section>
+
+    <footer class="site-footer sans">
+      <span>Radar Literário — Catálogo</span>
+      <span><a href="../index.html" style="color: var(--green);">Voltar ao Radar</a></span>
+    </footer>
+  </main>
+
+  <script type="module">
+    const esc = (s = "") => String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
+
+    const $ = (id) => document.getElementById(id);
+
+    const grid = $("book-grid");
+    const searchEl = $("filter-search");
+    const statusEl = $("filter-status");
+    const formatEl = $("filter-format");
+    const genreEl = $("filter-genre");
+    const ratingEl = $("filter-rating");
+    const sortEl = $("filter-sort");
+    const obsEl = $("filter-obs-only");
+    const clearBtn = $("clear-filters-btn");
+    const chipsWrap = $("quick-status-chips");
+
+    let books = [];
+
+    function syncChips(activeStatus) {
+      chipsWrap.querySelectorAll(".chip").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.status === activeStatus);
+      });
+    }
+
+    function updateStats(filtered) {
+      const total = books.length;
+      const readCount = books.filter((b) => b.status === "Lido").length;
+      const physicalCount = books.filter((b) => b.formato === "Físico").length;
+      const ebookCount = books.filter((b) => b.formato === "eBook").length;
+      const fiveStars = books.filter((b) => Number(b.avaliacao) === 5).length;
+      const withObs = books.filter((b) => Boolean(b.obs && b.obs.trim())).length;
+      const readPct = total ? Math.round((readCount / total) * 100) : 0;
+
+      $("stat-total").textContent = total;
+      $("stat-filtered-sub").textContent = `${filtered.length} exibidos`;
+      $("stat-read").textContent = readCount;
+      $("stat-read-pct").textContent = `${readPct}% do acervo`;
+      $("stat-formats").textContent = `${physicalCount}/${ebookCount}`;
+      $("stat-formats-sub").textContent = "Físico • eBook";
+      $("stat-5stars").textContent = fiveStars;
+      $("stat-obs-sub").textContent = `${withObs} com observações`;
+
+      $("catalog-summary-line").textContent =
+        `Mostrando ${filtered.length} de ${total} livros • ${readCount} lidos • ${withObs} com notas/OBS.`;
+    }
+
+    function renderBooks(filtered) {
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="muted sans">Nenhum livro encontrado com esses filtros.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((b) => {
+        const statusBadge = b.status === "Lido"
+          ? `<span class="badge green sans">${esc(b.status)}</span>`
+          : b.status
+            ? `<span class="badge purple sans">${esc(b.status)}</span>`
+            : `<span class="badge sans">Sem status</span>`;
+
+        const metaParts = [
+          b.editora && `Editora: ${esc(b.editora)}`,
+          b.paginas && `${esc(b.paginas)} pág.`,
+          b.lancamento && `Lanç. ${esc(b.lancamento)}`,
+          b.pais && esc(b.pais),
+        ].filter(Boolean);
+
+        return `
+          <article class="book-card">
+            <div>
+              <div class="book-top sans">
+                ${statusBadge}
+                <span class="badge">${esc(b.formato || "—")}</span>
+              </div>
+              <h2 class="book-title">${esc(b.titulo)}</h2>
+              <p class="book-author">${esc(b.autor)}</p>
+              ${b.genero ? `<p class="sans" style="margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--purple);">${esc(b.genero)}</p>` : ""}
+              ${b.obs ? `<p class="book-obs sans">${esc(b.obs)}</p>` : ""}
+            </div>
+
+            <div class="book-meta sans">
+              <span class="book-stars" aria-label="Avaliação ${esc(b.avaliacao || 0)} de 5">${esc(b.avaliacao_estrelas || "☆☆☆☆☆")}</span>
+              ${metaParts.map((m) => `<span>${m}</span>`).join("")}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function populateFilters() {
+      const statuses = [...new Set(books.map((b) => b.status).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+      );
+      const genres = [...new Set(books.map((b) => b.genero).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+      );
+
+      statusEl.innerHTML =
+        '<option value="">Todos</option>' +
+        statuses.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+
+      genreEl.innerHTML =
+        '<option value="">Todos</option>' +
+        genres.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+    }
+
+    function applyFilters() {
+      const q = searchEl.value.trim().toLowerCase();
+      const st = statusEl.value;
+      const fmt = formatEl.value;
+      const gen = genreEl.value;
+      const rat = ratingEl.value;
+      const onlyObs = obsEl.checked;
+      const sort = sortEl.value;
+
+      syncChips(st);
+
+      const filtered = books
+        .filter((b) => {
+          if (st && b.status !== st) return false;
+          if (fmt && b.formato !== fmt) return false;
+          if (gen && b.genero !== gen) return false;
+          if (onlyObs && !(b.obs && b.obs.trim())) return false;
+
+          const rating = Number(b.avaliacao || 0);
+          if (rat === "5" && rating < 5) return false;
+          if (rat === "4" && rating < 4) return false;
+          if (rat === "3" && rating < 3) return false;
+          if (rat === "0" && rating !== 0) return false;
+
+          if (q) {
+            const hay = [b.titulo, b.autor, b.editora, b.pais, b.genero, b.obs]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (sort === "titulo") return (a.titulo || "").localeCompare(b.titulo || "", "pt-BR");
+          if (sort === "avaliacao") {
+            return (Number(b.avaliacao || 0) - Number(a.avaliacao || 0)) ||
+              (a.autor || "").localeCompare(b.autor || "", "pt-BR");
+          }
+          if (sort === "paginas") {
+            return (Number(b.paginas || 0) - Number(a.paginas || 0)) ||
+              (a.autor || "").localeCompare(b.autor || "", "pt-BR");
+          }
+          if (sort === "recente") {
+            return (Number(b.edicao || b.lancamento || 0) - Number(a.edicao || a.lancamento || 0));
+          }
+          return (a.autor || "").localeCompare(b.autor || "", "pt-BR") ||
+            (a.titulo || "").localeCompare(b.titulo || "", "pt-BR");
+        });
+
+      updateStats(filtered);
+      renderBooks(filtered);
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch("../data/catalogo.json");
+        if (!res.ok) throw new Error("Falha ao carregar JSON");
+        const data = await res.json();
+        books = Array.isArray(data.items) ? data.items : [];
+      } catch {
+        grid.innerHTML = `
+          <div class="hero-card sans">
+            <strong>Não foi possível carregar <code>../data/catalogo.json</code>.</strong>
+            <p class="muted" style="margin-top: 0.35rem;">
+              Confira se o arquivo existe em <code>data/catalogo.json</code> e se o site está rodando via HTTP ou GitHub Pages.
+            </p>
+          </div>
+        `;
+        $("catalog-summary-line").textContent = "Erro ao carregar o acervo.";
+        return;
+      }
+
+      populateFilters();
+      applyFilters();
+    }
+
+    chipsWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      statusEl.value = btn.dataset.status || "";
+      applyFilters();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      searchEl.value = "";
+      statusEl.value = "";
+      formatEl.value = "";
+      genreEl.value = "";
+      ratingEl.value = "";
+      obsEl.checked = false;
+      sortEl.value = "autor";
+      applyFilters();
+    });
+
+    [searchEl, statusEl, formatEl, genreEl, ratingEl, sortEl, obsEl].forEach((el) => {
+      el.addEventListener("input", applyFilters);
+      el.addEventListener("change", applyFilters);
+    });
+
+    loadCatalog();
+  </script>
+</body>
+</html>
