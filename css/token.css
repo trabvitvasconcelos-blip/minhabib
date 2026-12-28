@@ -1,1 +1,192 @@
+/* css/tokens.css
+   Entre Páginas — Design tokens compartilhados
+   Paleta: Bege, Cinza, Verde e Roxo
+   Ícones: SVG minimalistas e coloridos; tipografia na paleta definida
+*/
 
+:root {
+  /* === Superfícies (Bege e Cinza) === */
+  --bg: #f6f2ea;             /* bege claro de fundo */
+  --bg-mist: #eef1ec;        /* névoa verde-acinzentada sutil */
+  --surface: #fffdf9;        /* papel suave para cards e painéis */
+  --surface-alt: #ece8df;    /* bege médio para badges e pills */
+
+  /* === Bordas e Neutros (Cinza) === */
+  --border: #d5d2ca;
+  --border-strong: #b8b5ac;
+  --ink: #2b2d2a;            /* texto principal (cinza-chumbo quente) */
+  --muted: #5f635d;          /* texto secundário */
+
+  /* === Identidade (Verde e Roxo) === */
+  --green: #2f5d46;          /* verde floresta/musgo principal */
+  --green-hover: #244836;
+  --green-soft: #e3ede7;
+
+  --purple: #644a7e;         /* roxo ameixa/lavanda escuro */
+  --purple-hover: #4e3864;
+  --purple-soft: #efeaf5;
+
+  /* === Cores dedicadas aos ícones minimalistas === */
+  --icon-green: #2e7d57;     /* catálogo, acervo, leituras */
+  --icon-purple: #7c4fa3;    /* radar, desejos, favoritos */
+  --icon-amber: #c28738;     /* destaques, avaliações, citações */
+  --icon-slate: #5c6b73;     /* backup, arquivos, configurações */
+  --icon-coral: #c45f5b;     /* alertas, novidades, referências */
+
+  /* === Tipografia === */
+  --font-serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* === Raio de borda === */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* === Espaçamento === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* === Sombras === */
+  --shadow-sm: 0 2px 6px rgba(43, 45, 42, 0.05);
+  --shadow-md: 0 8px 20px rgba(43, 45, 42, 0.08);
+}
+
+/* === Base === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, var(--bg-mist) 0%, transparent 55%),
+    var(--bg);
+  line-height: 1.55;
+}
+
+h1, h2, h3, .brand-title {
+  font-family: var(--font-serif);
+  color: var(--green);
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--purple-hover);
+  text-decoration: underline;
+}
+
+/* === Ícones minimalistas e coloridos === */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sm { width: 15px; height: 15px; }
+.icon-lg { width: 22px; height: 22px; }
+
+.icon-green  { color: var(--icon-green); }
+.icon-purple { color: var(--icon-purple); }
+.icon-amber  { color: var(--icon-amber); }
+.icon-slate  { color: var(--icon-slate); }
+.icon-coral  { color: var(--icon-coral); }
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+
+.icon-badge.is-green  { background: var(--green-soft); color: var(--icon-green); }
+.icon-badge.is-purple { background: var(--purple-soft); color: var(--icon-purple); }
+.icon-badge.is-amber  { background: #f5ebd8; color: var(--icon-amber); }
+.icon-badge.is-coral  { background: #f6e3e2; color: var(--icon-coral); }
+.icon-badge.is-slate  { background: #e6eaec; color: var(--icon-slate); }
+
+/* === Botões, cards e badges === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+  text-decoration: none;
+}
+
+.btn.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fffdf9;
+}
+
+.btn.primary:hover {
+  background: var(--green-hover);
+}
+
+.btn.accent {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.btn.active {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.badge.green  { background: var(--green-soft); color: var(--green); border-color: #c2d9cb; }
+.badge.purple { background: var(--purple-soft); color: var(--purple); border-color: #d6c8e6; }
