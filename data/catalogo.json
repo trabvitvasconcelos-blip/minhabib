@@ -1,0 +1,53 @@
+{
+  "total": 219,
+  "items": [
+    {
+      "id": 1,
+      "autor": "Itamar Vieira Jr",
+      "titulo": "Torto Arado",
+      "pais": "Brasil",
+      "editora": "Todavia",
+      "lancamento": 2018,
+      "edicao": 2019,
+      "paginas": 262,
+      "genero": "Ficção",
+      "formato": "Físico",
+      "status": "Abandonado",
+      "avaliacao": 0,
+      "avaliacao_estrelas": "☆☆☆☆☆",
+      "obs": "não consegui engatar"
+    },
+    {
+      "id": 2,
+      "autor": "John Tiffany",
+      "titulo": "Harry Potter e a criança amaldiçoada",
+      "pais": "Reino Unido",
+      "editora": "Rocco",
+      "lancamento": 2016,
+      "edicao": 2016,
+      "paginas": 343,
+      "genero": "Infanto Juvenil",
+      "formato": "Físico",
+      "status": "Abandonado",
+      "avaliacao": 0,
+      "avaliacao_estrelas": "☆☆☆☆☆",
+      "obs": ""
+    },
+    {
+      "id": 3,
+      "autor": "Pilar Quintana",
+      "titulo": "Os Abismos",
+      "pais": "Colômbia",
+      "editora": "Intrínseca",
+      "lancamento": 1972,
+      "edicao": 2022,
+      "paginas": 272,
+      "genero": "Ficção",
+      "formato": "Físico",
+      "status": "Lendo",
+      "avaliacao": 0,
+      "avaliacao_estrelas": "☆☆☆☆☆",
+      "obs": ""
+    }
+  ]
+}
