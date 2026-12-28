@@ -1,54 +1,109 @@
 const STORAGE_KEY = 'biblioteca_pessoal_books_v1';
 const CATALOG_VERSION = 1;
 
-const CSV_COLUMNS = [
-  'id',
-  'autor',
-  'titulo',
-  'pais',
-  'editora',
-  'lancamento',
-  'edicao',
-  'paginas',
-  'genero',
-  'formato',
-  'status',
-  'avaliacao',
-  'avaliacao_estrelas',
-  'obs',
-  'tags',
+// Colunas exatas do CSV do catálogo (sem a linha de título "MINHA BIBLIOTECA")
+export const CATALOG_CSV_HEADERS = [
+  'Autor',
+  'Título',
+  'País',
+  'Editora',
+  'Lançamento',
+  'Edição',
+  'Páginas',
+  'Gênero',
+  'Formato',
+  'Status',
+  'Avaliação',
+  'OBS',
 ];
 
+const HEADER_ALIASES = {
+  autor: 'autor',
+  author: 'autor',
+  titulo: 'titulo',
+  título: 'titulo',
+  title: 'titulo',
+  pais: 'pais',
+  país: 'pais',
+  country: 'pais',
+  editora: 'editora',
+  publisher: 'editora',
+  lancamento: 'lancamento',
+  lançamento: 'lancamento',
+  year: 'lancamento',
+  edicao: 'edicao',
+  edição: 'edicao',
+  edition: 'edicao',
+  paginas: 'paginas',
+  páginas: 'paginas',
+  pages: 'paginas',
+  genero: 'genero',
+  gênero: 'genero',
+  genre: 'genero',
+  formato: 'formato',
+  format: 'formato',
+  status: 'status',
+  avaliacao: 'avaliacao_estrelas',
+  avaliação: 'avaliacao_estrelas',
+  rating: 'avaliacao_estrelas',
+  obs: 'obs',
+  observacao: 'obs',
+  observação: 'obs',
+  notes: 'obs',
+  id: 'id',
+};
+
+function cleanText(val) {
+  const s = String(val ?? '').trim();
+  return /^(nan|null|none|undefined)$/i.test(s) ? '' : s;
+}
+
 function toIntOrNull(val) {
-  if (val === null || val === undefined || val === '') return null;
-  const n = Number.parseInt(String(val).replace(/[^\d-]/g, ''), 10);
-  return Number.isFinite(n) ? n : null;
+  const s = cleanText(val);
+  if (!s) return null;
+  const normalized = s.replace(',', '.');
+  const num = Number(normalized);
+  if (Number.isFinite(num)) return Math.trunc(num);
+  const digits = Number.parseInt(s.replace(/[^\d-]/g, ''), 10);
+  return Number.isFinite(digits) ? digits : null;
+}
+
+function normalizeStars(rawStars, numericRating) {
+  const text = cleanText(rawStars);
+  const filledFromText = (text.match(/★/g) || []).length;
+  const rating = Number.isFinite(Number(numericRating)) && cleanText(numericRating) !== ''
+    ? Math.max(0, Math.min(5, Math.trunc(Number(numericRating))))
+    : Math.max(0, Math.min(5, filledFromText));
+
+  const stars = text.length === 5 && /^[★☆]{5}$/.test(text)
+    ? text
+    : ('★'.repeat(rating) + '☆'.repeat(5 - rating));
+
+  return { avaliacao: rating, avaliacao_estrelas: stars };
 }
 
 export function normalizeBook(raw = {}, index = 0) {
-  const titulo = String(raw.titulo ?? raw.title ?? '').trim();
-  const autor = String(raw.autor ?? raw.author ?? '-').trim() || '-';
-  const formato = String(raw.formato ?? raw.format ?? '').trim();
-  const status = String(raw.status ?? '').trim();
-  const genero = String(raw.genero ?? raw.genre ?? '').trim();
-  const editora = String(raw.editora ?? raw.publisher ?? '').trim();
-  const pais = String(raw.pais ?? raw.country ?? '').trim();
-  const obs = String(raw.obs ?? raw.notes ?? '').trim();
+  const autor = cleanText(raw.autor ?? raw.Autor ?? raw.author) || '-';
+  const titulo = cleanText(raw.titulo ?? raw.Título ?? raw.title);
+  const pais = cleanText(raw.pais ?? raw.País ?? raw.country);
+  const editora = cleanText(raw.editora ?? raw.Editora ?? raw.publisher);
+  const lancamento = toIntOrNull(raw.lancamento ?? raw.Lançamento ?? raw.year);
+  const edicao = toIntOrNull(raw.edicao ?? raw.Edição ?? raw.edition);
+  const paginas = toIntOrNull(raw.paginas ?? raw.Páginas ?? raw.pages);
+  const genero = cleanText(raw.genero ?? raw.Gênero ?? raw.genre);
+  const formato = cleanText(raw.formato ?? raw.Formato ?? raw.format);
+  const status = cleanText(raw.status ?? raw.Status);
+  const obs = cleanText(raw.obs ?? raw.OBS ?? raw.notes);
 
-  const rawRating = raw.avaliacao ?? raw.rating;
-  const starsFromText = String(raw.avaliacao_estrelas ?? '').match(/★/g)?.length;
-  const avaliacao = Number.isFinite(Number(rawRating)) && rawRating !== ''
-    ? Math.max(0, Math.min(5, Number(rawRating)))
-    : (starsFromText ?? 0);
-
-  const avaliacao_estrelas =
-    String(raw.avaliacao_estrelas ?? '').trim() ||
-    ('★'.repeat(avaliacao) + '☆'.repeat(5 - avaliacao));
+  const { avaliacao, avaliacao_estrelas } = normalizeStars(
+    raw.avaliacao_estrelas ?? raw.Avaliação ?? raw.avaliacao,
+    raw.avaliacao
+  );
 
   const tags = Array.isArray(raw.tags)
-    ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
-    : typeof raw.tags === 'string' && raw.tags.trim()
-      ? raw.tags.split('|').map((t) => t.trim()).filter(Boolean)
+    ? raw.tags.map(cleanText).filter(Boolean)
+    : cleanText(raw.tags)
+      ? cleanText(raw.tags).split('|').map(cleanText).filter(Boolean)
       : [];
 
   return {
@@ -57,9 +112,9 @@ export function normalizeBook(raw = {}, index = 0) {
     titulo,
     pais,
     editora,
-    lancamento: toIntOrNull(raw.lancamento ?? raw.year),
-    edicao: toIntOrNull(raw.edicao ?? raw.editionYear),
-    paginas: toIntOrNull(raw.paginas ?? raw.pages),
+    lancamento,
+    edicao,
+    paginas,
     genero,
     formato,
     status,
@@ -67,14 +122,14 @@ export function normalizeBook(raw = {}, index = 0) {
     avaliacao_estrelas,
     obs,
     tags,
-    // aliases para módulos antigos que ainda leem em inglês
+    // aliases para módulos antigos que ainda consultam chaves em inglês
     title: titulo,
     author: autor,
     format: formato,
     genre: genero,
     publisher: editora,
     country: pais,
-    pages: toIntOrNull(raw.paginas ?? raw.pages),
+    pages: paginas,
     notes: obs,
   };
 }
@@ -85,7 +140,10 @@ export function normalizeCatalogPayload(data) {
     : Array.isArray(data?.items)
       ? data.items
       : [];
-  return rawItems.map((item, idx) => normalizeBook(item, idx));
+
+  return rawItems
+    .map((item, idx) => normalizeBook(item, idx))
+    .filter((b) => b.titulo || (b.autor && b.autor !== '-'));
 }
 
 async function fetchJsonWithFallback(primaryUrl) {
@@ -110,7 +168,7 @@ async function fetchJsonWithFallback(primaryUrl) {
 }
 
 export async function loadInitialBooks(
-  url = './data/catalogo.json',
+  url = '../data/catalogo.json',
   { forceReload = false } = {}
 ) {
   if (!forceReload) {
@@ -122,7 +180,7 @@ export async function loadInitialBooks(
           ? parsed
           : (parsed?.version === CATALOG_VERSION && Array.isArray(parsed?.items) ? parsed.items : null);
         if (cachedItems && cachedItems.length > 0) {
-          return cachedItems.map((b, i) => normalizeBook(b, i));
+          return normalizeCatalogPayload(cachedItems);
         }
       } catch {
         // ignora cache corrompido
@@ -145,24 +203,20 @@ export function clearCatalogCache() {
 }
 
 export function filterBooks(books, query = '') {
-  const q = String(query || '').trim().toLowerCase();
+  const q = cleanText(query).toLowerCase();
   if (!q) return books;
 
   return books.filter((b) => {
-    const tags = Array.isArray(b.tags) ? b.tags.join(' ') : String(b.tags || '');
+    const tags = Array.isArray(b.tags) ? b.tags.join(' ') : cleanText(b.tags);
     const haystack = [
       b.titulo,
-      b.title,
       b.autor,
-      b.author,
       b.editora,
       b.pais,
       b.genero,
       b.formato,
       b.status,
       b.obs,
-      b.isbn,
-      b.location,
       tags,
     ]
       .filter(Boolean)
@@ -173,25 +227,38 @@ export function filterBooks(books, query = '') {
 }
 
 export function exportJSON(books, filename = 'catalogo-backup.json') {
-  const normalized = normalizeCatalogPayload(books);
+  const items = normalizeCatalogPayload(books);
   const payload = {
-    total: normalized.length,
+    total: items.length,
     version: CATALOG_VERSION,
-    items: normalized,
+    items,
   };
   downloadFile(JSON.stringify(payload, null, 2), filename, 'application/json;charset=utf-8');
 }
 
-export function exportCSV(books, filename = 'catalogo-backup.csv') {
-  const lines = [CSV_COLUMNS.join(',')];
+export function exportCSV(books, filename = 'catalogo - Minha Biblioteca.csv') {
+  const lines = [
+    'MINHA BIBLIOTECA,,,,,,,,,,,',
+    CATALOG_CSV_HEADERS.join(','),
+  ];
 
   for (const raw of books) {
-    const book = normalizeBook(raw);
-    const row = CSV_COLUMNS.map((col) => {
-      const val = col === 'tags' ? book.tags.join('|') : (book[col] ?? '');
-      return `"${String(val).replaceAll('"', '""')}"`;
-    });
-    lines.push(row.join(','));
+    const b = normalizeBook(raw);
+    const cells = [
+      b.autor,
+      b.titulo,
+      b.pais,
+      b.editora,
+      b.lancamento ?? '',
+      b.edicao ?? '',
+      b.paginas ?? '',
+      b.genero,
+      b.formato,
+      b.status,
+      b.avaliacao_estrelas,
+      b.obs,
+    ];
+    lines.push(cells.map((v) => `"${String(v ?? '').replaceAll('"', '""')}"`).join(','));
   }
 
   downloadFile(lines.join('\n'), filename, 'text/csv;charset=utf-8');
@@ -202,11 +269,12 @@ export async function importBooksFile(file) {
   let books;
 
   if (file.name.toLowerCase().endsWith('.json')) {
-    const parsed = JSON.parse(text);
-    books = normalizeCatalogPayload(parsed);
-    if (!books.length) throw new Error('O JSON precisa conter uma lista ou objeto { items: [...] } com livros.');
+    books = normalizeCatalogPayload(JSON.parse(text));
+    if (!books.length) {
+      throw new Error('O JSON precisa conter uma lista ou objeto { items: [...] } com livros.');
+    }
   } else if (file.name.toLowerCase().endsWith('.csv')) {
-    books = parseCSV(text);
+    books = parseCatalogCSV(text);
   } else {
     throw new Error('Use um arquivo .json ou .csv.');
   }
@@ -218,7 +286,7 @@ export async function importBooksFile(file) {
   return books;
 }
 
-function parseCSV(text) {
+function splitCSVRows(text) {
   const rows = [];
   let row = [];
   let cell = '';
@@ -239,7 +307,7 @@ function parseCSV(text) {
     } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
       if (ch === '\r' && next === '\n') i++;
       row.push(cell);
-      if (row.some((c) => c.trim() !== '')) rows.push(row);
+      if (row.some((c) => cleanText(c) !== '')) rows.push(row);
       row = [];
       cell = '';
     } else {
@@ -249,19 +317,60 @@ function parseCSV(text) {
 
   if (cell.length || row.length) {
     row.push(cell);
-    if (row.some((c) => c.trim() !== '')) rows.push(row);
+    if (row.some((c) => cleanText(c) !== '')) rows.push(row);
+  }
+  return rows;
+}
+
+export function parseCatalogCSV(text) {
+  const rows = splitCSVRows(String(text || '').replace(/^\uFEFF/, ''));
+  if (!rows.length) return [];
+
+  // Localiza a linha do cabeçalho ("Autor, Título, ...") ignorando "MINHA BIBLIOTECA"
+  const headerIdx = rows.findIndex((r) => {
+    const c0 = cleanText(r[0]).toLowerCase();
+    const c1 = cleanText(r[1]).toLowerCase();
+    return c0 === 'autor' && (c1 === 'título' || c1 === 'titulo' || c1 === 'title');
+  });
+
+  const hasHeader = headerIdx >= 0;
+  const headers = hasHeader ? rows[headerIdx].map((h) => cleanText(h).toLowerCase()) : null;
+  const dataRows = hasHeader ? rows.slice(headerIdx + 1) : rows;
+
+  const items = [];
+  for (const cells of dataRows) {
+    const record = {};
+
+    if (headers) {
+      headers.forEach((h, i) => {
+        const key = HEADER_ALIASES[h] || h;
+        if (key) record[key] = cells[i] ?? '';
+      });
+    } else {
+      // Fallback posicional para as 12 colunas do CSV da biblioteca
+      record.autor = cells[0] ?? '';
+      record.titulo = cells[1] ?? '';
+      record.pais = cells[2] ?? '';
+      record.editora = cells[3] ?? '';
+      record.lancamento = cells[4] ?? '';
+      record.edicao = cells[5] ?? '';
+      record.paginas = cells[6] ?? '';
+      record.genero = cells[7] ?? '';
+      record.formato = cells[8] ?? '';
+      record.status = cells[9] ?? '';
+      record.avaliacao_estrelas = cells[10] ?? '';
+      record.obs = cells[11] ?? '';
+    }
+
+    const cAutor = cleanText(record.autor);
+    const cTitulo = cleanText(record.titulo);
+    if (!cAutor && !cTitulo) continue;
+    if (cAutor.toLowerCase() === 'autor' && /^t[ií]tulo$/i.test(cTitulo)) continue;
+
+    items.push(normalizeBook({ ...record, id: items.length + 1 }, items.length));
   }
 
-  if (rows.length < 2) return [];
-  const headers = rows[0].map((h) => h.trim());
-
-  return rows.slice(1).map((cells, idx) => {
-    const obj = {};
-    headers.forEach((h, i) => {
-      obj[h] = cells[i] ?? '';
-    });
-    return normalizeBook({ ...obj, id: obj.id || `bk-import-${idx + 1}` }, idx);
-  });
+  return items;
 }
 
 function downloadFile(content, filename, mimeType) {
