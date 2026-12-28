@@ -1,146 +1,314 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="sepia">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estante - Blblioteca Pessoal</title>
-   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <title>Catálogo Literário — Entre Páginas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <style>
+    .catalog-shell {
+      max-width: var(--container-max, 1160px);
+      margin: 0 auto;
+      padding: var(--space-5, 1.75rem) var(--space-4, 1.25rem) var(--space-6, 2.75rem);
+      color: var(--ink, #222027);
+      font-family: var(--font-serif, "Newsreader", Georgia, serif);
+      font-optical-sizing: auto;
+    }
 
-<link rel="stylesheet" href="./css/token.css" />
-<link rel="stylesheet" href="./css/base.css" />
-<link rel="stylesheet" href="./css/components.css" />
-<link rel="stylesheet" href="./css/pages.css" />
+    .catalog-shell :is(h1, h2, h3, strong, .book-meta, .stat-card > span) {
+      border-bottom: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .catalog-shell h1,
+    .catalog-shell h2,
+    .catalog-shell h3 {
+      font-family: var(--font-display, "Fjalla One", sans-serif);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--ink, #222027);
+      margin: 0;
+    }
+
+    .catalog-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3, 0.85rem);
+      align-items: center;
+      margin-bottom: var(--space-4, 1.25rem);
+    }
+
+    .catalog-actions,
+    .catalog-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2, 0.5rem);
+      align-items: center;
+    }
+
+    .catalog-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-3, 0.85rem);
+      margin-bottom: var(--space-4, 1.25rem);
+    }
+
+    .stat-card,
+    .panel-box,
+    .book-card {
+      background: var(--surface, #fbf9f5);
+      border: 1px solid var(--border, #d7d2c8);
+      border-radius: var(--radius-sm, 10px);
+      padding: var(--space-4, 1.25rem);
+    }
+
+    .stat-card strong {
+      display: block;
+      font-family: var(--font-display, "Fjalla One", sans-serif);
+      font-weight: 400;
+      font-size: 1.6rem;
+      color: var(--green, #2c6b5a);
+      margin-top: var(--space-1, 0.25rem);
+    }
+
+    .panel-box {
+      margin-bottom: var(--space-4, 1.25rem);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: var(--space-3, 0.85rem);
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2, 0.5rem);
+    }
+
+    .book-card strong {
+      font-family: var(--font-serif, "Newsreader", Georgia, serif);
+      font-size: 1.1rem;
+      line-height: 1.25;
+      color: var(--ink, #222027);
+    }
+
+    .book-meta {
+      font-size: 0.88rem;
+      color: var(--muted, #5c5966);
+      margin: 0;
+    }
+
+    .book-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2, 0.5rem);
+      margin-top: auto;
+      padding-top: var(--space-2, 0.5rem);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: var(--space-3, 0.85rem);
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1, 0.25rem);
+      font-size: 0.85rem;
+      color: var(--muted, #5c5966);
+    }
+
+    .form-grid input,
+    .form-grid select,
+    .form-grid textarea,
+    .catalog-filters input,
+    .catalog-filters select {
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm, 10px);
+      border: 1px solid var(--border-strong, #bdb6a8);
+      background: var(--bg, #f4efe6);
+      color: var(--ink, #222027);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.92rem;
+    }
+
+    .catalog-shell button,
+    .catalog-actions label,
+    .book-actions button,
+    .panel-box button,
+    .inline-confirm button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-pill, 999px);
+      border: 1px solid var(--border-strong, #bdb6a8);
+      background: var(--surface, #fbf9f5);
+      color: var(--ink, #222027);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .catalog-shell button:hover,
+    .catalog-actions label:hover,
+    .book-actions button:hover,
+    .panel-box button:hover,
+    .inline-confirm button:hover {
+      background: var(--green-soft, #e5efe9);
+      border-color: var(--green, #2c6b5a);
+    }
+
+    #btnNewBook,
+    #bookForm button[type="submit"],
+    #btnPushRepo {
+      background: var(--green, #2c6b5a);
+      border-color: var(--green, #2c6b5a);
+      color: var(--surface, #fbf9f5);
+    }
+
+    #btnNewBook:hover,
+    #bookForm button[type="submit"]:hover,
+    #btnPushRepo:hover {
+      filter: brightness(0.94);
+    }
+
+    .inline-confirm {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-3, 0.85rem);
+      align-items: center;
+      background: var(--purple-soft, #efeaf7);
+      border: 1px solid var(--purple, #5a3d8a);
+      border-radius: var(--radius-sm, 10px);
+      padding: var(--space-3, 0.85rem) var(--space-4, 1.25rem);
+      margin-bottom: var(--space-4, 1.25rem);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 32, 39, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4, 1.25rem);
+      z-index: calc(var(--z-topbar, 20) + 40);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      max-width: 560px;
+      width: 100%;
+      background: var(--surface, #fbf9f5);
+      color: var(--ink, #222027);
+      border: 1px solid var(--border-strong, #bdb6a8);
+      border-radius: var(--radius, 16px);
+      padding: var(--space-5, 1.75rem);
+    }
+
+    .toast-msg {
+      position: fixed;
+      right: var(--space-4, 1.25rem);
+      bottom: var(--space-4, 1.25rem);
+      z-index: calc(var(--z-topbar, 20) + 50);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-pill, 999px);
+      background: var(--ink, #222027);
+      color: var(--surface, #fbf9f5);
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <!-- CABEÇALHO -->
-    <header class="header">
-      <div class="header-top">
-        <a class="back-link" href="../index.html">&larr; Voltar ao início</a>
-        <div class="theme-switcher" role="group" aria-label="Seletor de tema">
-          <button class="theme-btn" type="button" data-theme-option="claro" aria-pressed="false">Claro</button>
-          <button class="theme-btn" type="button" data-theme-option="sepia" aria-pressed="true">Sépia</button>
-          <button class="theme-btn" type="button" data-theme-option="escuro" aria-pressed="false">Escuro</button>
-        </div>
+  <main class="catalog-shell">
+    <header class="catalog-topbar">
+      <div>
+        <a href="../index.html" class="book-meta">&larr; Início</a>
+        <h1>Catálogo — Entre Páginas</h1>
+        <p id="saveStatus" class="book-meta">Pronto</p>
       </div>
 
-      <div class="title-row">
-        <h1 class="page-title">Estante (Livros)</h1>
-        <span class="owner-tag">Leituras de <strong id="ownerName">Você</strong></span>
+      <div class="catalog-actions">
+        <button id="btnNewBook" type="button">+ Novo livro</button>
+        <button id="btnExportJson" type="button">Exportar JSON</button>
+        <button id="btnExportCsv" type="button">Exportar CSV</button>
+        <label style="cursor:pointer;">
+          Importar JSON/CSV
+          <input id="importFileInput" type="file" accept=".json,.csv" hidden />
+        </label>
+        <button id="btnReloadBase" type="button">Recarregar</button>
+        <button id="btnResetConfirm" type="button">Resetar</button>
+        <button id="btnToggleRepoSync" type="button">GitHub</button>
       </div>
-      <p class="subtitle">Catálogo pessoal com filtros, avaliação, observações e backup local.</p>
-
-      <div class="search-bar">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="Buscar por título, autor, editora, gênero, observação ou tag..."
-          aria-label="Buscar livros"
-        />
-        <span class="kbd-hint">atalho: /</span>
-      </div>
-      <div id="feedback" class="feedback" aria-live="polite">Carregando catálogo...</div>
     </header>
 
-    <!-- RESUMO CLICÁVEL -->
-    <section aria-label="Resumo da estante">
-      <div id="summaryGrid" class="summary-grid"></div>
-    </section>
-
-    <!-- CONFIRMAÇÃO DE RESET -->
     <div id="resetConfirmBar" class="inline-confirm" hidden>
-      <span>Descartar alterações locais e recarregar <code>data/catalogo.json</code>?</span>
-      <div style="display:flex; gap:0.5rem;">
-        <button id="btnCancelReset" class="btn btn-ghost" type="button">Cancelar</button>
-        <button id="btnConfirmReset" class="btn btn-danger" type="button">Sim, resetar</button>
+      <span>Descartar alterações locais e voltar ao <code>data/catalogo.json</code>?</span>
+      <div class="catalog-actions">
+        <button id="btnCancelReset" type="button">Cancelar</button>
+        <button id="btnConfirmReset" type="button">Sim, resetar</button>
       </div>
     </div>
 
-    <!-- PAINEL DE SINCRONIZAÇÃO OPCIONAL COM GITHUB -->
-    <section id="repoSyncPanel" class="inline-panel" hidden>
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <h2 style="font-size:1.2rem;">Sincronizar com <code>data/catalogo.json</code> (GitHub)</h2>
-        <button id="btnCloseRepoSync" class="btn btn-ghost" type="button">Fechar</button>
-      </div>
-      <p style="margin:0; font-size:0.84rem; color:var(--muted);">Evite salvar token com permissão de escrita em repositório público. O token fica apenas em memória nesta ação.</p>
-      <div class="form-row">
+    <section id="repoSyncPanel" class="panel-box" hidden>
+      <h2>Sincronizar direto com <code>data/catalogo.json</code> (GitHub)</h2>
+      <p class="book-meta">Evite usar token de escrita em repositório público.</p>
+      <div class="form-grid" style="margin:10px 0;">
         <label>Owner <input id="repoOwner" type="text" placeholder="seu-usuario" /></label>
         <label>Repo <input id="repoName" type="text" placeholder="entre-paginas" /></label>
         <label>Token (PAT) <input id="repoToken" type="password" placeholder="github_pat_..." /></label>
       </div>
-      <div>
-        <button id="btnPushRepo" class="btn btn-primary" type="button">Enviar para GitHub</button>
-      </div>
+      <button id="btnPushRepo" type="button">Enviar para GitHub</button>
     </section>
 
-    <!-- FILTROS E AÇÕES -->
-    <section class="controls-panel" aria-label="Filtros e ações">
-      <div id="statusFilters" class="filter-group" role="group" aria-label="Filtrar por status"></div>
-      <div id="formatFilters" class="filter-group" role="group" aria-label="Filtrar por formato"></div>
-      <div class="actions-row">
-        <button id="btnNewBook" class="btn btn-primary" type="button">+ Novo livro</button>
-        <button id="btnExportJson" class="btn" type="button">Exportar JSON</button>
-        <button id="btnExportCsv" class="btn" type="button">Exportar CSV</button>
-        <button id="btnImportTrigger" class="btn" type="button">Importar JSON/CSV</button>
-        <input id="importFileInput" type="file" accept=".json,.csv" hidden />
-        <button id="btnReloadBase" class="btn btn-ghost" type="button">Recarregar JSON</button>
-        <button id="btnResetConfirm" class="btn btn-ghost" type="button">Resetar base</button>
-        <button id="btnToggleRepoSync" class="btn btn-ghost" type="button">GitHub</button>
-      </div>
-    </section>
+    <section id="bookFormPanel" class="panel-box" hidden>
+      <form id="bookForm">
+        <div class="catalog-topbar" style="margin-bottom:10px;">
+          <h2 id="bookFormTitle">Novo livro</h2>
+          <button id="btnCancelForm" type="button">Cancelar</button>
+        </div>
 
-    <!-- GRADE DE LIVROS -->
-    <main>
-      <div id="booksGrid" class="books-grid"></div>
-    </main>
-
-    <footer class="footer">
-      <span>Dados salvos localmente em <code>localStorage</code>.</span>
-      <span class="mono" id="footerCount">0 livros</span>
-    </footer>
-  </div>
-
-  <!-- MODAL: CRIAR / EDITAR LIVRO -->
-  <div id="bookModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="bookModalTitle">Novo livro</h2>
-        <button id="btnCloseBookModal" class="btn btn-ghost" type="button">Fechar</button>
-      </div>
-      <form id="bookForm" class="form-grid">
         <input id="bookId" name="id" type="hidden" />
-        <label>
-          Título *
-          <input name="titulo" type="text" required placeholder="Ex.: Torto Arado" />
-        </label>
-        <label>
-          Autor *
-          <input name="autor" type="text" required placeholder="Ex.: Itamar Vieira Jr" />
-        </label>
-        <div class="form-row">
-          <label>País <input name="pais" type="text" placeholder="Ex.: Brasil" /></label>
-          <label>Editora <input name="editora" type="text" placeholder="Ex.: Todavia" /></label>
-        </div>
-        <div class="form-row">
-          <label>Lançamento <input name="lancamento" type="number" placeholder="Ex.: 2018" /></label>
-          <label>Edição <input name="edicao" type="number" placeholder="Ex.: 2019" /></label>
-          <label>Páginas <input name="paginas" type="number" min="0" placeholder="Ex.: 262" /></label>
-        </div>
-        <div class="form-row">
-          <label>Gênero <input name="genero" type="text" placeholder="Ex.: Ficção" /></label>
-          <label>Formato <input name="formato" type="text" placeholder="Ex.: Físico, eBook" /></label>
-        </div>
-        <div class="form-row">
+        <div class="form-grid">
+          <label>Título * <input name="titulo" type="text" required /></label>
+          <label>Autor * <input name="autor" type="text" required /></label>
+          <label>País <input name="pais" type="text" /></label>
+          <label>Editora <input name="editora" type="text" /></label>
+          <label>Lançamento <input name="lancamento" type="number" /></label>
+          <label>Edição <input name="edicao" type="number" /></label>
+          <label>Páginas <input name="paginas" type="number" min="0" /></label>
+          <label>Gênero <input name="genero" type="text" /></label>
+          <label>Formato <input name="formato" type="text" placeholder="Físico, eBook..." /></label>
           <label>
             Status
             <select name="status">
-              <option value="">Sem status</option>
+              <option value="">—</option>
               <option value="Lido">Lido</option>
               <option value="Lendo">Lendo</option>
               <option value="Relendo">Relendo</option>
@@ -161,33 +329,58 @@
               <option value="5">5 (★★★★★)</option>
             </select>
           </label>
+          <label>Tags (separadas por |) <input name="tags" type="text" placeholder="clássico|nacional" /></label>
         </div>
-        <label>
-          Tags (separadas por |)
-          <input name="tags" type="text" placeholder="Ex.: clássico|nacional" />
-        </label>
-        <label>
+
+        <label style="display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:.85rem;">
           Observações
-          <textarea name="obs" rows="3" placeholder="Anotações pessoais sobre a leitura..."></textarea>
+          <textarea name="obs" rows="2"></textarea>
         </label>
-        <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:0.25rem;">
-          <button class="btn btn-primary" type="submit">Salvar ficha</button>
-          <button id="btnDeleteBook" class="btn btn-ghost" type="button" hidden style="color:var(--danger);">Remover livro</button>
+
+        <div class="catalog-actions" style="margin-top:12px;">
+          <button type="submit">Salvar livro</button>
         </div>
       </form>
+    </section>
+
+    <section class="catalog-stats" aria-label="Estatísticas">
+      <div class="stat-card"><span class="book-meta">Total</span><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><span class="book-meta">Lidos</span><strong id="statRead">0</strong></div>
+      <div class="stat-card"><span class="book-meta">Lendo</span><strong id="statReading">0</strong></div>
+      <div class="stat-card"><span class="book-meta">Páginas</span><strong id="statPages">0</strong></div>
+    </section>
+
+    <section class="panel-box catalog-filters">
+      <input id="searchInput" type="search" placeholder="Buscar por título, autor, editora, gênero, obs..." style="flex:1;min-width:220px;" />
+      <select id="statusFilter">
+        <option value="all">Todos os status</option>
+        <option value="Lido">Lido</option>
+        <option value="Lendo">Lendo</option>
+        <option value="Relendo">Relendo</option>
+        <option value="Quero Ler">Quero Ler</option>
+        <option value="Na fila infinita">Na fila infinita</option>
+        <option value="Meh">Meh</option>
+        <option value="Abandonado">Abandonado</option>
+      </select>
+      <select id="formatFilter">
+        <option value="all">Todos os formatos</option>
+      </select>
+    </section>
+
+    <section id="catalogGrid" class="catalog-grid"></section>
+  </main>
+
+  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="catalog-topbar">
+        <h2 id="modalTitle"></h2>
+        <button id="btnCloseModal" type="button">Fechar</button>
+      </div>
+      <div id="modalBody" class="book-meta" style="display:grid;gap:6px;"></div>
     </div>
   </div>
 
-  <!-- MODAL: DETALHES DO LIVRO -->
-  <div id="detailModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="detailModalTitle">Detalhes</h2>
-        <button id="btnCloseDetailModal" class="btn btn-ghost" type="button">Fechar</button>
-      </div>
-      <div id="detailModalBody" class="detail-list"></div>
-    </div>
-  </div>
+  <div id="toast" class="toast-msg" hidden></div>
 
   <script type="module">
     import {
@@ -204,11 +397,11 @@
     } from '../js/io.js';
 
     const CATALOG_URL = '../data/catalogo.json';
-    const STORAGE_KEYS = {
-      name: 'caderno_nome_v1',
-      theme: 'caderno_tema_v1',
-      repoCfg: 'biblioteca_pessoal_repo_cfg_v1',
-    };
+    const REPO_CFG_KEY = 'biblioteca_pessoal_repo_cfg_v1';
+
+    let books = [];
+    let statusTimer = null;
+    let toastTimer = null;
 
     const $ = (id) => document.getElementById(id);
     const escapeHtml = (v) =>
@@ -218,178 +411,100 @@
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
 
-    let books = [];
-    let activeStatus = 'Todos';
-    let activeFormat = 'Todos';
-    let searchQuery = '';
-    let feedbackTimer = null;
-
-    function setFeedback(msg) {
-      const el = $('feedback');
+    function showToast(msg) {
+      const el = $('toast');
       el.textContent = msg;
-      clearTimeout(feedbackTimer);
-      if (msg) {
-        feedbackTimer = setTimeout(() => {
-          el.textContent = `${books.length} livros carregados.`;
-        }, 3200);
-      }
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    function markSaved(text = 'Salvo agora') {
+      const el = $('saveStatus');
+      el.textContent = text;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        el.textContent = `Salvo automaticamente · ${books.length} livros`;
+      }, 1800);
     }
 
     const quotaHandler = () =>
-      setFeedback('Limite do navegador atingido. Exporte um backup JSON.');
+      showToast('Limite do navegador atingido. Exporte um backup JSON.');
 
-    function applyTheme(theme) {
-      const valid = ['claro', 'sepia', 'escuro'].includes(theme) ? theme : 'sepia';
-      document.documentElement.setAttribute('data-theme', valid);
-      localStorage.setItem(STORAGE_KEYS.theme, valid);
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.setAttribute('aria-pressed', String(btn.dataset.themeOption === valid));
-      });
+    function syncFormatFilter() {
+      const sel = $('formatFilter');
+      const current = sel.value;
+      const formats = [...new Set(books.map((b) => b.formato).filter(Boolean))].sort((a, b) =>
+        a.localeCompare(b, 'pt-BR')
+      );
+      sel.innerHTML =
+        '<option value="all">Todos os formatos</option>' +
+        formats.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+      if (formats.includes(current)) sel.value = current;
     }
 
-    function syncOwnerName() {
-      const saved = localStorage.getItem(STORAGE_KEYS.name) || 'Você';
-      $('ownerName').textContent = saved;
-    }
-
-    function getUniqueStatuses() {
-      const set = new Set(books.map((b) => b.status).filter(Boolean));
-      return ['Todos', ...[...set].sort((a, b) => a.localeCompare(b, 'pt-BR'))];
-    }
-
-    function getUniqueFormats() {
-      const set = new Set(books.map((b) => b.formato).filter(Boolean));
-      return ['Todos', ...[...set].sort((a, b) => a.localeCompare(b, 'pt-BR'))];
-    }
-
-    function renderSummary() {
-      const readCount = books.filter((b) => b.status === 'Lido').length;
-      const readingCount = books.filter((b) => b.status === 'Lendo' || b.status === 'Relendo').length;
-      const queueCount = books.filter((b) => b.status === 'Quero Ler' || b.status === 'Na fila infinita').length;
+    function renderStats() {
+      $('statTotal').textContent = String(books.length);
+      $('statRead').textContent = String(books.filter((b) => b.status === 'Lido').length);
+      $('statReading').textContent = String(
+        books.filter((b) => b.status === 'Lendo' || b.status === 'Relendo').length
+      );
       const totalPages = books.reduce((sum, b) => sum + (Number(b.paginas) || 0), 0);
-
-      const cards = [
-        { label: 'Total', num: books.length, status: 'Todos' },
-        { label: 'Lidos', num: readCount, status: 'Lido' },
-        { label: 'Lendo', num: readingCount, status: 'Lendo' },
-        { label: 'Na fila / Quero Ler', num: queueCount, status: 'Quero Ler' },
-        { label: 'Páginas', num: totalPages.toLocaleString('pt-BR'), status: null },
-      ];
-
-      const grid = $('summaryGrid');
-      grid.innerHTML = '';
-
-      cards.forEach((c) => {
-        const el = document.createElement(c.status ? 'button' : 'div');
-        el.className = 'stat-card';
-        if (c.status) {
-          el.type = 'button';
-          el.setAttribute('aria-pressed', String(activeStatus === c.status));
-          el.addEventListener('click', () => {
-            activeStatus = c.status;
-            renderAll();
-          });
-        } else {
-          el.style.cursor = 'default';
-        }
-        el.innerHTML = `
-          <div class="stat-num">${escapeHtml(c.num)}</div>
-          <div class="stat-label">${escapeHtml(c.label)}</div>
-        `;
-        grid.appendChild(el);
-      });
+      $('statPages').textContent = totalPages.toLocaleString('pt-BR');
     }
 
-    function renderFilters() {
-      const statuses = getUniqueStatuses();
-      if (!statuses.includes(activeStatus)) activeStatus = 'Todos';
-      const statusEl = $('statusFilters');
-      statusEl.innerHTML = '<span class="filter-caption">Status:</span>';
-      statuses.forEach((st) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip' + (activeStatus === st ? ' active' : '');
-        btn.textContent = st;
-        btn.addEventListener('click', () => {
-          activeStatus = st;
-          renderAll();
-        });
-        statusEl.appendChild(btn);
-      });
+    function renderGrid() {
+      const q = $('searchInput').value;
+      const st = $('statusFilter').value;
+      const fmt = $('formatFilter').value;
 
-      const formats = getUniqueFormats();
-      if (!formats.includes(activeFormat)) activeFormat = 'Todos';
-      const formatEl = $('formatFilters');
-      formatEl.innerHTML = '<span class="filter-caption">Formato:</span>';
-      formats.forEach((fmt) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'chip' + (activeFormat === fmt ? ' active' : '');
-        btn.textContent = fmt;
-        btn.addEventListener('click', () => {
-          activeFormat = fmt;
-          renderAll();
-        });
-        formatEl.appendChild(btn);
-      });
-    }
-
-    function renderBooks() {
-      const filtered = filterBooks(books, searchQuery).filter((b) => {
-        if (activeStatus !== 'Todos' && b.status !== activeStatus) return false;
-        if (activeFormat !== 'Todos' && b.formato !== activeFormat) return false;
+      const list = filterBooks(books, q).filter((b) => {
+        if (st !== 'all' && b.status !== st) return false;
+        if (fmt !== 'all' && b.formato !== fmt) return false;
         return true;
       });
 
-      const grid = $('booksGrid');
-      if (!filtered.length) {
-        grid.innerHTML = '<div class="empty-state">Nenhum livro encontrado para os filtros atuais.</div>';
+      const grid = $('catalogGrid');
+      if (!list.length) {
+        grid.innerHTML = '<p class="book-meta">Nenhum livro encontrado.</p>';
         return;
       }
 
-      grid.innerHTML = filtered
-        .map((b) => {
-          const metaLine = [b.genero, b.editora, b.lancamento, b.paginas ? `${b.paginas} págs` : '']
-            .filter(Boolean)
-            .map(escapeHtml)
-            .join(' · ');
-
-          return `
-            <article class="book-card" data-id="${escapeHtml(b.id)}">
-              <div class="book-top">
-                <div class="badges">
-                  ${b.status ? `<span class="badge badge-status">${escapeHtml(b.status)}</span>` : ''}
-                  ${b.formato ? `<span class="badge">${escapeHtml(b.formato)}</span>` : ''}
-                </div>
-                ${b.avaliacao_estrelas ? `<span class="book-stars" aria-label="Avaliação ${b.avaliacao} de 5">${escapeHtml(b.avaliacao_estrelas)}</span>` : ''}
-              </div>
-              <div>
-                <h3 class="book-title">${escapeHtml(b.titulo || '(Sem título)')}</h3>
-                <p class="book-author">${escapeHtml(b.autor || '-')}</p>
-              </div>
-              ${metaLine ? `<div class="book-meta-line">${metaLine}</div>` : ''}
-              ${b.obs ? `<p class="book-notes">${escapeHtml(b.obs)}</p>` : ''}
-              <div class="book-actions">
-                <button class="btn" type="button" data-action="view" data-id="${escapeHtml(b.id)}">Detalhes</button>
-                <button class="btn btn-ghost" type="button" data-action="edit" data-id="${escapeHtml(b.id)}">Editar</button>
-                <button class="btn btn-ghost" type="button" data-action="delete" data-id="${escapeHtml(b.id)}">Excluir</button>
-              </div>
-            </article>
-          `;
-        })
+      grid.innerHTML = list
+        .map(
+          (b) => `
+          <article class="book-card" data-id="${escapeHtml(b.id)}">
+            <strong>${escapeHtml(b.titulo || '(Sem título)')}</strong>
+            <div class="book-meta">${escapeHtml(b.autor || '-')}</div>
+            <div class="book-meta">
+              ${[b.status, b.formato, b.genero].filter(Boolean).map(escapeHtml).join(' · ') || 'Sem classificação'}
+            </div>
+            <div class="book-meta">
+              ${b.paginas ? `${escapeHtml(b.paginas)} págs` : ''}
+              ${b.avaliacao_estrelas ? ` · ${escapeHtml(b.avaliacao_estrelas)}` : ''}
+            </div>
+            ${b.obs ? `<p class="book-meta">${escapeHtml(b.obs)}</p>` : ''}
+            <div class="book-actions">
+              <button type="button" data-action="view" data-id="${escapeHtml(b.id)}">Detalhes</button>
+              <button type="button" data-action="edit" data-id="${escapeHtml(b.id)}">Editar</button>
+              <button type="button" data-action="delete" data-id="${escapeHtml(b.id)}">Excluir</button>
+            </div>
+          </article>`
+        )
         .join('');
     }
 
     function renderAll() {
-      renderSummary();
-      renderFilters();
-      renderBooks();
-      $('footerCount').textContent = `${books.length} livros`;
+      syncFormatFilter();
+      renderStats();
+      renderGrid();
+      $('saveStatus').textContent = `Catálogo carregado · ${books.length} livros`;
     }
 
-    function openBookModal(book = null) {
+    function openForm(book = null) {
       const form = $('bookForm');
-      $('bookModalTitle').textContent = book ? 'Editar livro' : 'Novo livro';
+      $('bookFormPanel').hidden = false;
+      $('bookFormTitle').textContent = book ? 'Editar livro' : 'Novo livro';
       form.elements.id.value = book ? String(book.id) : String(nextBookId(books));
       form.elements.titulo.value = book?.titulo ?? '';
       form.elements.autor.value = book?.autor && book.autor !== '-' ? book.autor : '';
@@ -404,18 +519,16 @@
       form.elements.avaliacao.value = String(book?.avaliacao ?? 0);
       form.elements.tags.value = Array.isArray(book?.tags) ? book.tags.join('|') : '';
       form.elements.obs.value = book?.obs ?? '';
-      $('btnDeleteBook').hidden = !book;
-      $('bookModalBackdrop').classList.add('open');
       form.elements.titulo.focus();
     }
 
-    function closeBookModal() {
+    function closeForm() {
       $('bookForm').reset();
-      $('bookModalBackdrop').classList.remove('open');
+      $('bookFormPanel').hidden = true;
     }
 
-    function openDetailModal(book) {
-      $('detailModalTitle').textContent = book.titulo || '(Sem título)';
+    function openModal(book) {
+      $('modalTitle').textContent = book.titulo || '(Sem título)';
       const rows = [
         ['Autor', book.autor],
         ['País', book.pais],
@@ -431,75 +544,39 @@
         ['Observações', book.obs],
       ].filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== '');
 
-      $('detailModalBody').innerHTML = rows
-        .map(([k, v]) => `<div class="detail-item"><strong>${escapeHtml(k)}:</strong>${escapeHtml(v)}</div>`)
+      $('modalBody').innerHTML = rows
+        .map(([k, v]) => `<div><strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`)
         .join('');
-      $('detailModalBackdrop').classList.add('open');
+      $('bookModal').classList.add('is-open');
     }
 
-    function closeDetailModal() {
-      $('detailModalBackdrop').classList.remove('open');
+    function closeModal() {
+      $('bookModal').classList.remove('is-open');
     }
 
     function loadRepoConfig() {
       try {
-        const cfg = JSON.parse(sessionStorage.getItem(STORAGE_KEYS.repoCfg) || '{}');
+        const cfg = JSON.parse(sessionStorage.getItem(REPO_CFG_KEY) || '{}');
         $('repoOwner').value = cfg.owner || '';
         $('repoName').value = cfg.repo || '';
-      } catch {
-        // ignora config inválida
-      }
+      } catch {}
     }
 
     async function boot() {
-      syncOwnerName();
-      applyTheme(localStorage.getItem(STORAGE_KEYS.theme) || 'sepia');
       loadRepoConfig();
-
-      const forceReload = new URLSearchParams(location.search).get('reload') === '1';
+      const firstRun = new URLSearchParams(location.search).get('reload') === '1';
       try {
-        books = await loadInitialBooks(CATALOG_URL, { forceReload });
-        setFeedback(`Catálogo carregado · ${books.length} livros.`);
+        books = await loadInitialBooks(CATALOG_URL, { forceReload: firstRun });
       } catch (err) {
         console.error(err);
         books = [];
-        setFeedback('Falha ao carregar data/catalogo.json.');
+        showToast('Falha ao carregar data/catalogo.json.');
       }
       renderAll();
     }
 
-    // Eventos de tema
-    document.querySelectorAll('.theme-btn').forEach((btn) => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.themeOption));
-    });
-
-    // Busca e atalhos de teclado
-    $('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderBooks();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== $('searchInput') && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
-        e.preventDefault();
-        $('searchInput').focus();
-      } else if (e.key === 'Escape') {
-        closeBookModal();
-        closeDetailModal();
-      }
-    });
-
-    // Ações principais
-    $('btnNewBook').addEventListener('click', () => openBookModal(null));
-    $('btnCloseBookModal').addEventListener('click', closeBookModal);
-    $('bookModalBackdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'bookModalBackdrop') closeBookModal();
-    });
-
-    $('btnCloseDetailModal').addEventListener('click', closeDetailModal);
-    $('detailModalBackdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'detailModalBackdrop') closeDetailModal();
-    });
+    $('btnNewBook').addEventListener('click', () => openForm(null));
+    $('btnCancelForm').addEventListener('click', closeForm);
 
     $('bookForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -526,92 +603,76 @@
         },
         { onQuotaError: quotaHandler }
       );
-      closeBookModal();
+      closeForm();
       renderAll();
-      setFeedback('Ficha salva localmente.');
+      markSaved();
+      showToast('Livro salvo.');
     });
 
-    $('btnDeleteBook').addEventListener('click', () => {
-      const id = $('bookId').value;
-      if (!id) return;
-      books = removeBook(books, id, { onQuotaError: quotaHandler });
-      closeBookModal();
-      renderAll();
-      setFeedback('Livro removido da estante.');
-    });
-
-    $('booksGrid').addEventListener('click', (e) => {
+    $('catalogGrid').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
       const id = btn.dataset.id;
       const book = books.find((b) => String(b.id) === String(id));
       if (!book) return;
 
-      if (btn.dataset.action === 'view') openDetailModal(book);
-      if (btn.dataset.action === 'edit') openBookModal(book);
+      if (btn.dataset.action === 'view') openModal(book);
+      if (btn.dataset.action === 'edit') openForm(book);
       if (btn.dataset.action === 'delete') {
         books = removeBook(books, id, { onQuotaError: quotaHandler });
         renderAll();
-        setFeedback('Livro removido.');
+        markSaved();
+        showToast('Livro removido.');
       }
     });
 
-    $('btnExportJson').addEventListener('click', () => {
-      exportJSON(books, 'catalogo.json');
-      setFeedback('Backup JSON exportado.');
+    $('btnCloseModal').addEventListener('click', closeModal);
+    $('bookModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookModal') closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
     });
 
-    $('btnExportCsv').addEventListener('click', () => {
-      exportCSV(books, 'catalogo - Minha Biblioteca.csv');
-      setFeedback('Planilha CSV exportada.');
+    $('searchInput').addEventListener('input', renderGrid);
+    $('statusFilter').addEventListener('change', renderGrid);
+    $('formatFilter').addEventListener('change', renderGrid);
+
+    $('btnReloadBase').addEventListener('click', async () => {
+      books = await loadInitialBooks(CATALOG_URL, { forceReload: true });
+      renderAll();
+      showToast('Catálogo recarregado do JSON.');
     });
 
-    $('btnImportTrigger').addEventListener('click', () => $('importFileInput').click());
+    $('btnExportJson').addEventListener('click', () => exportJSON(books, 'catalogo.json'));
+    $('btnExportCsv').addEventListener('click', () => exportCSV(books, 'catalogo - Minha Biblioteca.csv'));
+
     $('importFileInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
         books = await importBooksFile(file, { onQuotaError: quotaHandler });
         renderAll();
-        setFeedback('Arquivo importado com sucesso.');
+        markSaved();
+        showToast('Arquivo importado.');
       } catch (err) {
-        setFeedback(err.message || 'Arquivo inválido.');
+        showToast(err.message || 'Arquivo inválido.');
       }
       e.target.value = '';
     });
 
-    $('btnReloadBase').addEventListener('click', async () => {
-      try {
-        books = await loadInitialBooks(CATALOG_URL, { forceReload: true });
-        renderAll();
-        setFeedback('Catálogo recarregado do JSON.');
-      } catch (err) {
-        setFeedback(err.message || 'Falha ao recarregar JSON.');
-      }
-    });
-
-    $('btnResetConfirm').addEventListener('click', () => {
-      $('resetConfirmBar').hidden = false;
-    });
-    $('btnCancelReset').addEventListener('click', () => {
-      $('resetConfirmBar').hidden = true;
-    });
+    $('btnResetConfirm').addEventListener('click', () => { $('resetConfirmBar').hidden = false; });
+    $('btnCancelReset').addEventListener('click', () => { $('resetConfirmBar').hidden = true; });
     $('btnConfirmReset').addEventListener('click', async () => {
-      try {
-        books = await resetCatalogToBase(CATALOG_URL);
-        $('resetConfirmBar').hidden = true;
-        renderAll();
-        setFeedback('Base restaurada a partir de data/catalogo.json.');
-      } catch (err) {
-        setFeedback(err.message || 'Erro ao restaurar base.');
-      }
+      books = await resetCatalogToBase(CATALOG_URL);
+      $('resetConfirmBar').hidden = true;
+      renderAll();
+      showToast('Base restaurada.');
     });
 
     $('btnToggleRepoSync').addEventListener('click', () => {
-      $('repoSyncPanel').hidden = !$('repoSyncPanel').hidden;
-    });
-    $('btnCloseRepoSync').addEventListener('click', () => {
-      $('repoSyncPanel').hidden = true;
+      const panel = $('repoSyncPanel');
+      panel.hidden = !panel.hidden;
     });
 
     $('btnPushRepo').addEventListener('click', async () => {
@@ -619,24 +680,20 @@
       const repo = $('repoName').value.trim();
       const token = $('repoToken').value.trim();
       if (!owner || !repo || !token) {
-        setFeedback('Preencha owner, repo e token.');
+        showToast('Preencha owner, repo e token.');
         return;
       }
-      sessionStorage.setItem(STORAGE_KEYS.repoCfg, JSON.stringify({ owner, repo }));
+      sessionStorage.setItem(REPO_CFG_KEY, JSON.stringify({ owner, repo }));
       try {
         await saveCatalogToRepo(books, { owner, repo, token });
-        setFeedback('Workflow disparado no GitHub.');
+        showToast('Workflow disparado no GitHub.');
       } catch (err) {
-        setFeedback(err.message || 'Falha ao enviar para o GitHub.');
+        showToast(err.message || 'Falha ao enviar.');
       }
-    });
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEYS.name) syncOwnerName();
-      if (e.key === STORAGE_KEYS.theme) applyTheme(e.newValue || 'sepia');
     });
 
     boot();
   </script>
 </body>
 </html>
+```[cite: 1, 2, 3]
