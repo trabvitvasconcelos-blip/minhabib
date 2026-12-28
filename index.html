@@ -3,346 +3,253 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entre Páginas — Biblioteca Pessoal &amp; Radar Literário</title>
-  <link rel="stylesheet" href="css/token.css" />
-<link rel="stylesheet" href="./css/pages.css" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%232f5d46'/%3E%3C/svg%3E" />
+  <title>Radar Literário — Biblioteca Pessoal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/pages.css" />
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand-lockup">
-        <span class="icon-badge is-green" aria-hidden="true">
-          <svg class="icon icon-lg" viewBox="0 0 24 24">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-          </svg>
-        </span>
-        <div>
-          <h1 class="brand-title">Entre Páginas</h1>
-          <p class="subtitle">Biblioteca pessoal, radar literário e memória de leitura.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./index.html" aria-label="Radar Literário — Início">
+        <span class="brand-mark">RL</span>
+        <span>Radar Literário</span>
+      </a>
+
+      <nav class="nav sans" aria-label="Navegação principal">
+        <a href="./index.html" aria-current="page">Radar</a>
+        <a href="./pages/catalogo.html">Catálogo</a>
+        <a href="./pages/desejos.html">Desejos</a>
+        <a href="./pages/lidos-no-ano.html">Lidos no ano</a>
+        <a href="./pages/resenhas.html">Resenhas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow sans">Biblioteca Pessoal • Curadoria Editorial</p>
+        <h1>Histórias, mercado e lançamentos num só radar.</h1>
+        <p class="hero-text">
+          Inspirado no ritmo editorial do Switch-Lit, este espaço reúne destaques de leitura,
+          movimentações de editoras e atalhos para a sua estante pessoal sem depender de
+          incorporações bloqueadas.
+        </p>
+        <div class="cta-row sans">
+          <a class="btn" href="#destaques">Explorar destaques</a>
+          <a class="btn alt" href="./pages/catalogo.html">Abrir catálogo</a>
         </div>
       </div>
-<nav class="site-nav" aria-label="Seções da biblioteca">
-  <a href="./index.html" aria-current="page">Radar</a>
-  <a href="./pages/catalogo.html">Catálogo</a>
-  <a href="./pages/desejos.html">Desejos</a>
-  <a href="./pages/lidos-no-ano.html">Lidos no ano</a>
-  <a href="./pages/resenhas.html">Resenhas</a>
-</nav>
-      <nav class="nav-links" aria-label="Acessos externos">
-        <a class="btn" href="https://www.skoob.com.br/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon icon-sm icon-purple" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 6.5v11"></path>
-            <path d="M5 12h14"></path>
-          </svg>
-          Skoob
-        </a>
-        <a class="btn" href="https://ler.amazon.com.br/" target="_blank" rel="noopener noreferrer">
-          <svg class="icon icon-sm icon-green" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="5" y="2" width="14" height="20" rx="2"></rect>
-            <line x1="9" y1="18" x2="15" y2="18"></line>
-          </svg>
-          Kindle
-        </a>
-      </nav>
-    </header>
 
-    <!-- RADAR LITERÁRIO -->
-    <section class="panel" id="radar-literario" aria-labelledby="radar-title">
-      <h2 id="radar-title">
-        <svg class="icon icon-purple" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M12 12l4-4"></path>
-          <circle cx="12" cy="12" r="2"></circle>
-        </svg>
-        Radar Literário
-      </h2>
-      <p class="muted">Lançamentos, bastidores do mercado editorial e atalhos para pesquisar no Google.</p>
+      <aside class="hero-card sans" aria-label="Nota de curadoria">
+        <div class="dot-row" aria-hidden="true">
+          <span class="dot" style="background: var(--green);"></span>
+          <span class="dot" style="background: var(--purple);"></span>
+          <span class="dot" style="background: var(--border-strong);"></span>
+        </div>
+        <strong>Nota de incorporação</strong>
+        <p class="muted" style="font-size: 0.9rem; margin-top: 0.35rem;">
+          Portais como o PublishNews e páginas de tópicos do Instagram costumam bloquear
+          <code>iframe</code>. Aqui os cards carregam <code>./data/radar.json</code> com fallback local.
+        </p>
+      </aside>
+    </section>
 
-      <form id="radar-search-form" class="toolbar" style="margin-top: var(--space-3);">
-        <input
-          id="radar-query"
-          type="text"
-          value="livros lançamentos mercado editorial"
-          placeholder="Tema para pesquisar (ex.: prêmio jabuti, ficção científica, editoras)..."
-        />
-        <button class="btn primary" type="submit">Google Notícias</button>
-        <button class="btn accent" id="btn-google-web" type="button">Pesquisa Google</button>
-      </form>
+    <section class="block" id="como-funciona" aria-labelledby="sec-como">
+      <div class="block-head">
+        <h2 id="sec-como">O processo é simples</h2>
+        <p class="muted sans">Do radar diário ao arquivo permanente</p>
+      </div>
+      <ol class="steps sans">
+        <li class="step">
+          <strong>Garimpe:</strong> acompanhe notícias, colunas e lançamentos sem ruído de feed.
+        </li>
+        <li class="step">
+          <strong>Distribua:</strong> separe o que vai para <em>Desejos</em>, <em>Catálogo</em> ou leitura imediata.
+        </li>
+        <li class="step">
+          <strong>Registre:</strong> consolide resenhas e o histórico de <em>Lidos no ano</em>.
+        </li>
+      </ol>
+    </section>
 
-      <div id="radar-presets" class="toolbar" style="margin-top: var(--space-2);"></div>
+    <section class="block" id="destaques" aria-labelledby="sec-destaques">
+      <div class="block-head">
+        <h2 id="sec-destaques">Biblioteca em foco</h2>
+        <a class="btn alt sans" href="./pages/resenhas.html">Ver resenhas</a>
+      </div>
+      <div id="highlights-shelf" class="shelf"></div>
+    </section>
 
-      <div class="radar-grid">
+    <section class="block" id="fontes" aria-labelledby="sec-fontes">
+      <div class="split">
         <div>
-          <div id="radar-embed-host"></div>
-
-          <div class="toolbar" style="margin-top: var(--space-4);">
-            <input id="radar-filter-query" type="search" placeholder="Filtrar notícias e notas do radar..." />
+          <div class="block-head">
+            <h2 id="sec-fontes">Fontes &amp; pesquisa</h2>
+            <p class="muted sans">Atalhos externos</p>
           </div>
 
-          <div class="toolbar" style="margin-top: var(--space-2);">
-            <span class="muted">Feed curado:</span>
-            <button type="button" class="btn filter-cat active" data-cat="todos">Todos</button>
-            <button type="button" class="btn filter-cat" data-cat="lancamentos">Lançamentos</button>
-            <button type="button" class="btn filter-cat" data-cat="mercado">Mercado</button>
-            <button type="button" class="btn filter-cat" data-cat="resenhas">Resenhas</button>
+          <form id="search-form" class="toolbar sans">
+            <input
+              id="query-input"
+              type="search"
+              placeholder="Pesquisar pré-venda, editora, adaptação..."
+              aria-label="Pesquisar notícias literárias"
+            />
+            <button class="btn" type="submit">Buscar notícias</button>
+          </form>
+
+          <div class="source-card">
+            <strong>PublishNews</strong>
+            <p class="muted sans" style="font-size: 0.92rem; margin: 0.25rem 0 0.7rem;">
+              Mercado editorial, listas, bastidores e indicadores.
+            </p>
+            <a
+              class="btn alt sans"
+              href="https://www.publishnews.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir PublishNews
+            </a>
           </div>
-          <div id="radar-feed" class="feed-list"></div>
+
+          <div class="source-card ig">
+            <strong>Instagram — Lançamentos Literários</strong>
+            <p class="muted sans" style="font-size: 0.92rem; margin: 0.25rem 0 0.7rem;">
+              Acompanhar capas e movimentações do tópico no Instagram.
+            </p>
+            <a
+              class="btn alt sans"
+              href="https://www.instagram.com/popular/lan%C3%A7amentos-liter%C3%A1rios/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir no Instagram
+            </a>
+          </div>
         </div>
 
-        <aside>
-          <div id="radar-spotlight" class="spotlight-box">
-            <p class="muted">Carregando destaque da semana...</p>
+        <aside aria-labelledby="sec-valores">
+          <div class="block-head">
+            <h2 id="sec-valores">Critérios da estante</h2>
           </div>
 
-          <div class="card">
-            <h3>
-              <svg class="icon icon-sm icon-amber" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"></polygon>
-              </svg>
-              Sortear próxima leitura
-            </h3>
-            <p class="muted">Puxa um título da sua lista de desejos (ou do acervo) para destravar a fila.</p>
-            <div class="toolbar" style="margin-top: var(--space-3);">
-              <button id="btn-draw-book" class="btn primary" type="button">Sortear livro</button>
-              <a id="draw-book-search" class="btn" href="#" target="_blank" rel="noopener noreferrer" hidden>
-                Pesquisar no Google
-              </a>
-            </div>
-            <div id="draw-result" class="status"></div>
-          </div>
+          <details class="value-item sans" open>
+            <summary>Curadoria antes do algoritmo</summary>
+            <p>Priorizar o que faz sentido para a sua leitura real, não apenas o ciclo diário de cliques.</p>
+          </details>
+
+          <details class="value-item sans">
+            <summary>Memória de edição</summary>
+            <p>Guardar tradução, ano, notas de margem e contexto de onde o livro surgiu.</p>
+          </details>
+
+          <details class="value-item sans">
+            <summary>Conversas entre obras</summary>
+            <p>Conectar notícias de mercado às suas resenhas, desejos e releituras.</p>
+          </details>
         </aside>
       </div>
     </section>
 
-    <!-- CATÁLOGO & BACKUP -->
-    <section class="panel" id="catalogo" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">
-        <svg class="icon icon-green" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-        </svg>
-        Catálogo &amp; Backup
-      </h2>
-      <div class="toolbar" style="margin-top: var(--space-3);">
-        <input id="search-input" type="search" placeholder="Buscar por título, autor, ISBN ou tag..." />
-        <button class="btn" id="export-json" type="button">
-          <svg class="icon icon-sm icon-slate" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          Exportar JSON
-        </button>
-        <button class="btn" id="export-csv" type="button">Exportar CSV</button>
-        <label class="btn file-btn">
-          Importar JSON/CSV
-          <input id="import-file" type="file" accept=".json,.csv" />
-        </label>
-      </div>
-      <p id="status" class="status" role="status"></p>
-      <div id="books-list" class="grid"></div>
-    </section>
-  </div>
+    <blockquote class="quote">
+      “Ler é abrir uma passagem entre mentes.”
+      <footer>• Radar Literário</footer>
+    </blockquote>
+
+    <footer class="site-footer sans">
+      <span>Radar Literário — Biblioteca Pessoal</span>
+      <span>Fjalla One + Newsreader • Bege, cinza, verde e roxo</span>
+    </footer>
+  </main>
 
   <script type="module">
-    import {
-      loadInitialBooks,
-      filterBooks,
-      exportJSON,
-      exportCSV,
-      importBooksFile
-    } from './js/io.js';
-
-    import {
-      loadRadar,
-      buildGoogleNewsUrl,
-      buildGoogleSearchUrl,
-      getEditorialPresets,
-      filterRadarItems,
-      fetchExternalFeedItems,
-      mergeRadarItems,
-      mountRadarEmbed,
-      pickNextRead
-    } from './js/radar.js';
-
-    const listEl = document.getElementById('books-list');
-    const statusEl = document.getElementById('status');
-    const searchEl = document.getElementById('search-input');
-
-    const radarForm = document.getElementById('radar-search-form');
-    const radarQueryEl = document.getElementById('radar-query');
-    const presetsEl = document.getElementById('radar-presets');
-    const btnGoogleWeb = document.getElementById('btn-google-web');
-    const radarFilterQueryEl = document.getElementById('radar-filter-query');
-    const embedHost = document.getElementById('radar-embed-host');
-    const feedEl = document.getElementById('radar-feed');
-    const spotlightEl = document.getElementById('radar-spotlight');
-
-    const btnDraw = document.getElementById('btn-draw-book');
-    const drawSearchLink = document.getElementById('draw-book-search');
-    const drawResultEl = document.getElementById('draw-result');
-
-    let books = [];
-    let radarItems = [];
-    let activeCategory = 'todos';
-    const recentDrawnIds = [];
-
-    function escapeHtml(value = '') {
-      return String(value)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;');
-    }
-
-    function renderPresets() {
-      const presets = getEditorialPresets();
-      presetsEl.innerHTML = presets.map((p) => `
-        <button type="button" class="btn preset-btn" data-query="${escapeHtml(p.query)}">${escapeHtml(p.label)}</button>
-      `).join('');
-
-      presetsEl.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          radarQueryEl.value = btn.dataset.query;
-          window.open(buildGoogleNewsUrl(btn.dataset.query), '_blank', 'noopener,noreferrer');
-        });
-      });
-    }
-
-    function renderBooks() {
-      const filtered = filterBooks(books, searchEl.value);
-      statusEl.textContent = `${filtered.length} de ${books.length} livro(s) exibido(s).`;
-
-      listEl.innerHTML = filtered.map((b) => `
-        <article class="card">
-          <h3>${escapeHtml(b.title)}</h3>
-          <p class="muted"><strong>Autor:</strong> ${escapeHtml(b.author)}</p>
-          <div style="margin-top: var(--space-2);">
-            <span class="badge green">${escapeHtml(b.format || '-')}</span>
-            <span class="badge purple">${escapeHtml(b.status || '-')}</span>
-            <span class="badge">${escapeHtml(b.bucket || '-')}</span>
-          </div>
-          <p class="status">Local: ${escapeHtml(b.location || '-')} · ISBN: ${escapeHtml(b.isbn || '-')}</p>
-        </article>
-      `).join('');
-    }
-
-    function renderRadarFeed() {
-      const items = filterRadarItems(radarItems, {
-        category: activeCategory,
-        query: radarFilterQueryEl.value
-      });
-
-      if (!items.length) {
-        feedEl.innerHTML = '<p class="muted">Nenhum item encontrado para esse filtro.</p>';
-        return;
+    const FALLBACK = [
+      {
+        tag: "Mercado",
+        title: "PublishNews — Panorama editorial",
+        author: "Radar diário",
+        swatch: "#2c6b5a",
+        url: "https://www.publishnews.com.br/"
+      },
+      {
+        tag: "Lançamentos",
+        title: "Novidades literárias no Instagram",
+        author: "Tópico de lançamentos",
+        swatch: "#5a3d8a",
+        url: "https://www.instagram.com/popular/lan%C3%A7amentos-liter%C3%A1rios/"
+      },
+      {
+        tag: "Imprensa",
+        title: "Cobertura de livros e feiras",
+        author: "Google Notícias",
+        swatch: "#2c6b5a",
+        url: "https://news.google.com/search?q=livros%20lancamentos%20mercado%20editorial&hl=pt-BR&gl=BR&ceid=BR:pt-419"
+      },
+      {
+        tag: "Acervo",
+        title: "Organizar desejos e leituras do ano",
+        author: "Biblioteca pessoal",
+        swatch: "#5a3d8a",
+        url: "./pages/desejos.html"
       }
+    ];
 
-      feedEl.innerHTML = items.map((item) => `
-        <article class="feed-item">
-          <div class="feed-meta">
-            ${escapeHtml(item.source)} · <span class="badge">${escapeHtml(item.category)}</span> · ${escapeHtml(item.publishedAt)}
-          </div>
-          <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a></h3>
-          <p class="muted">${escapeHtml(item.note)}</p>
-        </article>
-      `).join('');
-    }
+    const shelf = document.getElementById("highlights-shelf");
 
-    function renderSpotlight(radarData) {
-      const sp = radarData?.spotlight;
-      if (!sp) {
-        spotlightEl.innerHTML = '<p class="muted">Sem destaque configurado em data/radar.json.</p>';
-        return;
-      }
-      const refBook = books.find((b) => b.id === sp.bookRefId);
-      spotlightEl.innerHTML = `
-        <div class="feed-meta">Destaque da semana · Entre Páginas</div>
-        <h3>${escapeHtml(sp.title)}</h3>
-        <p class="muted">${escapeHtml(sp.hook || '')}</p>
-        ${refBook ? `<p class="status">Livro conectado: <strong>${escapeHtml(refBook.title)}</strong> (${escapeHtml(refBook.author)})</p>` : ''}
-      `;
-    }
+    const esc = (s = "") => String(s)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;");
 
-    radarForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const q = radarQueryEl.value.trim();
-      if (!q) return;
-      window.open(buildGoogleNewsUrl(q), '_blank', 'noopener,noreferrer');
-    });
-
-    btnGoogleWeb.addEventListener('click', () => {
-      const q = radarQueryEl.value.trim();
-      if (!q) return;
-      window.open(buildGoogleSearchUrl(q), '_blank', 'noopener,noreferrer');
-    });
-
-    radarFilterQueryEl.addEventListener('input', renderRadarFeed);
-
-    document.querySelectorAll('.filter-cat').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeCategory = btn.dataset.cat;
-        document.querySelectorAll('.filter-cat').forEach((b) => b.classList.toggle('active', b === btn));
-        renderRadarFeed();
-      });
-    });
-
-    btnDraw.addEventListener('click', () => {
-      const picked = pickNextRead(books, { preferWishes: true, recentIds: recentDrawnIds });
-      if (!picked) {
-        drawResultEl.textContent = 'Nenhum livro disponível para sorteio.';
-        drawSearchLink.hidden = true;
-        return;
-      }
-      recentDrawnIds.push(picked.id);
-      if (recentDrawnIds.length > 3) recentDrawnIds.shift();
-
-      drawResultEl.innerHTML = `<strong>${escapeHtml(picked.title)}</strong> — ${escapeHtml(picked.author)} <em>(${escapeHtml(picked.bucket)})</em>`;
-      drawSearchLink.href = buildGoogleSearchUrl(`${picked.title} ${picked.author} resenha`);
-      drawSearchLink.hidden = false;
-    });
-
-    searchEl.addEventListener('input', renderBooks);
-    document.getElementById('export-json').addEventListener('click', () => exportJSON(books));
-    document.getElementById('export-csv').addEventListener('click', () => exportCSV(books));
-
-    document.getElementById('import-file').addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    async function loadItems() {
       try {
-        books = await importBooksFile(file);
-        renderBooks();
-        statusEl.textContent = `Importado "${file.name}" (${books.length} livro(s)).`;
-      } catch (err) {
-        statusEl.textContent = `Erro ao importar: ${err.message}`;
-      } finally {
-        e.target.value = '';
+        const res = await fetch("./data/radar.json");
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        return Array.isArray(data.items) && data.items.length ? data.items : FALLBACK;
+      } catch {
+        return FALLBACK;
       }
+    }
+
+    const items = await loadItems();
+    shelf.innerHTML = items.slice(0, 8).map((item, i) => {
+      const external = /^https?:\/\//i.test(item.url || "");
+      const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const swatch = item.swatch || (i % 2 === 0 ? "#2c6b5a" : "#5a3d8a");
+      return `
+        <a class="story-card" href="${esc(item.url || "#")}"${attrs}>
+          <div class="cover">
+            <span class="cover-tag">${esc(item.tag || item.category || "Destaque")}</span>
+          </div>
+          <div class="story-body">
+            <h3 class="story-title">${esc(item.title || "Sem título")}</h3>
+            <div class="author-line sans">
+              <span class="author-swatch" style="--swatch:${esc(swatch)}"></span>
+              <span>${esc(item.author || item.note || "Curadoria")}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }).join("");
+
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("query-input").value.trim() || "livros lançamentos editoras";
+      const url = `https://news.google.com/search?q=${encodeURIComponent(q)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+      window.open(url, "_blank", "noopener,noreferrer");
     });
-
-    renderPresets();
-
-    try {
-      books = await loadInitialBooks('./data/books.json');
-    } catch (err) {
-      statusEl.textContent = `Erro ao carregar catálogo: ${err.message}`;
-    }
-    renderBooks();
-
-    const radarData = await loadRadar('./data/radar.json');
-    const externalItems = await fetchExternalFeedItems(radarData.feeds);
-    radarItems = mergeRadarItems(radarData.items, externalItems);
-    renderSpotlight(radarData);
-    renderRadarFeed();
-
-    const firstEmbed = radarData.embeds?.[0];
-    if (firstEmbed) {
-      mountRadarEmbed(embedHost, firstEmbed);
-    } else if (radarData._error) {
-      embedHost.innerHTML = `<div class="radar-fallback"><p>Não foi possível carregar <code>data/radar.json</code>: ${escapeHtml(radarData._error)}</p></div>`;
-    }
   </script>
 </body>
 </html>
