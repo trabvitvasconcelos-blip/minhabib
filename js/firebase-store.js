@@ -16,13 +16,15 @@ import {
   onAuthStateChanged,
 } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
 
+
 const firebaseConfig = {
-  apiKey: 'SUA_API_KEY',
-  authDomain: 'SEU_PROJETO.firebaseapp.com',
-  projectId: 'SEU_PROJECT_ID',
-  storageBucket: 'SEU_PROJETO.firebasestorage.app',
-  messagingSenderId: 'SEU_SENDER_ID',
-  appId: 'SEU_APP_ID',
+  apiKey: "AIzaSyCt8p7lqpyha1Ri00i-k436flAczD1_51s",
+  authDomain: "biblioteca-pessoal-e7c28.firebaseapp.com",
+  projectId: "biblioteca-pessoal-e7c28",
+  storageBucket: "biblioteca-pessoal-e7c28.firebasestorage.app",
+  messagingSenderId: "917813218644",
+  appId: "1:917813218644:web:93b2078c6d1f3a29e74cc1",
+  measurementId: "G-SH2YLWQPWC"
 };
 
 const app = initializeApp(firebaseConfig);
