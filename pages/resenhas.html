@@ -14,427 +14,449 @@
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/pages.css" />
   <style>
-    :root {
-      --accent: var(--green, #2c6b5a);
-      --accent-ink: #ffffff;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg, #f6f3ec);
-      color: var(--ink, #222027);
-    }
-
-    /* Topbar igual às outras páginas */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--surface, #fbf9f5);
-      border-bottom: 1px solid var(--border, #e2ddd2);
-    }
-
-    .topbar-inner {
-      max-width: var(--container-max, 1160px);
-      margin: 0 auto;
-      padding: 0.75rem 1.25rem;
+    .catalog-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      gap: 0.6rem;
     }
 
-    .brand {
+    .view-switch {
       display: inline-flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--green, #2c6b5a);
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-size: 1.35rem;
-      letter-spacing: 0.02em;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
     }
 
-    .brand-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      background: var(--purple, #5a3e85);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .topnav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .topnav a {
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      text-decoration: none;
-      color: var(--ink, #222027);
-      font-size: 0.92rem;
-    }
-
-    .topnav a:hover {
-      background: rgba(44, 107, 90, 0.08);
-    }
-
-    .topnav a[aria-current="page"] {
-      background: rgba(44, 107, 90, 0.14);
-      color: var(--green, #2c6b5a);
-      font-weight: 600;
-    }
-
-    /* Container principal */
-    .container {
-      max-width: var(--container-max, 1160px);
-      margin: 0 auto;
-      padding: 1.5rem 1.25rem 4rem;
-    }
-
-    .page-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .eyebrow-meta {
-      margin: 0 0 0.3rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--purple, #5a3e85);
-    }
-
-    .page-head h1 {
-      margin: 0;
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-weight: 400;
-      font-size: clamp(2.1rem, 4vw, 3rem);
-      line-height: 1;
-      color: var(--green, #2c6b5a);
-    }
-
-    .head-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--border, #dcd6ca);
-      border-radius: 999px;
-      background: var(--surface, #fbf9f5);
-      padding: 0.2rem;
-    }
-
-    .segmented button {
+    .view-btn {
       border: 0;
       background: transparent;
-      color: var(--ink, #222027);
-      padding: 0.48rem 0.95rem;
-      border-radius: 999px;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
       cursor: pointer;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.9rem;
     }
 
-    .segmented button[aria-pressed="true"] {
-      background: rgba(44, 107, 90, 0.16);
-      color: var(--green, #2c6b5a);
-      font-weight: 600;
+    .view-btn[aria-pressed="true"] {
+      background: var(--green-soft);
+      color: var(--green);
     }
 
-    .btn-cta {
-      border: 0;
-      background: var(--green, #2c6b5a);
-      color: #fff;
-      padding: 0.72rem 1.25rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .auth-form input {
+      min-width: 170px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .genre-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .genre-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-    }
-
-    .btn-cta:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    /* Faixa de editor igual à imagem */
-    .editor-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      background: var(--surface, #fbf9f5);
-      border: 1px solid var(--border, #e2ddd2);
-      border-radius: 14px;
-      padding: 0.85rem 1.15rem;
-      margin-bottom: 1.15rem;
-      font-size: 0.95rem;
-    }
-
-    .auth-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .auth-controls input {
-      min-width: 0;
-      width: auto;
-      flex: 0 1 190px;
-      padding: 0.45rem 0.7rem;
-      border: 1px solid var(--border, #dcd6ca);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink, #222027);
-    }
-
-    /* KPIs com subtítulo inferior */
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .stat-card {
-      background: var(--surface, #fbf9f5);
-      border: 1px solid var(--border, #e2ddd2);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .stat-card small:first-child {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted, #625e6b);
-    }
-
-    .stat-card strong {
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-weight: 400;
-      font-size: 2rem;
-      line-height: 1.05;
-      color: var(--green, #2c6b5a);
-    }
-
-    .stat-card small:last-child {
-      color: var(--purple, #5a3e85);
-      font-size: 0.86rem;
-    }
-
-    /* Filtros */
-    .reviews-toolbar {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
-      gap: 0.65rem;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
-    .reviews-toolbar input,
-    .reviews-toolbar select {
-      min-width: 0;
-      width: 100%;
-      flex: none;
-      padding: 0.58rem 0.8rem;
-      border: 1px solid var(--border, #dcd6ca);
-      border-radius: 10px;
-      background: var(--surface, #fbf9f5);
-      color: var(--ink, #222027);
-      font-size: 0.92rem;
-    }
-
-    .reviews-toolbar-sub {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.25rem;
-    }
-
-    .tag-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .chip-btn {
-      border: 1px solid var(--border, #dcd6ca);
-      background: var(--surface, #fbf9f5);
-      color: var(--ink, #222027);
-      border-radius: 999px;
-      padding: 0.28rem 0.72rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
       font-size: 0.82rem;
       cursor: pointer;
     }
 
-    .chip-btn.is-active {
-      background: rgba(44, 107, 90, 0.16);
-      color: var(--green, #2c6b5a);
-      border-color: var(--green, #2c6b5a);
+    .tag-pill.is-active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
       font-weight: 600;
     }
 
-    .toolbar-right {
+    .sub-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      justify-content: space-between;
       align-items: center;
-    }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1rem;
-    }
-
-    .review-card {
-      border: 1px solid var(--border, #e2ddd2);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
-      background: var(--surface, #fbf9f5);
-      display: flex;
-      flex-direction: column;
       gap: 0.65rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
-    .review-card h3 {
-      margin: 0 0 0.2rem;
-      font-family: var(--font-display, "Fjalla One", sans-serif);
-      font-weight: 400;
-      font-size: 1.25rem;
-      line-height: 1.15;
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
-    .review-meta {
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover:not(:disabled) {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .mini-btn:disabled,
+    .btn:disabled,
+    .icon-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
-      font-size: 0.84rem;
+      align-items: center;
     }
 
-    .badge {
-      padding: 0.16rem 0.55rem;
-      border-radius: 999px;
-      border: 1px solid var(--border, #dcd6ca);
-      background: var(--bg, #f6f3ec);
-      color: var(--ink, #222027);
-      font-size: 0.77rem;
+    .rank-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.25rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
     }
 
-    .badge-gold { background: #fdf6dc; border-color: #d6b656; color: #5a4300; }
-    .badge-spoiler { background: #fff3cd; border-color: #e0b84c; color: #5c4300; }
-    .badge-tag { cursor: pointer; }
+    .rank-badge.gold {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
 
-    .review-actions {
+    .badge.spoiler {
+      border-color: #c88a1e;
+      background: #fff4d6;
+      color: #6b4700;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      padding: 0.28rem 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.1;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .obs-box {
+      margin-top: 0.6rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .obs-box strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .tag-row {
       display: flex;
-      gap: 0.5rem;
-      margin-top: auto;
       flex-wrap: wrap;
-      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.55rem;
     }
 
-    .btn.sm { padding: 0.45rem 0.85rem; font-size: 0.84rem; }
+    .tag-chip-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 0.16rem 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
 
-    .reviews-table-wrap {
+    .tag-chip-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .list-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow-x: auto;
-      border: 1px solid var(--border, #e2ddd2);
-      border-radius: 14px;
-      background: var(--surface, #fbf9f5);
     }
 
-    .reviews-table { width: 100%; border-collapse: collapse; }
-    .reviews-table th, .reviews-table td {
-      border-bottom: 1px solid var(--border, #e5e0d5);
-      padding: 0.65rem 0.75rem;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    dialog.drawer-dialog {
-      width: min(700px, 95vw);
-      max-height: 92vh;
-      overflow-y: auto;
-      border: 1px solid var(--border, #dcd6ca);
-      border-radius: 14px;
-      padding: 1.25rem;
-      background: var(--surface, #fbf9f5);
-      color: var(--ink, #222027);
-    }
-
-    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-    .form-grid .full { grid-column: 1 / -1; }
-    .form-grid label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; }
-    .form-grid input, .form-grid select, .form-grid textarea {
-      min-width: 0;
+    .list-table {
       width: 100%;
-      padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border, #dcd6ca);
-      border-radius: 10px;
-      background: #fff;
-      color: var(--ink, #222027);
-      font-family: inherit;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
     }
-    .inline-check { flex-direction: row !important; align-items: center; gap: 0.45rem !important; }
-    .inline-check input { width: auto; }
-    .criteria-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
-    .template-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.25rem; }
-    .writer-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted, #625e6b); margin-top: 0.25rem; }
-    .spoiler-box { margin-top: 0.9rem; padding: 0.85rem; border: 1px dashed #d6b656; border-radius: 10px; background: #fffdf5; }
 
-    .toast {
+    .list-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .list-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .list-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .drawer-backdrop {
       position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      background: var(--ink, #222027);
-      color: #fff;
-      padding: 0.7rem 1rem;
-      border-radius: 10px;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
       display: none;
-      z-index: 50;
+      justify-content: flex-end;
+      z-index: calc(var(--z-topbar) + 50);
     }
-    .toast.show { display: block; }
 
-    @media (max-width: 960px) {
-      .reviews-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .reviews-toolbar input[type="search"] { grid-column: 1 / -1; }
-      .form-grid, .criteria-grid { grid-template-columns: 1fr; }
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(560px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .drawer-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-pill);
+      padding: 0.35rem 0.8rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .drawer-tab[aria-selected="true"] {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.7rem;
+    }
+
+    .drawer-panel input,
+    .drawer-panel select,
+    .drawer-panel textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.58rem 0.78rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+    }
+
+    .template-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .writer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .spoiler-box {
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed #c88a1e;
+      background: #fff9e6;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
+
+    .reader-body {
+      white-space: pre-wrap;
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+
+    .drawer-foot {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .toast-msg {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: calc(var(--z-topbar) + 60);
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
+    }
+
+    [hidden] {
+      display: none !important;
     }
   </style>
 </head>
@@ -442,10 +464,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
-        <span class="brand-badge" aria-hidden="true">RL</span>
+        <span class="brand-mark" aria-hidden="true">RL</span>
         <span>Radar Literário</span>
       </a>
-      <nav class="topnav" aria-label="Navegação principal">
+      <nav class="nav sans" aria-label="Navegação principal">
         <a href="../index.html">Início</a>
         <a href="./catalogo.html">Catálogo</a>
         <a href="./desejos.html">Desejos</a>
@@ -455,194 +477,285 @@
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow-meta" id="eyebrowMeta">FIRESTORE · 0 LIDOS · 0 RESENHAS</p>
-        <h1>Resenhas e Avaliações</h1>
-      </div>
-      <div class="head-actions">
-        <div class="segmented" role="group" aria-label="Modo de visualização">
-          <button id="viewShelf" type="button" aria-pressed="true">Estante</button>
-          <button id="viewList" type="button" aria-pressed="false">Lista</button>
+  <main class="wrap">
+    <section class="catalog-header">
+      <div class="catalog-header-top">
+        <div>
+          <p class="eyebrow sans" id="reviewKicker">FIREBASE FIRESTORE · CONECTANDO...</p>
+          <h1>Resenhas e avaliações</h1>
         </div>
-        <button id="btnNewReview" type="button" class="btn-cta" data-write-only disabled>+ Nova resenha</button>
+
+        <div class="catalog-actions sans">
+          <div class="view-switch" role="group" aria-label="Modo de visualização">
+            <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">Estante</button>
+            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">Lista</button>
+          </div>
+          <button id="btnOpenDrawer" class="btn" type="button" data-write-action disabled>+ Nova resenha</button>
+        </div>
+      </div>
+
+      <div class="auth-bar" aria-label="Sessão do editor">
+        <span id="authStatus">Modo leitura · Faça login para criar ou editar resenhas.</span>
+        <form id="authLoginForm" class="auth-form">
+          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+          <input id="authPassword" type="password" placeholder="Senha" required />
+          <button type="submit" class="mini-btn">Entrar</button>
+        </form>
+        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
+      </div>
+
+      <div class="stats-grid sans" aria-label="Resumo das resenhas">
+        <div class="stat-card">
+          <span class="stat-label">Lidos no catálogo</span>
+          <strong class="stat-value" id="statReadCount">0</strong>
+          <span class="stat-sub">livros concluídos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Com resenha</span>
+          <strong class="stat-value" id="statReviewedCount">0</strong>
+          <span class="stat-sub" id="statPendingSub">0 pendentes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Nota média</span>
+          <strong class="stat-value" id="statAvgRating">—</strong>
+          <span class="stat-sub">avaliações registradas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Estante de ouro</span>
+          <strong class="stat-value" id="statGoldCount">0</strong>
+          <span class="stat-sub">5★ ou favoritos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-panel sans" aria-label="Filtros de resenhas">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label class="field-label" for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Título, autor, gênero, tag ou trecho..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="ratingSelect">Avaliação</label>
+          <select id="ratingSelect">
+            <option value="all">Todas as notas</option>
+            <option value="eq5">Exatamente 5★</option>
+            <option value="gte4">4★ ou mais</option>
+            <option value="gte3">3★ ou mais</option>
+            <option value="unrated">Sem nota</option>
+            <option value="reviewed">Apenas com resenha</option>
+            <option value="missing">Lidos sem resenha</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="yearSelect">Ano de leitura</label>
+          <select id="yearSelect">
+            <option value="all">Todos os anos</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="sortSelect">Ordenar</label>
+          <select id="sortSelect">
+            <option value="updated">Atualizadas recentemente</option>
+            <option value="rating-desc">Maior nota</option>
+            <option value="rating-asc">Menor nota</option>
+            <option value="date-desc">Leitura mais recente</option>
+            <option value="title">Título (A–Z)</option>
+            <option value="author">Autor (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <div class="quick-chips">
+          <button type="button" class="chip" id="chipSafe">Sem spoiler</button>
+          <button type="button" class="chip" id="chipSpoilers">Com spoiler</button>
+          <button type="button" class="chip" id="chipGold">Estante de ouro</button>
+        </div>
+        <span class="muted" id="resultCounter">Exibindo 0 de 0</span>
+      </div>
+    </section>
+
+    <section class="genre-panel" aria-label="Tags das resenhas">
+      <div class="genre-panel-head">
+        <span><strong>Tags</strong> · Clique para filtrar por tema</span>
+        <button id="btnClearFilters" class="mini-btn" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="tagPills" class="tag-pills"></div>
+    </section>
+
+    <div class="sub-toolbar">
+      <span id="saveStatus">Sincronizando com Firestore...</span>
+      <div class="sub-actions">
+        <button id="btnExportJson" class="mini-btn" type="button">Exportar JSON</button>
+        <label class="mini-btn" style="cursor:pointer;">
+          Importar JSON
+          <input id="importJsonInput" type="file" accept=".json" hidden />
+        </label>
       </div>
     </div>
 
-    <section class="editor-strip" aria-label="Sessão do editor">
-      <span id="authStatus">Modo leitura</span>
-      <div class="auth-controls">
-        <input id="authEmail" type="email" placeholder="E-mail do editor" autocomplete="username" />
-        <input id="authPassword" type="password" placeholder="Senha" autocomplete="current-password" />
-        <button id="btnLogin" type="button" class="btn alt sm">Entrar</button>
-        <button id="btnLogout" type="button" class="btn alt sm" style="display:none;">Sair</button>
-      </div>
+    <section id="shelfGrid" class="book-grid" aria-label="Resenhas em estante"></section>
+
+    <section id="listView" class="list-table-wrap" aria-label="Resenhas em lista" hidden>
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th>Livro</th>
+            <th>Nota</th>
+            <th>Leitura</th>
+            <th>Selos / Tags</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
     </section>
 
-    <section class="stats-strip" aria-label="Resumo das resenhas">
-      <div class="stat-card">
-        <small>Lidos no catálogo</small>
-        <strong id="statReadCount">0</strong>
-        <small>prontos para resenhar</small>
-      </div>
-      <div class="stat-card">
-        <small>Com resenha escrita</small>
-        <strong id="statReviewedCount">0</strong>
-        <small id="statPendingLabel">pendentes</small>
-      </div>
-      <div class="stat-card">
-        <small>Nota média</small>
-        <strong id="statAvgRating">—</strong>
-        <small>avaliações registradas</small>
-      </div>
-      <div class="stat-card">
-        <small>Estante de ouro</small>
-        <strong id="statGoldCount">0</strong>
-        <small>destaques 5★ / favoritos</small>
-      </div>
-    </section>
-
-    <section class="reviews-toolbar" aria-label="Filtros principais">
-      <input id="searchInput" type="search" placeholder="Buscar por título, autor, tag ou trecho..." />
-      <select id="ratingFilter" aria-label="Filtrar por nota">
-        <option value="all">Todas as notas</option>
-        <option value="eq5">Exatamente 5★</option>
-        <option value="gte4">4★ ou mais</option>
-        <option value="gte3">3★ ou mais</option>
-        <option value="unrated">Sem nota</option>
-        <option value="reviewed">Apenas com resenha</option>
-        <option value="missing">Lidos sem resenha</option>
-      </select>
-      <select id="yearFilter" aria-label="Filtrar por ano">
-        <option value="all">Todos os anos</option>
-      </select>
-      <select id="spoilerFilter" aria-label="Filtrar spoilers">
-        <option value="all">Spoilers: todos</option>
-        <option value="safe">Sem spoiler</option>
-        <option value="spoilers">Com spoiler</option>
-      </select>
-      <select id="sortFilter" aria-label="Ordenar por">
-        <option value="updated">Atualizadas recentemente</option>
-        <option value="rating-desc">Maior nota</option>
-        <option value="rating-asc">Menor nota</option>
-        <option value="date-desc">Leitura mais recente</option>
-        <option value="title">Título (A–Z)</option>
-        <option value="author">Autor (A–Z)</option>
-      </select>
-    </section>
-
-    <section class="reviews-toolbar-sub">
-      <div id="tagChips" class="tag-chips" aria-label="Filtrar por tag"></div>
-      <div class="toolbar-right">
-        <label class="btn alt sm" style="cursor:pointer;">
-          Importar JSON
-          <input id="importJsonInput" type="file" accept="application/json" hidden />
-        </label>
-        <button id="btnExportReviews" type="button" class="btn alt sm">Exportar JSON</button>
-        <button id="btnClearFilters" type="button" class="btn alt sm">Limpar filtros</button>
-      </div>
-    </section>
-
-    <section id="reviewsContainer" aria-live="polite">Carregando do Firestore...</section>
+    <footer class="site-footer sans">
+      <span>Sincronizado em tempo real via Firebase Firestore.</span>
+      <span id="footerCount">0 livros</span>
+    </footer>
   </main>
 
-  <dialog id="reviewDialog" class="drawer-dialog">
-    <form id="reviewForm" method="dialog">
-      <h2 id="dialogTitle">Nova resenha</h2>
-      <div class="form-grid">
-        <label class="full">
-          Livro (prioridade: status "Lido" no catálogo)
+  <!-- Drawer de edição/criação -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <form id="reviewForm" class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Nova resenha</h2>
+        <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab" role="tab" id="tabTexto" aria-selected="true">Resenha</button>
+        <button type="button" class="drawer-tab" role="tab" id="tabNotas" aria-selected="false">Notas e citações</button>
+      </div>
+
+      <div id="panelTexto" class="field-grid">
+        <div class="field">
+          <label class="field-label" for="bookSelect">Livro (prioridade: status "Lido")</label>
           <select id="bookSelect" required></select>
-        </label>
-        <label>
-          Nota geral (0 a 5)
-          <input id="ratingInput" type="number" min="0" max="5" step="0.5" value="4" />
-        </label>
-        <label>
-          Data da leitura
-          <input id="readDateInput" type="date" />
-        </label>
-        <div class="criteria-grid full">
-          <label>Ritmo (1–5) <input id="critPace" type="number" min="1" max="5" value="4" /></label>
-          <label>Escrita (1–5) <input id="critWriting" type="number" min="1" max="5" value="4" /></label>
-          <label>Releitura (1–5) <input id="critReread" type="number" min="1" max="5" value="3" /></label>
         </div>
-        <label class="full">
-          Tags (separadas por vírgula)
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="ratingInput">Nota geral (0–5)</label>
+            <input id="ratingInput" type="number" min="0" max="5" step="0.5" value="4" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="readDateInput">Data da leitura</label>
+            <input id="readDateInput" type="date" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="critPace">Ritmo (1–5)</label>
+            <input id="critPace" type="number" min="1" max="5" value="4" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="critWriting">Escrita (1–5)</label>
+            <input id="critWriting" type="number" min="1" max="5" value="4" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="critReread">Releitura (1–5)</label>
+            <input id="critReread" type="number" min="1" max="5" value="3" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="tagsInput">Tags (separadas por vírgula)</label>
           <input id="tagsInput" type="text" list="tagsDatalist" placeholder="ex.: realismo mágico, favorito" />
           <datalist id="tagsDatalist"></datalist>
-        </label>
-        <div class="full">
-          <label for="bodyInput">Resenha principal (sem spoilers)</label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="bodyInput">Resenha principal</label>
           <div class="template-bar">
-            <small>Inserir bloco:</small>
-            <button type="button" class="chip-btn" data-tpl="premissa">Premissa</button>
-            <button type="button" class="chip-btn" data-tpl="funcionou">O que funcionou</button>
-            <button type="button" class="chip-btn" data-tpl="fraco">Ponto fraco</button>
-            <button type="button" class="chip-btn" data-tpl="indico">Para quem indico</button>
+            <span class="muted">Blocos:</span>
+            <button type="button" class="tag-chip-btn" data-tpl="premissa">+ Premissa</button>
+            <button type="button" class="tag-chip-btn" data-tpl="funcionou">+ O que funcionou</button>
+            <button type="button" class="tag-chip-btn" data-tpl="fraco">+ Ponto fraco</button>
+            <button type="button" class="tag-chip-btn" data-tpl="indico">+ Para quem indico</button>
           </div>
-          <textarea id="bodyInput" rows="7" style="margin-top:0.35rem;"></textarea>
+          <textarea id="bodyInput" rows="8" placeholder="Escreva suas impressões..."></textarea>
           <div class="writer-meta">
             <span id="wordCount">0 palavras</span>
-            <span id="draftStatus">Sincroniza direto no Firestore ao salvar</span>
+            <span>Salva no Firestore ao confirmar</span>
           </div>
         </div>
-        <label class="full">
-          Notas pós-leitura / Spoilers (opcional)
-          <textarea id="spoilerNotesInput" rows="3"></textarea>
-        </label>
-        <label class="full">
-          Citações marcantes (uma por linha)
-          <textarea id="quotesInput" rows="2"></textarea>
-        </label>
-        <label class="inline-check">
-          <input id="spoilerInput" type="checkbox" /> Marcar resenha principal com spoiler
-        </label>
-        <label class="inline-check">
-          <input id="rereadInput" type="checkbox" /> É uma releitura
-        </label>
-        <label class="inline-check full">
-          <input id="goldInput" type="checkbox" /> Destacar na Estante de Ouro
-        </label>
+
+        <div class="check-row">
+          <label><input id="spoilerInput" type="checkbox" /> Contém spoiler</label>
+          <label><input id="rereadInput" type="checkbox" /> Releitura</label>
+          <label><input id="goldInput" type="checkbox" /> Estante de ouro</label>
+        </div>
       </div>
-      <div class="review-actions" style="margin-top: 1rem; justify-content: space-between;">
-        <button id="btnDeleteReview" type="button" class="btn alt sm" style="display:none;">Excluir resenha</button>
-        <div style="display:flex; gap:0.5rem; margin-left:auto;">
-          <button id="btnCancelDialog" type="button" class="btn alt sm">Cancelar</button>
-          <button type="submit" class="btn sm">Salvar no Firestore</button>
+
+      <div id="panelNotas" class="field-grid" hidden>
+        <div class="field">
+          <label class="field-label" for="spoilerNotesInput">Notas pós-leitura / spoilers (ocultas por padrão)</label>
+          <textarea id="spoilerNotesInput" rows="5" placeholder="Comentários sobre o final ou reviravoltas..."></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="quotesInput">Citações marcantes (uma por linha)</label>
+          <textarea id="quotesInput" rows="5" placeholder="Frases para guardar..."></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button id="btnDeleteReview" class="mini-btn" type="button" hidden>Excluir resenha</button>
+        <div class="card-actions">
+          <button id="btnCancelDrawer" class="mini-btn" type="button">Cancelar</button>
+          <button class="btn" type="submit">Salvar</button>
         </div>
       </div>
     </form>
-  </dialog>
+  </div>
 
-  <dialog id="readerDialog" class="drawer-dialog">
-    <h2 id="readerTitle"></h2>
-    <p id="readerMeta" class="review-meta"></p>
-    <div id="readerTags" class="review-meta" style="margin-bottom: 0.75rem;"></div>
-    <div id="spoilerBanner" class="spoiler-box" style="display:none; margin-bottom:0.75rem;">
-      <span class="badge badge-spoiler">Aviso: a resenha principal contém spoilers</span>
-      <button id="btnRevealSpoiler" type="button" class="btn alt sm" style="margin-left:0.5rem;">Revelar texto</button>
-    </div>
-    <p id="readerBody" style="white-space: pre-wrap; line-height: 1.65;"></p>
-    <div id="readerSpoilerNotesWrap" class="spoiler-box" style="display:none;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
-        <strong>Notas pós-leitura (spoilers)</strong>
-        <button id="btnToggleSpoilerNotes" type="button" class="btn alt sm">Mostrar</button>
+  <!-- Drawer de leitura completa -->
+  <div id="readerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h2 id="readerTitle"></h2>
+          <p class="muted" id="readerMeta" style="margin:0.2rem 0 0;"></p>
+        </div>
+        <button id="btnCloseReader" class="icon-btn" type="button" aria-label="Fechar">✕</button>
       </div>
-      <p id="readerSpoilerNotes" style="display:none; white-space:pre-wrap; margin:0.6rem 0 0; line-height:1.6;"></p>
-    </div>
-    <div id="readerQuotesWrap" style="display:none; margin-top: 0.9rem;">
-      <strong>Citações marcantes</strong>
-      <ul id="readerQuotes" style="margin:0.4rem 0 0; padding-left:1.2rem; font-style:italic;"></ul>
-    </div>
-    <div class="review-actions" style="margin-top: 1rem; justify-content: flex-end;">
-      <button id="btnCopyMd" type="button" class="btn alt sm">Copiar Markdown</button>
-      <button id="btnCloseReader" type="button" class="btn sm">Fechar</button>
-    </div>
-  </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="readerTags" class="tag-row"></div>
+
+      <div id="spoilerBanner" class="spoiler-box" hidden>
+        <strong>Aviso: esta resenha contém spoilers.</strong>
+        <button id="btnRevealSpoiler" type="button" class="mini-btn" style="margin-left:0.5rem;">Revelar texto</button>
+      </div>
+
+      <div id="readerBody" class="reader-body"></div>
+
+      <div id="readerSpoilerNotesWrap" class="spoiler-box" hidden>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <strong>Notas pós-leitura (spoilers)</strong>
+          <button id="btnToggleSpoilerNotes" type="button" class="mini-btn">Mostrar</button>
+        </div>
+        <div id="readerSpoilerNotes" class="reader-body" style="margin-top:0.6rem;" hidden></div>
+      </div>
+
+      <div id="readerQuotesWrap" hidden>
+        <strong class="sans" style="font-size:0.86rem;">Citações marcantes</strong>
+        <ul id="readerQuotes" style="margin:0.45rem 0 0; padding-left:1.2rem; font-style:italic;"></ul>
+      </div>
+
+      <div class="drawer-foot">
+        <button id="btnCopyMd" class="mini-btn" type="button">Copiar Markdown</button>
+        <button id="btnCloseReaderFoot" class="btn" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-msg" hidden></div>
 
   <script type="module">
     import {
@@ -661,90 +774,26 @@
       indico: '\n\n**Para quem eu indico**\n',
     };
 
-    const state = {
-      user: null,
-      books: [],
-      reviewsMap: {},
-      entries: [],
-      view: 'shelf',
-      search: '',
-      rating: 'all',
-      year: 'all',
-      tag: 'all',
-      spoiler: 'all',
-      sort: 'updated',
-      activeReaderEntry: null,
-      editingBookId: null,
-    };
+    let books = [];
+    let reviewsMap = {};
+    let entries = [];
+    let currentUser = null;
+    let viewMode = 'shelf';
+    let activeTag = 'all';
+    let spoilerMode = 'all'; // 'all' | 'safe' | 'spoilers'
+    let onlyGold = false;
+    let editingBookId = null;
+    let activeReaderEntry = null;
+    let toastTimer = null;
+    const unsubs = [];
 
     const $ = (id) => document.getElementById(id);
-
-    const els = {
-      eyebrowMeta: $('eyebrowMeta'),
-      authStatus: $('authStatus'),
-      authEmail: $('authEmail'),
-      authPassword: $('authPassword'),
-      btnLogin: $('btnLogin'),
-      btnLogout: $('btnLogout'),
-      importJsonInput: $('importJsonInput'),
-      statReadCount: $('statReadCount'),
-      statReviewedCount: $('statReviewedCount'),
-      statPendingLabel: $('statPendingLabel'),
-      statAvgRating: $('statAvgRating'),
-      statGoldCount: $('statGoldCount'),
-      searchInput: $('searchInput'),
-      ratingFilter: $('ratingFilter'),
-      yearFilter: $('yearFilter'),
-      spoilerFilter: $('spoilerFilter'),
-      sortFilter: $('sortFilter'),
-      tagChips: $('tagChips'),
-      tagsDatalist: $('tagsDatalist'),
-      viewShelf: $('viewShelf'),
-      viewList: $('viewList'),
-      btnClearFilters: $('btnClearFilters'),
-      btnNewReview: $('btnNewReview'),
-      btnExportReviews: $('btnExportReviews'),
-      reviewsContainer: $('reviewsContainer'),
-      reviewDialog: $('reviewDialog'),
-      reviewForm: $('reviewForm'),
-      dialogTitle: $('dialogTitle'),
-      bookSelect: $('bookSelect'),
-      ratingInput: $('ratingInput'),
-      readDateInput: $('readDateInput'),
-      critPace: $('critPace'),
-      critWriting: $('critWriting'),
-      critReread: $('critReread'),
-      tagsInput: $('tagsInput'),
-      bodyInput: $('bodyInput'),
-      spoilerNotesInput: $('spoilerNotesInput'),
-      quotesInput: $('quotesInput'),
-      spoilerInput: $('spoilerInput'),
-      rereadInput: $('rereadInput'),
-      goldInput: $('goldInput'),
-      wordCount: $('wordCount'),
-      btnDeleteReview: $('btnDeleteReview'),
-      btnCancelDialog: $('btnCancelDialog'),
-      readerDialog: $('readerDialog'),
-      readerTitle: $('readerTitle'),
-      readerMeta: $('readerMeta'),
-      readerTags: $('readerTags'),
-      readerBody: $('readerBody'),
-      spoilerBanner: $('spoilerBanner'),
-      btnRevealSpoiler: $('btnRevealSpoiler'),
-      readerSpoilerNotesWrap: $('readerSpoilerNotesWrap'),
-      btnToggleSpoilerNotes: $('btnToggleSpoilerNotes'),
-      readerSpoilerNotes: $('readerSpoilerNotes'),
-      readerQuotesWrap: $('readerQuotesWrap'),
-      readerQuotes: $('readerQuotes'),
-      btnCopyMd: $('btnCopyMd'),
-      btnCloseReader: $('btnCloseReader'),
-      toast: $('toast'),
-    };
-
-    const escapeHtml = (str = '') =>
-      String(str).replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-      }[m]));
+    const escapeHtml = (v) =>
+      String(v ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
 
     const toMillis = (ts) => {
       if (!ts) return 0;
@@ -754,43 +803,41 @@
     };
 
     function showToast(msg) {
-      els.toast.textContent = msg;
-      els.toast.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => els.toast.classList.remove('show'), 2600);
+      const el = $('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
     }
 
-    function applyAuthUi(user) {
-      state.user = user;
-      const logged = Boolean(user);
-      els.authStatus.textContent = logged
-        ? `Editor conectado: ${user.email}`
-        : 'Modo leitura — faça login para criar ou editar resenhas';
-      els.authEmail.style.display = logged ? 'none' : '';
-      els.authPassword.style.display = logged ? 'none' : '';
-      els.btnLogin.style.display = logged ? 'none' : '';
-      els.btnLogout.style.display = logged ? '' : 'none';
-      document.querySelectorAll('[data-write-only]').forEach((el) => {
+    function syncAuthUi() {
+      const logged = Boolean(currentUser);
+      $('authStatus').textContent = logged
+        ? `Editor conectado: ${currentUser.email}`
+        : 'Modo leitura · Faça login para criar ou editar resenhas.';
+      $('authLoginForm').hidden = logged;
+      $('btnLogout').hidden = !logged;
+      document.querySelectorAll('[data-write-action]').forEach((el) => {
         el.disabled = !logged;
       });
-      render();
     }
 
     function updateWordCount() {
-      const text = els.bodyInput.value.trim();
-      const count = text ? text.split(/\s+/).length : 0;
-      els.wordCount.textContent = `${count} ${count === 1 ? 'palavra' : 'palavras'}`;
+      const txt = $('bodyInput').value.trim();
+      const n = txt ? txt.split(/\s+/).length : 0;
+      $('wordCount').textContent = `${n} ${n === 1 ? 'palavra' : 'palavras'}`;
     }
 
-    function buildMergedEntries() {
-      const readBooks = state.books.filter((b) => String(b.status || '').toLowerCase() === 'lido');
-      const seenIds = new Set();
+    function buildEntries() {
+      const readBooks = books.filter((b) => String(b.status || '').toLowerCase() === 'lido');
+      const seen = new Set();
 
-      const entries = readBooks.map((book) => {
+      const merged = readBooks.map((book) => {
         const id = String(book.id);
-        seenIds.add(id);
-        const saved = state.reviewsMap[id] || {};
-        const body = (saved.body ?? book.obs ?? '').trim();
+        seen.add(id);
+        const saved = reviewsMap[id] || {};
+        const body = String(saved.body ?? book.obs ?? '').trim();
+        const spoilerNotes = String(saved.spoilerNotes || '').trim();
         const rating = Number(saved.rating ?? book.avaliacao ?? 0);
         return {
           id,
@@ -800,19 +847,21 @@
           criteria: saved.criteria || { pace: 4, writing: 4, reread: 3 },
           tags: Array.isArray(saved.tags) ? saved.tags : [],
           body,
-          spoilerNotes: (saved.spoilerNotes || '').trim(),
+          spoilerNotes,
           quotes: Array.isArray(saved.quotes) ? saved.quotes : [],
-          hasReview: Boolean(body || (saved.spoilerNotes || '').trim() || saved.id),
-          hasSpoiler: Boolean(saved.hasSpoiler),
+          hasText: Boolean(body || spoilerNotes),
+          hasSpoiler: Boolean(saved.hasSpoiler || spoilerNotes),
           isReread: Boolean(saved.isReread),
           gold: Boolean(saved.gold) || rating === 5,
           updatedAtMs: toMillis(saved.updatedAt),
         };
       });
 
-      Object.entries(state.reviewsMap).forEach(([id, saved]) => {
-        if (seenIds.has(id)) return;
-        entries.push({
+      Object.entries(reviewsMap).forEach(([id, saved]) => {
+        if (seen.has(id)) return;
+        const body = String(saved.body || '').trim();
+        const spoilerNotes = String(saved.spoilerNotes || '').trim();
+        merged.push({
           id,
           book: {
             id,
@@ -825,80 +874,287 @@
           readDate: saved.readDate || '',
           criteria: saved.criteria || { pace: 4, writing: 4, reread: 3 },
           tags: Array.isArray(saved.tags) ? saved.tags : [],
-          body: (saved.body || '').trim(),
-          spoilerNotes: (saved.spoilerNotes || '').trim(),
+          body,
+          spoilerNotes,
           quotes: Array.isArray(saved.quotes) ? saved.quotes : [],
-          hasReview: true,
-          hasSpoiler: Boolean(saved.hasSpoiler),
+          hasText: Boolean(body || spoilerNotes),
+          hasSpoiler: Boolean(saved.hasSpoiler || spoilerNotes),
           isReread: Boolean(saved.isReread),
           gold: Boolean(saved.gold),
           updatedAtMs: toMillis(saved.updatedAt),
         });
       });
 
-      state.entries = entries;
+      entries = merged;
       return entries;
     }
 
-    function syncFilterOptions(entries) {
-      const years = [...new Set(
-        entries.map((e) => (e.readDate ? e.readDate.slice(0, 4) : '')).filter(Boolean)
-      )].sort((a, b) => b.localeCompare(a));
+    function renderStatsAndMeta() {
+      const readCount = entries.filter((e) => e.book.status !== 'Resenha avulsa').length;
+      const reviewedCount = entries.filter((e) => e.hasText).length;
+      const pending = Math.max(0, readCount - reviewedCount);
+      const rated = entries.filter((e) => e.rating > 0);
+      const avg = rated.length
+        ? (rated.reduce((acc, e) => acc + e.rating, 0) / rated.length).toFixed(2)
+        : '—';
+      const goldCount = entries.filter((e) => e.gold).length;
 
-      const prevYear = state.year;
-      els.yearFilter.innerHTML =
+      $('reviewKicker').textContent = `FIRESTORE · ${readCount} LIDOS · ${reviewedCount} RESENHAS`;
+      $('statReadCount').textContent = String(readCount);
+      $('statReviewedCount').textContent = String(reviewedCount);
+      $('statPendingSub').textContent = `${pending} pendentes`;
+      $('statAvgRating').textContent = avg === '—' ? avg : `${avg}★`;
+      $('statGoldCount').textContent = String(goldCount);
+      $('saveStatus').textContent = `Ao vivo · ${reviewedCount} resenhas no Firestore`;
+      $('footerCount').textContent = `${readCount} livros lidos`;
+
+      const years = [...new Set(entries.map((e) => (e.readDate || '').slice(0, 4)).filter(Boolean))]
+        .sort((a, b) => b.localeCompare(a));
+      const prevYear = $('yearSelect').value;
+      $('yearSelect').innerHTML =
         '<option value="all">Todos os anos</option>' +
         years.map((y) => `<option value="${y}">${y}</option>`).join('');
-      els.yearFilter.value = years.includes(prevYear) ? prevYear : 'all';
+      $('yearSelect').value = years.includes(prevYear) ? prevYear : 'all';
 
-      const allTags = [...new Set(entries.flatMap((e) => e.tags || []))].sort((a, b) =>
+      const allTags = [...new Set(entries.flatMap((e) => e.tags))].sort((a, b) =>
         a.localeCompare(b, 'pt-BR')
       );
-      els.tagsDatalist.innerHTML = allTags.map((t) => `<option value="${escapeHtml(t)}"></option>`).join('');
-
-      els.tagChips.innerHTML = allTags.length
+      $('tagsDatalist').innerHTML = allTags.map((t) => `<option value="${escapeHtml(t)}"></option>`).join('');
+      $('tagPills').innerHTML = allTags.length
         ? [
-            `<button type="button" class="chip-btn ${state.tag === 'all' ? 'is-active' : ''}" data-tag="all">Todas</button>`,
-            ...allTags.slice(0, 12).map(
-              (t) => `<button type="button" class="chip-btn ${state.tag === t ? 'is-active' : ''}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`
-            ),
+            `<button type="button" class="tag-pill ${activeTag === 'all' ? 'is-active' : ''}" data-tag="all">Todas (${allTags.length})</button>`,
+            ...allTags.map((t) => `<button type="button" class="tag-pill ${activeTag === t ? 'is-active' : ''}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`),
           ].join('')
-        : '<small>Adicione tags nas resenhas para filtrar aqui.</small>';
+        : '<span class="muted">Adicione tags nas resenhas para filtrar aqui.</span>';
+    }
+
+    function getFiltered() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const ratingMode = $('ratingSelect').value;
+      const year = $('yearSelect').value;
+      const sort = $('sortSelect').value;
+
+      return entries
+        .filter((e) => {
+          if (ratingMode === 'eq5' && e.rating !== 5) return false;
+          if (ratingMode === 'gte4' && e.rating < 4) return false;
+          if (ratingMode === 'gte3' && e.rating < 3) return false;
+          if (ratingMode === 'unrated' && e.rating > 0) return false;
+          if (ratingMode === 'reviewed' && !e.hasText) return false;
+          if (ratingMode === 'missing' && e.hasText) return false;
+          if (year !== 'all' && !(e.readDate || '').startsWith(year)) return false;
+          if (activeTag !== 'all' && !e.tags.includes(activeTag)) return false;
+          if (spoilerMode === 'safe' && e.hasSpoiler) return false;
+          if (spoilerMode === 'spoilers' && !e.hasSpoiler) return false;
+          if (onlyGold && !e.gold) return false;
+
+          if (!q) return true;
+          const hay = [
+            e.book.titulo, e.book.autor, e.book.genero, e.body, e.spoilerNotes,
+            ...e.tags, ...e.quotes,
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        })
+        .sort((a, b) => {
+          if (sort === 'rating-desc') return b.rating - a.rating;
+          if (sort === 'rating-asc') return a.rating - b.rating;
+          if (sort === 'date-desc') return (b.readDate || '').localeCompare(a.readDate || '');
+          if (sort === 'title') return (a.book.titulo || '').localeCompare(b.book.titulo || '', 'pt-BR');
+          if (sort === 'author') return (a.book.autor || '').localeCompare(b.book.autor || '', 'pt-BR');
+          return (b.updatedAtMs - a.updatedAtMs) ||
+            (a.book.titulo || '').localeCompare(b.book.titulo || '', 'pt-BR');
+        });
+    }
+
+    function renderViews() {
+      const list = getFiltered();
+      $('resultCounter').textContent = `Exibindo ${list.length} de ${entries.length}`;
+      $('chipSafe').classList.toggle('is-active', spoilerMode === 'safe');
+      $('chipSpoilers').classList.toggle('is-active', spoilerMode === 'spoilers');
+      $('chipGold').classList.toggle('is-active', onlyGold);
+
+      const hasFilter =
+        Boolean($('searchInput').value.trim()) ||
+        $('ratingSelect').value !== 'all' ||
+        $('yearSelect').value !== 'all' ||
+        $('sortSelect').value !== 'updated' ||
+        activeTag !== 'all' ||
+        spoilerMode !== 'all' ||
+        onlyGold;
+      $('btnClearFilters').hidden = !hasFilter;
+
+      $('btnViewShelf').setAttribute('aria-pressed', String(viewMode === 'shelf'));
+      $('btnViewList').setAttribute('aria-pressed', String(viewMode === 'list'));
+      $('shelfGrid').hidden = viewMode !== 'shelf';
+      $('listView').hidden = viewMode !== 'list';
+
+      const disabledAttr = currentUser ? '' : 'disabled';
+
+      if (!list.length) {
+        $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhuma resenha encontrada.</p></div>';
+        $('listBody').innerHTML = '<tr><td colspan="5">Nenhuma resenha encontrada.</td></tr>';
+        return;
+      }
+
+      if (viewMode === 'shelf') {
+        $('shelfGrid').innerHTML = list.map((e) => {
+          const excerpt = !e.body
+            ? 'Ainda sem resenha escrita.'
+            : e.hasSpoiler
+              ? 'Contém spoilers — abra para ler com proteção.'
+              : e.body.slice(0, 200) + (e.body.length > 200 ? '…' : '');
+          return `
+            <article class="book-card" data-id="${escapeHtml(e.id)}">
+              <div>
+                <div class="book-top">
+                  <div class="card-actions">
+                    <span class="badge purple">${e.rating ? `${e.rating}★` : 'Sem nota'}</span>
+                    ${e.gold ? '<span class="rank-badge gold">Ouro</span>' : ''}
+                    ${e.hasSpoiler ? '<span class="badge spoiler">Spoiler</span>' : ''}
+                  </div>
+                  <div class="card-actions">
+                    <button class="icon-btn" type="button" data-action="read" data-id="${escapeHtml(e.id)}">Ler</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(e.id)}" ${disabledAttr}>Editar</button>
+                  </div>
+                </div>
+                <h2 class="book-title">${escapeHtml(e.book.titulo)}</h2>
+                <p class="book-author">${escapeHtml(e.book.autor || '')}${e.book.genero ? ` · ${escapeHtml(e.book.genero)}` : ''}</p>
+                <div class="obs-box">${escapeHtml(excerpt)}</div>
+                ${e.tags.length ? `<div class="tag-row">${e.tags.map((t) => `<button type="button" class="tag-chip-btn" data-filter-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('')}</div>` : ''}
+              </div>
+              <div class="book-meta sans">
+                <span>${escapeHtml(e.readDate || 'Sem data')}</span>
+                <span>${e.isReread ? 'Releitura' : '1ª leitura'}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        $('listBody').innerHTML = list.map((e) => `
+          <tr data-id="${escapeHtml(e.id)}">
+            <td><strong>${escapeHtml(e.book.titulo)}</strong><br><span class="muted">${escapeHtml(e.book.autor || '')}</span></td>
+            <td>${e.rating ? `${e.rating}★` : '—'}</td>
+            <td>${escapeHtml(e.readDate || '—')}</td>
+            <td>
+              <div class="card-actions">
+                ${e.gold ? '<span class="rank-badge gold">Ouro</span>' : ''}
+                ${e.hasSpoiler ? '<span class="badge spoiler">Spoiler</span>' : ''}
+                ${e.tags.map((t) => `<button type="button" class="tag-chip-btn" data-filter-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('')}
+              </div>
+            </td>
+            <td>
+              <div class="card-actions">
+                <button class="icon-btn" type="button" data-action="read" data-id="${escapeHtml(e.id)}">Ler</button>
+                <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(e.id)}" ${disabledAttr}>Editar</button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function renderAll() {
+      buildEntries();
+      renderStatsAndMeta();
+      renderViews();
+    }
+
+    function switchDrawerTab(tab) {
+      const isNotes = tab === 'notas';
+      $('tabTexto').setAttribute('aria-selected', String(!isNotes));
+      $('tabNotas').setAttribute('aria-selected', String(isNotes));
+      $('panelTexto').hidden = isNotes;
+      $('panelNotas').hidden = !isNotes;
     }
 
     function populateBookSelect(selectedId = '') {
-      const readBooks = state.books.filter((b) => String(b.status || '').toLowerCase() === 'lido');
-      const pool = readBooks.length ? readBooks : state.books;
-      els.bookSelect.innerHTML = pool
-        .map((b) => {
-          const id = String(b.id);
-          const sel = id === String(selectedId) ? 'selected' : '';
-          return `<option value="${escapeHtml(id)}" ${sel}>${escapeHtml(b.titulo)} — ${escapeHtml(b.autor || '')}</option>`;
-        })
+      const readBooks = books.filter((b) => String(b.status || '').toLowerCase() === 'lido');
+      const pool = readBooks.length ? readBooks : books;
+      $('bookSelect').innerHTML = pool
+        .map((b) => `<option value="${escapeHtml(b.id)}" ${String(b.id) === String(selectedId) ? 'selected' : ''}>${escapeHtml(b.titulo)} — ${escapeHtml(b.autor || '')}</option>`)
         .join('');
     }
 
-    function openEditor(entry = null) {
-      if (!state.user) return showToast('Faça login como editor para criar ou editar resenhas.');
-      state.editingBookId = entry?.id || null;
+    function openDrawer(entry = null) {
+      if (!currentUser) return showToast('Faça login para criar ou editar resenhas.');
+      editingBookId = entry?.id || null;
       populateBookSelect(entry?.id || '');
-      els.bookSelect.disabled = Boolean(entry);
-      els.dialogTitle.textContent = entry ? `Resenha: ${entry.book.titulo}` : 'Nova resenha';
-      els.ratingInput.value = entry ? entry.rating : 4;
-      els.readDateInput.value = entry?.readDate || '';
-      els.critPace.value = entry?.criteria?.pace ?? 4;
-      els.critWriting.value = entry?.criteria?.writing ?? 4;
-      els.critReread.value = entry?.criteria?.reread ?? 3;
-      els.tagsInput.value = (entry?.tags || []).join(', ');
-      els.bodyInput.value = entry?.body || '';
-      els.spoilerNotesInput.value = entry?.spoilerNotes || '';
-      els.quotesInput.value = (entry?.quotes || []).join('\n');
-      els.spoilerInput.checked = Boolean(entry?.hasSpoiler);
-      els.rereadInput.checked = Boolean(entry?.isReread);
-      els.goldInput.checked = Boolean(entry?.gold);
-      els.btnDeleteReview.style.display = entry && state.reviewsMap[entry.id] ? '' : 'none';
+      $('bookSelect').disabled = Boolean(entry);
+      $('drawerTitle').textContent = entry ? `Resenha: ${entry.book.titulo}` : 'Nova resenha';
+      $('ratingInput').value = entry ? entry.rating : 4;
+      $('readDateInput').value = entry?.readDate || '';
+      $('critPace').value = entry?.criteria?.pace ?? 4;
+      $('critWriting').value = entry?.criteria?.writing ?? 4;
+      $('critReread').value = entry?.criteria?.reread ?? 3;
+      $('tagsInput').value = (entry?.tags || []).join(', ');
+      $('bodyInput').value = entry?.body || '';
+      $('spoilerNotesInput').value = entry?.spoilerNotes || '';
+      $('quotesInput').value = (entry?.quotes || []).join('\n');
+      $('spoilerInput').checked = Boolean(entry?.hasSpoiler);
+      $('rereadInput').checked = Boolean(entry?.isReread);
+      $('goldInput').checked = Boolean(entry?.gold);
+      $('btnDeleteReview').hidden = !(entry && reviewsMap[entry.id]);
       updateWordCount();
-      els.reviewDialog.showModal();
+      switchDrawerTab('texto');
+      $('drawerBackdrop').classList.add('is-open');
+    }
+
+    function closeDrawer() {
+      $('drawerBackdrop').classList.remove('is-open');
+    }
+
+    function openReader(entry) {
+      activeReaderEntry = entry;
+      $('readerTitle').textContent = entry.book.titulo;
+      $('readerMeta').textContent = `${entry.book.autor || ''} · ${entry.rating ? `${entry.rating}★` : 'Sem nota'} · Ritmo ${entry.criteria.pace}/5 · Escrita ${entry.criteria.writing}/5${entry.readDate ? ` · ${entry.readDate}` : ''}`;
+      $('readerTags').innerHTML = [
+        entry.gold ? '<span class="rank-badge gold">Estante de ouro</span>' : '',
+        entry.isReread ? '<span class="badge">Releitura</span>' : '',
+        ...entry.tags.map((t) => `<span class="badge purple">#${escapeHtml(t)}</span>`),
+      ].join('');
+      $('readerBody').textContent = entry.body || 'Nenhuma resenha escrita ainda.';
+
+      if (entry.hasSpoiler && entry.body) {
+        $('spoilerBanner').hidden = false;
+        $('readerBody').style.filter = 'blur(7px)';
+        $('readerBody').style.userSelect = 'none';
+        $('btnRevealSpoiler').onclick = () => {
+          $('readerBody').style.filter = 'none';
+          $('readerBody').style.userSelect = 'auto';
+          $('spoilerBanner').hidden = true;
+        };
+      } else {
+        $('spoilerBanner').hidden = true;
+        $('readerBody').style.filter = 'none';
+        $('readerBody').style.userSelect = 'auto';
+      }
+
+      if (entry.spoilerNotes) {
+        $('readerSpoilerNotesWrap').hidden = false;
+        $('readerSpoilerNotes').textContent = entry.spoilerNotes;
+        $('readerSpoilerNotes').hidden = true;
+        $('btnToggleSpoilerNotes').textContent = 'Mostrar';
+        $('btnToggleSpoilerNotes').onclick = () => {
+          const open = !$('readerSpoilerNotes').hidden;
+          $('readerSpoilerNotes').hidden = open;
+          $('btnToggleSpoilerNotes').textContent = open ? 'Mostrar' : 'Ocultar';
+        };
+      } else {
+        $('readerSpoilerNotesWrap').hidden = true;
+      }
+
+      if (entry.quotes.length) {
+        $('readerQuotesWrap').hidden = false;
+        $('readerQuotes').innerHTML = entry.quotes.map((q) => `<li>“${escapeHtml(q)}”</li>`).join('');
+      } else {
+        $('readerQuotesWrap').hidden = true;
+      }
+
+      $('readerBackdrop').classList.add('is-open');
+    }
+
+    function closeReader() {
+      $('readerBackdrop').classList.remove('is-open');
     }
 
     function entryToMarkdown(e) {
@@ -916,284 +1172,130 @@
       return lines.filter((l, i, arr) => !(l === '' && arr[i - 1] === '')).join('\n');
     }
 
-    function openReader(entry) {
-      state.activeReaderEntry = entry;
-      els.readerTitle.textContent = `${entry.book.titulo} — ${entry.book.autor || ''}`;
-      els.readerMeta.textContent = `Nota: ${entry.rating ? `${entry.rating}★` : 'Sem nota'} · Ritmo ${entry.criteria.pace}/5 · Escrita ${entry.criteria.writing}/5 · Releitura ${entry.criteria.reread}/5${entry.readDate ? ` · Lido em ${entry.readDate}` : ''}`;
-      els.readerTags.innerHTML = [
-        entry.gold ? '<span class="badge badge-gold">Estante de ouro</span>' : '',
-        entry.isReread ? '<span class="badge">Releitura</span>' : '',
-        ...(entry.tags || []).map((t) => `<span class="badge">#${escapeHtml(t)}</span>`),
-      ].join('');
-      els.readerBody.textContent = entry.body || 'Nenhuma resenha escrita ainda.';
-
-      if (entry.hasSpoiler && entry.body) {
-        els.spoilerBanner.style.display = 'block';
-        els.readerBody.style.filter = 'blur(7px)';
-        els.readerBody.style.userSelect = 'none';
-        els.btnRevealSpoiler.onclick = () => {
-          els.readerBody.style.filter = 'none';
-          els.readerBody.style.userSelect = 'auto';
-          els.spoilerBanner.style.display = 'none';
-        };
-      } else {
-        els.spoilerBanner.style.display = 'none';
-        els.readerBody.style.filter = 'none';
-        els.readerBody.style.userSelect = 'auto';
-      }
-
-      if (entry.spoilerNotes) {
-        els.readerSpoilerNotesWrap.style.display = 'block';
-        els.readerSpoilerNotes.textContent = entry.spoilerNotes;
-        els.readerSpoilerNotes.style.display = 'none';
-        els.btnToggleSpoilerNotes.textContent = 'Mostrar';
-        els.btnToggleSpoilerNotes.onclick = () => {
-          const open = els.readerSpoilerNotes.style.display === 'block';
-          els.readerSpoilerNotes.style.display = open ? 'none' : 'block';
-          els.btnToggleSpoilerNotes.textContent = open ? 'Mostrar' : 'Ocultar';
-        };
-      } else {
-        els.readerSpoilerNotesWrap.style.display = 'none';
-      }
-
-      if (entry.quotes.length) {
-        els.readerQuotesWrap.style.display = 'block';
-        els.readerQuotes.innerHTML = entry.quotes.map((q) => `<li>“${escapeHtml(q)}”</li>`).join('');
-      } else {
-        els.readerQuotesWrap.style.display = 'none';
-      }
-
-      els.readerDialog.showModal();
-    }
-
-    function render() {
-      const entries = buildMergedEntries();
-      const readCount = entries.filter((e) => e.book.status !== 'Resenha avulsa').length;
-      const reviewed = entries.filter((e) => Boolean(e.body || e.spoilerNotes));
-      const pending = Math.max(0, readCount - reviewed.length);
-      const rated = entries.filter((e) => e.rating > 0);
-      const avg = rated.length
-        ? (rated.reduce((acc, e) => acc + e.rating, 0) / rated.length).toFixed(2)
-        : '—';
-      const goldCount = entries.filter((e) => e.gold).length;
-
-      els.eyebrowMeta.textContent = `FIRESTORE · ${readCount} LIDOS · ${reviewed.length} RESENHAS`;
-      els.statReadCount.textContent = readCount;
-      els.statReviewedCount.textContent = reviewed.length;
-      els.statPendingLabel.textContent = `${pending} pendentes`;
-      els.statAvgRating.textContent = avg === '—' ? avg : `${avg}★`;
-      els.statGoldCount.textContent = goldCount;
-
-      syncFilterOptions(entries);
-
-      const q = state.search.trim().toLowerCase();
-      const filtered = entries
-        .filter((e) => {
-          if (state.rating === 'eq5' && e.rating !== 5) return false;
-          if (state.rating === 'gte4' && e.rating < 4) return false;
-          if (state.rating === 'gte3' && e.rating < 3) return false;
-          if (state.rating === 'unrated' && e.rating > 0) return false;
-          if (state.rating === 'reviewed' && !e.body && !e.spoilerNotes) return false;
-          if (state.rating === 'missing' && (e.body || e.spoilerNotes)) return false;
-          if (state.year !== 'all' && !(e.readDate || '').startsWith(state.year)) return false;
-          if (state.tag !== 'all' && !(e.tags || []).includes(state.tag)) return false;
-          if (state.spoiler === 'safe' && (e.hasSpoiler || e.spoilerNotes)) return false;
-          if (state.spoiler === 'spoilers' && !e.hasSpoiler && !e.spoilerNotes) return false;
-          if (!q) return true;
-          const hay = [
-            e.book.titulo, e.book.autor, e.book.genero, e.body,
-            ...(e.tags || []), ...(e.quotes || []),
-          ].join(' ').toLowerCase();
-          return hay.includes(q);
-        })
-        .sort((a, b) => {
-          if (state.sort === 'rating-desc') return b.rating - a.rating;
-          if (state.sort === 'rating-asc') return a.rating - b.rating;
-          if (state.sort === 'date-desc') return (b.readDate || '').localeCompare(a.readDate || '');
-          if (state.sort === 'title') return (a.book.titulo || '').localeCompare(b.book.titulo || '', 'pt-BR');
-          if (state.sort === 'author') return (a.book.autor || '').localeCompare(b.book.autor || '', 'pt-BR');
-          return (b.updatedAtMs - a.updatedAtMs) ||
-            (a.book.titulo || '').localeCompare(b.book.titulo || '', 'pt-BR');
-        });
-
-      if (!filtered.length) {
-        els.reviewsContainer.innerHTML = '<p>Nenhum livro encontrado com os filtros atuais.</p>';
+    async function handleListOrGridClick(e) {
+      const tagBtn = e.target.closest('button[data-filter-tag]');
+      if (tagBtn) {
+        activeTag = activeTag === tagBtn.dataset.filterTag ? 'all' : tagBtn.dataset.filterTag;
+        renderAll();
         return;
       }
-
-      const disabledAttr = state.user ? '' : 'disabled';
-
-      if (state.view === 'list') {
-        els.reviewsContainer.innerHTML = `
-          <div class="reviews-table-wrap">
-            <table class="reviews-table">
-              <thead>
-                <tr>
-                  <th>Livro</th><th>Nota</th><th>Leitura</th><th>Tags / Selos</th><th>Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filtered.map((e) => `
-                  <tr>
-                    <td><strong>${escapeHtml(e.book.titulo)}</strong><br><small>${escapeHtml(e.book.autor || '')}</small></td>
-                    <td>${e.rating ? `${e.rating}★` : '—'}</td>
-                    <td>${escapeHtml(e.readDate || '—')}</td>
-                    <td>
-                      ${e.gold ? '<span class="badge badge-gold">Ouro</span>' : ''}
-                      ${e.isReread ? '<span class="badge">Releitura</span>' : ''}
-                      ${(e.hasSpoiler || e.spoilerNotes) ? '<span class="badge badge-spoiler">Spoiler</span>' : ''}
-                      ${e.tags.map((t) => `<button type="button" class="badge badge-tag" data-filter-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join(' ')}
-                    </td>
-                    <td>
-                      <button type="button" class="btn alt sm" data-action="read" data-id="${escapeHtml(e.id)}">Ler</button>
-                      <button type="button" class="btn sm" data-action="edit" data-id="${escapeHtml(e.id)}" ${disabledAttr}>Editar</button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        `;
-        return;
-      }
-
-      els.reviewsContainer.innerHTML = `
-        <div class="reviews-grid">
-          ${filtered.map((e) => {
-            const excerpt = !e.body
-              ? 'Ainda sem resenha escrita.'
-              : e.hasSpoiler
-                ? 'Contém spoilers — abra para ler com proteção.'
-                : e.body.slice(0, 210) + (e.body.length > 210 ? '…' : '');
-            return `
-              <article class="review-card">
-                <div>
-                  <h3>${escapeHtml(e.book.titulo)}</h3>
-                  <small>${escapeHtml(e.book.autor || '')}${e.book.genero ? ` · ${escapeHtml(e.book.genero)}` : ''}</small>
-                </div>
-                <div class="review-meta">
-                  <span class="badge">${e.rating ? `${e.rating}★` : 'Sem nota'}</span>
-                  ${e.gold ? '<span class="badge badge-gold">Estante de ouro</span>' : ''}
-                  ${e.isReread ? '<span class="badge">Releitura</span>' : ''}
-                  ${(e.hasSpoiler || e.spoilerNotes) ? '<span class="badge badge-spoiler">Spoiler</span>' : ''}
-                  ${e.readDate ? `<span class="badge">${escapeHtml(e.readDate)}</span>` : ''}
-                </div>
-                <p style="margin:0; line-height:1.5;">${escapeHtml(excerpt)}</p>
-                ${e.tags.length ? `<div class="review-meta">${e.tags.map((t) => `<button type="button" class="badge badge-tag" data-filter-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('')}</div>` : ''}
-                <div class="review-actions">
-                  <button type="button" class="btn alt sm" data-action="read" data-id="${escapeHtml(e.id)}">Ler</button>
-                  <button type="button" class="btn sm" data-action="edit" data-id="${escapeHtml(e.id)}" ${disabledAttr}>Editar</button>
-                </div>
-              </article>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-
-    watchAuth(applyAuthUi);
-
-    watchCollection(
-      'catalogo',
-      (items) => { state.books = items; render(); },
-      () => showToast('Erro ao carregar catálogo do Firestore.')
-    );
-
-    watchCollection(
-      'resenhas',
-      (items) => {
-        const map = {};
-        items.forEach((docItem) => { map[String(docItem.id)] = docItem; });
-        state.reviewsMap = map;
-        render();
-      },
-      () => showToast('Erro ao carregar resenhas do Firestore.')
-    );
-
-    els.reviewsContainer.addEventListener('click', (ev) => {
-      const tagBtn = ev.target.closest('button[data-filter-tag]');
-      if (tagBtn) { state.tag = tagBtn.dataset.filterTag; render(); return; }
-      const btn = ev.target.closest('button[data-action]');
+      const btn = e.target.closest('button[data-action]');
       if (!btn) return;
-      const entry = state.entries.find((item) => item.id === btn.dataset.id);
+      const entry = entries.find((item) => item.id === btn.dataset.id);
       if (!entry) return;
       if (btn.dataset.action === 'read') openReader(entry);
-      if (btn.dataset.action === 'edit') openEditor(entry);
+      if (btn.dataset.action === 'edit') openDrawer(entry);
+    }
+
+    $('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await loginEmail($('authEmail').value.trim(), $('authPassword').value);
+        $('authLoginForm').reset();
+        showToast('Sessão iniciada.');
+      } catch (err) {
+        showToast(err.message || 'Falha no login.');
+      }
     });
 
-    els.reviewForm.addEventListener('click', (ev) => {
-      const tplBtn = ev.target.closest('button[data-tpl]');
-      if (!tplBtn) return;
-      els.bodyInput.value = (els.bodyInput.value + TEMPLATES[tplBtn.dataset.tpl]).replace(/^\n+/, '');
-      els.bodyInput.focus();
+    $('btnLogout').addEventListener('click', async () => {
+      await logout();
+      showToast('Sessão encerrada.');
+    });
+
+    $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
+    $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
+    $('btnOpenDrawer').addEventListener('click', () => openDrawer(null));
+    $('btnCloseDrawer').addEventListener('click', closeDrawer);
+    $('btnCancelDrawer').addEventListener('click', closeDrawer);
+    $('btnCloseReader').addEventListener('click', closeReader);
+    $('btnCloseReaderFoot').addEventListener('click', closeReader);
+    $('tabTexto').addEventListener('click', () => switchDrawerTab('texto'));
+    $('tabNotas').addEventListener('click', () => switchDrawerTab('notas'));
+
+    $('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') closeDrawer(); });
+    $('readerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'readerBackdrop') closeReader(); });
+
+    $('reviewForm').addEventListener('click', (e) => {
+      const tpl = e.target.closest('button[data-tpl]');
+      if (!tpl) return;
+      $('bodyInput').value = ($('bodyInput').value + TEMPLATES[tpl.dataset.tpl]).replace(/^\n+/, '');
+      $('bodyInput').focus();
       updateWordCount();
     });
 
-    els.bodyInput.addEventListener('input', updateWordCount);
+    $('bodyInput').addEventListener('input', updateWordCount);
 
-    els.reviewForm.addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      if (!state.user) return showToast('Faça login para salvar.');
-      const bookId = String(els.bookSelect.value);
-      const book = state.books.find((b) => String(b.id) === bookId) || {};
+    $('reviewForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return showToast('Faça login para salvar.');
+      const bookId = String($('bookSelect').value);
+      const book = books.find((b) => String(b.id) === bookId) || {};
       try {
         await upsertDoc('resenhas', {
           id: bookId,
           titulo: book.titulo || '',
           autor: book.autor || '',
           genero: book.genero || '',
-          rating: Number(els.ratingInput.value || 0),
-          readDate: els.readDateInput.value,
+          rating: Number($('ratingInput').value || 0),
+          readDate: $('readDateInput').value,
           criteria: {
-            pace: Number(els.critPace.value || 3),
-            writing: Number(els.critWriting.value || 3),
-            reread: Number(els.critReread.value || 3),
+            pace: Number($('critPace').value || 3),
+            writing: Number($('critWriting').value || 3),
+            reread: Number($('critReread').value || 3),
           },
-          tags: els.tagsInput.value.split(',').map((t) => t.trim()).filter(Boolean),
-          body: els.bodyInput.value.trim(),
-          spoilerNotes: els.spoilerNotesInput.value.trim(),
-          quotes: els.quotesInput.value.split('\n').map((q) => q.trim()).filter(Boolean),
-          hasSpoiler: els.spoilerInput.checked,
-          isReread: els.rereadInput.checked,
-          gold: els.goldInput.checked,
+          tags: $('tagsInput').value.split(',').map((t) => t.trim()).filter(Boolean),
+          body: $('bodyInput').value.trim(),
+          spoilerNotes: $('spoilerNotesInput').value.trim(),
+          quotes: $('quotesInput').value.split('\n').map((q) => q.trim()).filter(Boolean),
+          hasSpoiler: $('spoilerInput').checked,
+          isReread: $('rereadInput').checked,
+          gold: $('goldInput').checked,
         });
-        els.reviewDialog.close();
+        closeDrawer();
         showToast('Resenha salva no Firestore.');
-      } catch {
-        showToast('Erro ao salvar no Firestore.');
+      } catch (err) {
+        showToast(err.message || 'Erro ao salvar.');
       }
     });
 
-    els.btnDeleteReview.addEventListener('click', async () => {
-      if (!state.user || !state.editingBookId) return;
+    $('btnDeleteReview').addEventListener('click', async () => {
+      if (!currentUser || !editingBookId) return;
       try {
-        await removeDoc('resenhas', state.editingBookId);
-        els.reviewDialog.close();
+        await removeDoc('resenhas', editingBookId);
+        closeDrawer();
         showToast('Resenha removida do Firestore.');
-      } catch {
-        showToast('Erro ao excluir resenha.');
+      } catch (err) {
+        showToast(err.message || 'Erro ao excluir.');
       }
     });
 
-    els.btnLogin.addEventListener('click', async () => {
+    $('btnCopyMd').addEventListener('click', async () => {
+      if (!activeReaderEntry) return;
       try {
-        await loginEmail(els.authEmail.value.trim(), els.authPassword.value);
-        els.authPassword.value = '';
-        showToast('Sessão iniciada.');
+        await navigator.clipboard.writeText(entryToMarkdown(activeReaderEntry));
+        showToast('Markdown copiado.');
       } catch {
-        showToast('Falha no login.');
+        showToast('Não foi possível copiar.');
       }
     });
 
-    els.btnLogout.addEventListener('click', async () => {
-      await logout();
-      showToast('Sessão encerrada.');
+    $('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(reviewsMap, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'resenhas-firestore.json';
+      a.click();
     });
 
-    els.importJsonInput.addEventListener('change', async (ev) => {
-      const file = ev.target.files?.[0];
+    $('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
-      if (!state.user) return showToast('Faça login para importar.');
+      if (!currentUser) {
+        showToast('Faça login para importar.');
+        e.target.value = '';
+        return;
+      }
       try {
         const parsed = JSON.parse(await file.text());
         const items = Array.isArray(parsed)
@@ -1203,70 +1305,85 @@
           if (!item.id) continue;
           await upsertDoc('resenhas', item);
         }
-        showToast(`Importadas ${items.length} resenhas para o Firestore.`);
-      } catch {
-        showToast('JSON inválido.');
-      } finally {
-        ev.target.value = '';
+        showToast(`${items.length} resenhas enviadas ao Firestore.`);
+      } catch (err) {
+        showToast(err.message || 'JSON inválido.');
       }
+      e.target.value = '';
     });
 
-    els.btnExportReviews.addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.reviewsMap, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'resenhas-firestore-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON exportado.');
-    });
-
-    els.btnCopyMd.addEventListener('click', async () => {
-      if (!state.activeReaderEntry) return;
-      try {
-        await navigator.clipboard.writeText(entryToMarkdown(state.activeReaderEntry));
-        showToast('Markdown copiado.');
-      } catch {
-        showToast('Não foi possível copiar.');
-      }
-    });
-
-    els.tagChips.addEventListener('click', (ev) => {
-      const btn = ev.target.closest('button[data-tag]');
+    $('tagPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-tag]');
       if (!btn) return;
-      state.tag = btn.dataset.tag;
-      render();
+      activeTag = btn.dataset.tag;
+      renderAll();
     });
 
-    els.btnNewReview.addEventListener('click', () => openEditor(null));
-    els.btnCancelDialog.addEventListener('click', () => els.reviewDialog.close());
-    els.btnCloseReader.addEventListener('click', () => els.readerDialog.close());
-    els.searchInput.addEventListener('input', (e) => { state.search = e.target.value; render(); });
-    els.ratingFilter.addEventListener('change', (e) => { state.rating = e.target.value; render(); });
-    els.yearFilter.addEventListener('change', (e) => { state.year = e.target.value; render(); });
-    els.spoilerFilter.addEventListener('change', (e) => { state.spoiler = e.target.value; render(); });
-    els.sortFilter.addEventListener('change', (e) => { state.sort = e.target.value; render(); });
+    $('shelfGrid').addEventListener('click', handleListOrGridClick);
+    $('listBody').addEventListener('click', handleListOrGridClick);
 
-    els.viewShelf.addEventListener('click', () => {
-      state.view = 'shelf';
-      els.viewShelf.setAttribute('aria-pressed', 'true');
-      els.viewList.setAttribute('aria-pressed', 'false');
-      render();
+    $('searchInput').addEventListener('input', renderViews);
+    $('ratingSelect').addEventListener('change', renderViews);
+    $('yearSelect').addEventListener('change', renderViews);
+    $('sortSelect').addEventListener('change', renderViews);
+
+    $('chipSafe').addEventListener('click', () => {
+      spoilerMode = spoilerMode === 'safe' ? 'all' : 'safe';
+      renderViews();
     });
-    els.viewList.addEventListener('click', () => {
-      state.view = 'list';
-      els.viewList.setAttribute('aria-pressed', 'true');
-      els.viewShelf.setAttribute('aria-pressed', 'false');
-      render();
+    $('chipSpoilers').addEventListener('click', () => {
+      spoilerMode = spoilerMode === 'spoilers' ? 'all' : 'spoilers';
+      renderViews();
     });
-    els.btnClearFilters.addEventListener('click', () => {
-      state.search = ''; state.rating = 'all'; state.year = 'all';
-      state.tag = 'all'; state.spoiler = 'all'; state.sort = 'updated';
-      els.searchInput.value = ''; els.ratingFilter.value = 'all';
-      els.yearFilter.value = 'all'; els.spoilerFilter.value = 'all';
-      els.sortFilter.value = 'updated';
-      render();
+    $('chipGold').addEventListener('click', () => {
+      onlyGold = !onlyGold;
+      renderViews();
+    });
+
+    $('btnClearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      $('ratingSelect').value = 'all';
+      $('yearSelect').value = 'all';
+      $('sortSelect').value = 'updated';
+      activeTag = 'all';
+      spoilerMode = 'all';
+      onlyGold = false;
+      renderAll();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeReader();
+      }
+    });
+
+    watchAuth((user) => {
+      currentUser = user;
+      syncAuthUi();
+      renderViews();
+    });
+
+    unsubs.push(
+      watchCollection(
+        'catalogo',
+        (items) => { books = items; renderAll(); },
+        () => showToast('Erro ao carregar catálogo do Firestore.')
+      ),
+      watchCollection(
+        'resenhas',
+        (items) => {
+          const map = {};
+          items.forEach((docItem) => { map[String(docItem.id)] = docItem; });
+          reviewsMap = map;
+          renderAll();
+        },
+        () => showToast('Erro ao carregar resenhas do Firestore.')
+      )
+    );
+
+    window.addEventListener('pagehide', () => {
+      unsubs.forEach((fn) => { if (typeof fn === 'function') fn(); });
     });
   </script>
 </body>
