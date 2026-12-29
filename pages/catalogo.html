@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estante — Entre Páginas</title>
+  <title>Estante - Biblioteca Pessoal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,240 +11,72 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/pages.css" />
   <style>
-    :root {
-      --shelf-bg: var(--bg, #f6f4ef);
-      --shelf-surface: var(--surface, #fbfaf7);
-      --shelf-ink: var(--ink, #1f1d1a);
-      --shelf-muted: var(--muted, #6f6a62);
-      --shelf-border: var(--border, #e2ddd3);
-      --shelf-accent: var(--green, #6b4423);
-      --shelf-accent-ink: #ffffff;
-    }
-
-    .site-nav {
-      max-width: var(--container-max, 1180px);
-      margin: var(--space-4, 1.25rem) auto 0;
-      padding: 0 var(--space-4, 1.25rem);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      align-items: center;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.88rem;
-    }
-
-    .site-nav a {
-      text-decoration: none;
-      color: var(--shelf-muted);
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      padding: 0.42rem 0.82rem;
-      border-radius: 999px;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-    }
-
-    .site-nav a:hover {
-      color: var(--shelf-ink);
-      border-color: var(--shelf-accent);
-    }
-
-    .site-nav a[aria-current="page"] {
-      background: var(--shelf-accent);
-      border-color: var(--shelf-accent);
-      color: var(--shelf-accent-ink);
-      font-weight: 600;
-    }
-
-    .shelf-shell {
-      max-width: var(--container-max, 1180px);
-      margin: 0 auto;
-      padding: var(--space-5, 1.75rem) var(--space-4, 1.25rem) var(--space-6, 3rem);
-      color: var(--shelf-ink);
-      font-family: var(--font-serif, "Newsreader", Georgia, serif);
-      font-optical-sizing: auto;
-    }
-
-    .shelf-shell :is(h1, h2, h3, strong) {
-      border-bottom: 0 !important;
-      box-shadow: none !important;
-    }
-
-    /* Topo editorial */
-    .shelf-kicker {
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--shelf-muted);
-      margin: 0 0 0.35rem;
-    }
-
-    .shelf-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .shelf-title {
-      font-family: var(--font-serif, "Newsreader", Georgia, serif);
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.02em;
-      margin: 0;
-    }
-
-    .shelf-header-actions {
+    .catalog-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .view-switch {
       display: inline-flex;
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
       padding: 3px;
     }
 
     .view-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
       border: 0;
       background: transparent;
-      color: var(--shelf-muted);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.84rem;
-      font-weight: 500;
-      padding: 0.45rem 0.78rem;
-      border-radius: 8px;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
       cursor: pointer;
     }
 
     .view-btn[aria-pressed="true"] {
-      background: var(--shelf-bg);
-      color: var(--shelf-ink);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-    }
-
-    .btn-add {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      border: 1px solid var(--shelf-accent);
-      background: var(--shelf-accent);
-      color: var(--shelf-accent-ink);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 0.56rem 1.05rem;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .btn-add:hover {
-      filter: brightness(0.95);
-    }
-
-    /* Barra de busca + filtro principal + filtro secundário A-Z */
-    .filter-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 250px;
-      min-width: 220px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 0.58rem 0.85rem 0.58rem 2.2rem;
-      border-radius: 10px;
-      border: 1px solid var(--shelf-border);
-      background: var(--shelf-surface);
-      color: var(--shelf-ink);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.9rem;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 0.72rem;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--shelf-muted);
-      pointer-events: none;
-      font-size: 0.9rem;
-    }
-
-    .toolbar-select {
-      padding: 0.58rem 0.8rem;
-      border-radius: 10px;
-      border: 1px solid var(--shelf-border);
-      background: var(--shelf-surface);
-      color: var(--shelf-ink);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.88rem;
-      cursor: pointer;
+      background: var(--green-soft);
+      color: var(--green);
     }
 
     .secondary-group {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--shelf-border);
-      border-radius: 10px;
-      background: var(--shelf-surface);
+      display: flex;
+      align-items: stretch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
       overflow: hidden;
     }
 
     .secondary-group select {
       border: 0;
-      border-right: 1px solid var(--shelf-border);
       border-radius: 0;
-      background: var(--shelf-bg);
-      color: var(--shelf-muted);
+      min-width: 0;
+      padding: 0.62rem 0.8rem;
+      background: transparent;
+    }
+
+    .secondary-group select:first-child {
+      background: var(--purple-soft);
+      color: var(--purple);
       font-weight: 600;
-      font-size: 0.82rem;
-      padding: 0.58rem 0.65rem;
-      cursor: pointer;
+      font-size: 0.84rem;
+      border-right: 1px solid var(--border);
     }
 
-    .secondary-group select:last-child {
-      border-right: 0;
-      background: var(--shelf-surface);
-      color: var(--shelf-ink);
-      font-weight: 400;
-      font-size: 0.88rem;
-    }
-
-    .result-counter {
-      margin-left: auto;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.8rem;
-      color: var(--shelf-muted);
-      white-space: nowrap;
-    }
-
-    /* Painel de distribuição por gênero */
     .genre-panel {
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      border-radius: 14px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
     }
 
     .genre-panel-head {
@@ -254,22 +86,17 @@
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 0.75rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.84rem;
-      color: var(--shelf-muted);
-    }
-
-    .genre-panel-head strong {
-      color: var(--shelf-ink);
-      font-weight: 600;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
     }
 
     .genre-bar {
       display: flex;
       height: 11px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       overflow: hidden;
-      background: var(--shelf-border);
+      background: var(--border);
       gap: 2px;
       margin-bottom: 0.85rem;
     }
@@ -296,19 +123,20 @@
       display: inline-flex;
       align-items: center;
       gap: 0.42rem;
-      padding: 0.3rem 0.68rem;
-      border-radius: 999px;
-      border: 1px solid var(--shelf-border);
-      background: var(--shelf-bg);
-      color: var(--shelf-ink);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.8rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
     .genre-pill.is-active {
-      border-color: var(--shelf-accent);
-      background: var(--green-soft, rgba(107, 68, 35, 0.12));
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
       font-weight: 600;
     }
 
@@ -319,154 +147,92 @@
       flex-shrink: 0;
     }
 
-    .genre-pill-count {
-      color: var(--shelf-muted);
-      font-size: 0.76rem;
-    }
-
-    /* Utilitários secundários (backup / base) */
     .sub-toolbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.6rem;
-      margin-bottom: 1.1rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.8rem;
-      color: var(--shelf-muted);
+      gap: 0.65rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
     }
 
     .sub-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.45rem;
     }
 
     .mini-btn {
-      border: 1px solid var(--shelf-border);
-      background: var(--shelf-surface);
-      color: var(--shelf-ink);
-      border-radius: 8px;
-      padding: 0.34rem 0.65rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .mini-btn:hover {
-      border-color: var(--shelf-accent);
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
     }
 
-    /* Modo Estante (cards) */
-    .shelf-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 1rem;
-    }
-
-    .shelf-card {
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      border-radius: 14px;
-      padding: 1.2rem 1.25rem;
+    .card-actions {
       display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      min-height: 175px;
-    }
-
-    .shelf-card-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      align-self: flex-start;
-      padding: 0.2rem 0.58rem;
-      border-radius: 999px;
-      background: var(--shelf-bg);
-      border: 1px solid var(--shelf-border);
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.76rem;
-      color: var(--shelf-ink);
-    }
-
-    .shelf-card-title {
-      font-family: var(--font-serif, "Newsreader", Georgia, serif);
-      font-size: 1.25rem;
-      font-weight: 500;
-      line-height: 1.25;
-      margin: 0.1rem 0 0;
-    }
-
-    .shelf-card-author {
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.86rem;
-      color: var(--shelf-muted);
-      margin: 0;
-    }
-
-    .shelf-card-footer {
-      margin-top: auto;
-      padding-top: 0.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.8rem;
-      color: var(--shelf-muted);
-    }
-
-    .card-icon-actions {
-      display: inline-flex;
-      gap: 0.25rem;
+      gap: 0.35rem;
     }
 
     .icon-btn {
-      border: 0;
-      background: transparent;
-      color: var(--shelf-muted);
-      cursor: pointer;
-      padding: 0.25rem 0.4rem;
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.48rem;
       font-size: 0.84rem;
+      cursor: pointer;
     }
 
     .icon-btn:hover {
-      background: var(--shelf-bg);
-      color: var(--shelf-ink);
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--purple-soft);
     }
 
-    /* Modo Lista (tabela + menu embutido de coluna) */
+    /* Modo Lista (tabela + menu embutido) */
     .list-table-wrap {
-      position: relative;
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
       overflow-x: auto;
     }
 
     .list-table {
       width: 100%;
       border-collapse: collapse;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
     }
 
     .list-table th {
       text-align: left;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      color: var(--shelf-muted);
-      padding: 0.8rem 1rem;
-      border-bottom: 1px solid var(--shelf-border);
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .list-table td {
       padding: 0.85rem 1rem;
-      border-bottom: 1px solid var(--shelf-border);
+      border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
@@ -479,7 +245,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.45rem;
+      gap: 0.5rem;
       border: 0;
       background: transparent;
       color: inherit;
@@ -493,27 +259,22 @@
     .th-filter-btn:hover,
     .th-filter-btn.is-filtered,
     .th-filter-btn[aria-expanded="true"] {
-      color: var(--shelf-accent);
-    }
-
-    .th-icon {
-      font-size: 0.85rem;
-      opacity: 0.75;
+      color: var(--green);
     }
 
     .col-filter-menu {
       position: fixed;
-      z-index: 95;
-      width: 245px;
+      z-index: calc(var(--z-topbar) + 40);
+      width: 250px;
       max-height: 340px;
       display: flex;
       flex-direction: column;
-      background: var(--shelf-surface);
-      border: 1px solid var(--shelf-border);
-      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
-      padding: 0.35rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
+      padding: 0.4rem;
+      font-family: var(--font-sans);
       font-size: 0.86rem;
     }
 
@@ -522,32 +283,32 @@
       text-align: left;
       border: 0;
       background: transparent;
-      color: var(--shelf-ink);
-      padding: 0.52rem 0.65rem;
-      border-radius: 7px;
+      color: var(--ink);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
       cursor: pointer;
     }
 
     .col-menu-item:hover,
     .col-menu-item.is-active {
-      background: var(--green-soft, rgba(107, 68, 35, 0.12));
-      color: var(--shelf-accent);
+      background: var(--green-soft);
+      color: var(--green);
       font-weight: 600;
     }
 
     .col-menu-divider {
       height: 1px;
-      background: var(--shelf-border);
+      background: var(--border);
       margin: 0.35rem 0;
     }
 
     .col-menu-search {
       margin: 0 0.25rem 0.4rem;
-      padding: 0.42rem 0.55rem;
-      border-radius: 7px;
-      border: 1px solid var(--shelf-border);
-      background: var(--shelf-bg);
-      color: var(--shelf-ink);
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
       font-size: 0.82rem;
     }
 
@@ -564,22 +325,23 @@
       align-items: center;
       gap: 0.45rem;
       padding: 0.34rem 0.45rem;
-      border-radius: 6px;
+      border-radius: var(--radius-sm);
       cursor: pointer;
-      color: var(--shelf-ink);
+      color: var(--ink);
     }
 
     .col-value-option:hover {
-      background: var(--shelf-bg);
+      background: var(--bg);
     }
 
     .col-value-option input {
       width: auto;
+      min-width: 0;
       margin: 0;
     }
 
     .col-menu-foot {
-      border-top: 1px solid var(--shelf-border);
+      border-top: 1px solid var(--border);
       padding-top: 0.4rem;
       margin-top: 0.35rem;
       display: flex;
@@ -590,10 +352,10 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(31, 29, 26, 0.35);
+      background: rgba(0, 0, 0, 0.38);
       display: none;
       justify-content: flex-end;
-      z-index: 80;
+      z-index: calc(var(--z-topbar) + 50);
     }
 
     .drawer-backdrop.is-open {
@@ -603,9 +365,9 @@
     .drawer-panel {
       width: min(460px, 100vw);
       height: 100%;
-      background: var(--shelf-surface);
-      border-left: 1px solid var(--shelf-border);
-      padding: 1.5rem;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: var(--space-5);
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -617,14 +379,7 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--shelf-border);
-    }
-
-    .drawer-head h2 {
-      font-family: var(--font-serif, "Newsreader", Georgia, serif);
-      font-size: 1.55rem;
-      font-weight: 500;
-      margin: 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .field-grid {
@@ -638,50 +393,41 @@
       gap: 0.75rem;
     }
 
-    .field-label {
-      display: grid;
-      gap: 0.35rem;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--shelf-muted);
-    }
-
-    .field-label input,
-    .field-label select,
-    .field-label textarea {
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      border: 1px solid var(--shelf-border);
-      background: #fff;
-      color: var(--shelf-ink);
-      font-family: var(--font-sans, system-ui, sans-serif);
+    .drawer-panel input,
+    .drawer-panel select,
+    .drawer-panel textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.62rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
       font-size: 0.92rem;
-      text-transform: none;
-      letter-spacing: 0;
     }
 
     .drawer-foot {
       margin-top: auto;
       padding-top: 1rem;
-      border-top: 1px solid var(--shelf-border);
+      border-top: 1px solid var(--border);
       display: flex;
       justify-content: flex-end;
-      gap: 0.65rem;
+      gap: 0.6rem;
     }
 
     .toast-msg {
       position: fixed;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      z-index: 100;
-      background: var(--shelf-ink);
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: calc(var(--z-topbar) + 60);
+      background: var(--green);
       color: #fff;
-      padding: 0.65rem 1rem;
-      border-radius: 999px;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.84rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
     }
 
     [hidden] {
@@ -690,67 +436,109 @@
   </style>
 </head>
 <body>
-  <nav class="site-nav" aria-label="Seções da biblioteca">
-    <a href="../index.html">Radar</a>
-    <a href="./catalogo.html" aria-current="page">Catálogo</a>
-    <a href="./desejos.html">Desejos</a>
-    <a href="./lidos-no-ano.html">Lidos no ano</a>
-    <a href="./resenhas.html">Resenhas</a>
-  </nav>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <span>Radar Literário</span>
+      </a>
+      <nav class="nav sans" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./catalogo.html" aria-current="page">Catálogo</a>
+        <a href="./desejos.html">Desejos</a>
+        <a href="./lidos-no-ano.html">Lidos no ano</a>
+        <a href="./resenhas.html">Resenhas</a>
+      </nav>
+    </div>
+  </header>
 
-  <main class="shelf-shell">
-    <p class="shelf-kicker" id="shelfKicker">ESTANTE PESSOAL · CARREGANDO...</p>
-
-    <header class="shelf-header">
-      <h1 class="shelf-title">Minha estante</h1>
-
-      <div class="shelf-header-actions">
-        <div class="view-switch" role="group" aria-label="Modo de visualização">
-          <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
-          <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
+  <main class="wrap">
+    <section class="catalog-header">
+      <div class="catalog-header-top">
+        <div>
+          <p class="eyebrow sans" id="shelfKicker">ESTANTE PESSOAL · CARREGANDO...</p>
+          <h1>Catálogo</h1>
         </div>
-        <button id="btnOpenDrawer" class="btn-add" type="button">+ Adicionar livro</button>
-      </div>
-    </header>
 
-    <!-- Barra principal de busca + gênero + filtro secundário A–Z -->
-    <section class="filter-toolbar" aria-label="Filtros da estante">
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Buscar título ou autor..." aria-label="Buscar título ou autor" />
-      </div>
-
-      <select id="genreSelect" class="toolbar-select" aria-label="Filtrar por gênero">
-        <option value="all">Todos os gêneros</option>
-      </select>
-
-      <div class="secondary-group" aria-label="Filtro secundário categorizado de A a Z">
-        <select id="secondaryFieldSelect" aria-label="Escolher categoria secundária">
-          <option value="status">Status (A–Z)</option>
-          <option value="formato">Formato (A–Z)</option>
-          <option value="autor">Autor (A–Z)</option>
-          <option value="editora">Editora (A–Z)</option>
-          <option value="pais">País (A–Z)</option>
-        </select>
-        <select id="secondaryValueSelect" aria-label="Valor da categoria secundária">
-          <option value="all">Todos</option>
-        </select>
+        <div class="catalog-actions sans">
+          <div class="view-switch" role="group" aria-label="Modo de visualização">
+            <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
+            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
+          </div>
+          <button id="btnOpenDrawer" class="btn" type="button">+ Adicionar livro</button>
+        </div>
       </div>
 
-      <span id="resultCounter" class="result-counter">Exibindo 0 de 0</span>
+      <div class="stats-grid sans" aria-label="Estatísticas do catálogo">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+          <span class="stat-sub">livros na base</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lidos</span>
+          <strong class="stat-value" id="statRead">0</strong>
+          <span class="stat-sub">concluídos</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Lendo</span>
+          <strong class="stat-value" id="statReading">0</strong>
+          <span class="stat-sub">em andamento</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Páginas</span>
+          <strong class="stat-value" id="statPages">0</strong>
+          <span class="stat-sub">somatório registrado</span>
+        </div>
+      </div>
     </section>
 
-    <!-- Distribuição por gênero (barra proporcional + pílulas clicáveis) -->
+    <section class="filter-panel sans" aria-label="Filtros do catálogo">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label class="field-label" for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Título, autor, editora, gênero ou observação..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="genreSelect">Gênero (principal)</label>
+          <select id="genreSelect">
+            <option value="all">Todos os gêneros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="secondaryValueSelect">Categoria secundária (A–Z)</label>
+          <div class="secondary-group">
+            <select id="secondaryFieldSelect" aria-label="Escolher categoria secundária">
+              <option value="status">Status</option>
+              <option value="formato">Formato</option>
+              <option value="autor">Autor</option>
+              <option value="editora">Editora</option>
+              <option value="pais">País</option>
+            </select>
+            <select id="secondaryValueSelect" aria-label="Valor da categoria secundária">
+              <option value="all">Todos (A–Z)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <div class="quick-chips" id="statusChips" aria-label="Atalhos de status"></div>
+        <span class="muted" id="resultCounter">Exibindo 0 de 0</span>
+      </div>
+    </section>
+
     <section class="genre-panel" aria-label="Distribuição por gênero">
       <div class="genre-panel-head">
-        <span><strong>Distribuição por gênero</strong> · Clique em um gênero para filtrar a estante</span>
+        <span><strong>Distribuição por gênero</strong> · Clique para filtrar</span>
         <button id="btnClearFilters" class="mini-btn" type="button" hidden>Limpar filtros</button>
       </div>
       <div id="genreBar" class="genre-bar"></div>
       <div id="genrePills" class="genre-pills"></div>
     </section>
 
-    <!-- Barra auxiliar de backup e base -->
     <div class="sub-toolbar">
       <span id="saveStatus">Pronto</span>
       <div class="sub-actions">
@@ -765,19 +553,19 @@
       </div>
     </div>
 
-    <!-- Visualização 1: Estante (cards) -->
-    <section id="shelfGrid" class="shelf-grid" aria-label="Estante em grade"></section>
+    <!-- Visualização 1: Estante -->
+    <section id="shelfGrid" class="book-grid" aria-label="Catálogo em estante"></section>
 
-    <!-- Visualização 2: Lista (tabela com filtros por coluna) -->
-    <section id="listView" class="list-table-wrap" aria-label="Estante em lista" hidden>
+    <!-- Visualização 2: Lista -->
+    <section id="listView" class="list-table-wrap" aria-label="Catálogo em lista" hidden>
       <table class="list-table">
         <thead>
           <tr>
-            <th><button type="button" class="th-filter-btn" data-col="autor" data-type="text" aria-expanded="false">Autor <span class="th-icon" aria-hidden="true">⇕</span></button></th>
-            <th><button type="button" class="th-filter-btn" data-col="titulo" data-type="text" aria-expanded="false">Título <span class="th-icon" aria-hidden="true">⇕</span></button></th>
-            <th><button type="button" class="th-filter-btn" data-col="edicao" data-type="number" aria-expanded="false">Edição <span class="th-icon" aria-hidden="true">⇕</span></button></th>
-            <th><button type="button" class="th-filter-btn" data-col="formato" data-type="text" aria-expanded="false">Formato <span class="th-icon" aria-hidden="true">⇕</span></button></th>
-            <th><button type="button" class="th-filter-btn" data-col="genero" data-type="text" aria-expanded="false">Gênero <span class="th-icon" aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="autor" data-type="text" aria-expanded="false">Autor <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="titulo" data-type="text" aria-expanded="false">Título <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="edicao" data-type="number" aria-expanded="false">Edição <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="formato" data-type="text" aria-expanded="false">Formato <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="genero" data-type="text" aria-expanded="false">Gênero <span aria-hidden="true">⇕</span></button></th>
             <th>Ações</th>
           </tr>
         </thead>
@@ -785,7 +573,6 @@
       </table>
     </section>
 
-    <!-- Menu suspenso de ordenação e filtro por coluna -->
     <div id="colFilterMenu" class="col-filter-menu" role="menu" hidden>
       <button type="button" class="col-menu-item" data-sort="asc">Classificar A a Z</button>
       <button type="button" class="col-menu-item" data-sort="desc">Classificar Z a A</button>
@@ -796,6 +583,11 @@
         <button type="button" id="btnClearColFilter" class="mini-btn">Limpar coluna</button>
       </div>
     </div>
+
+    <footer class="site-footer sans">
+      <span>Dados salvos localmente em <code>localStorage</code>.</span>
+      <span id="footerCount">0 livros</span>
+    </footer>
   </main>
 
   <!-- Drawer lateral: Adicionar / Editar livro -->
@@ -809,31 +601,31 @@
       <input id="bookId" name="id" type="hidden" />
 
       <div class="field-grid">
-        <label class="field-label">
-          Título *
-          <input name="titulo" type="text" required placeholder="Ex.: Cem anos de solidão" />
-        </label>
+        <div class="field">
+          <label class="field-label" for="fTitulo">Título *</label>
+          <input id="fTitulo" name="titulo" type="text" required placeholder="Ex.: Cem anos de solidão" />
+        </div>
 
-        <label class="field-label">
-          Autor *
-          <input name="autor" type="text" required placeholder="Ex.: Gabriel García Márquez" />
-        </label>
-
-        <div class="field-row">
-          <label class="field-label">
-            Gênero
-            <input name="genero" type="text" list="genreSuggestions" placeholder="Ex.: Nacional" />
-          </label>
-          <label class="field-label">
-            Edição / Ano
-            <input name="edicao" type="number" placeholder="Ex.: 2024" />
-          </label>
+        <div class="field">
+          <label class="field-label" for="fAutor">Autor *</label>
+          <input id="fAutor" name="autor" type="text" required placeholder="Ex.: Gabriel García Márquez" />
         </div>
 
         <div class="field-row">
-          <label class="field-label">
-            Status
-            <select name="status">
+          <div class="field">
+            <label class="field-label" for="fGenero">Gênero</label>
+            <input id="fGenero" name="genero" type="text" list="genreSuggestions" placeholder="Ex.: Ficção" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fEdicao">Edição / Ano</label>
+            <input id="fEdicao" name="edicao" type="number" placeholder="Ex.: 2024" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fStatus">Status</label>
+            <select id="fStatus" name="status">
               <option value="">—</option>
               <option value="Lido">Lido</option>
               <option value="Lendo">Lendo</option>
@@ -843,32 +635,32 @@
               <option value="Meh">Meh</option>
               <option value="Abandonado">Abandonado</option>
             </select>
-          </label>
-          <label class="field-label">
-            Formato
-            <input name="formato" type="text" placeholder="Físico, eBook..." />
-          </label>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fFormato">Formato</label>
+            <input id="fFormato" name="formato" type="text" placeholder="Físico, eBook..." />
+          </div>
         </div>
 
         <div class="field-row">
-          <label class="field-label">
-            Editora
-            <input name="editora" type="text" placeholder="Ex.: Companhia das Letras" />
-          </label>
-          <label class="field-label">
-            País
-            <input name="pais" type="text" placeholder="Ex.: Brasil" />
-          </label>
+          <div class="field">
+            <label class="field-label" for="fEditora">Editora</label>
+            <input id="fEditora" name="editora" type="text" placeholder="Ex.: Companhia das Letras" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fPais">País</label>
+            <input id="fPais" name="pais" type="text" placeholder="Ex.: Brasil" />
+          </div>
         </div>
 
         <div class="field-row">
-          <label class="field-label">
-            Páginas
-            <input name="paginas" type="number" min="0" placeholder="Ex.: 320" />
-          </label>
-          <label class="field-label">
-            Avaliação (0–5)
-            <select name="avaliacao">
+          <div class="field">
+            <label class="field-label" for="fPaginas">Páginas</label>
+            <input id="fPaginas" name="paginas" type="number" min="0" placeholder="Ex.: 320" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fAvaliacao">Avaliação (0–5)</label>
+            <select id="fAvaliacao" name="avaliacao">
               <option value="0">0 (☆☆☆☆☆)</option>
               <option value="1">1 (★☆☆☆☆)</option>
               <option value="2">2 (★★☆☆☆)</option>
@@ -876,20 +668,20 @@
               <option value="4">4 (★★★★☆)</option>
               <option value="5">5 (★★★★★)</option>
             </select>
-          </label>
+          </div>
         </div>
 
-        <label class="field-label">
-          Observações
-          <textarea name="obs" rows="3" placeholder="Notas pessoais sobre o livro..."></textarea>
-        </label>
+        <div class="field">
+          <label class="field-label" for="fObs">Observações</label>
+          <textarea id="fObs" name="obs" rows="3" placeholder="Notas pessoais sobre o livro..."></textarea>
+        </div>
       </div>
 
       <datalist id="genreSuggestions"></datalist>
 
       <div class="drawer-foot">
-        <button id="btnCancelDrawer" class="mini-btn" type="button" style="padding:0.6rem 1rem;">Cancelar</button>
-        <button class="btn-add" type="submit">✓ Salvar</button>
+        <button id="btnCancelDrawer" class="mini-btn" type="button">Cancelar</button>
+        <button class="btn" type="submit">✓ Salvar</button>
       </div>
     </form>
   </div>
@@ -911,14 +703,14 @@
 
     const CATALOG_URL = '../data/catalogo.json';
     const PALETTE = [
-      '#7a4923', '#d48b1b', '#276b53', '#496d88', '#b84a39',
-      '#8d5b34', '#5b3922', '#556b58', '#8c4a12', '#2f6d5d',
-      '#43617a', '#9e3b2b', '#b8ae9f',
+      '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
+      '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
     ];
 
     let books = [];
-    let viewMode = 'shelf'; // 'shelf' | 'list'
+    let viewMode = 'shelf';
     let activeGenre = 'all';
+    let activeStatusChip = 'all';
     let secondaryField = 'status';
     let secondaryValue = 'all';
     let sortState = { key: null, dir: 'asc', type: 'text' };
@@ -945,7 +737,7 @@
     }
 
     function getGenreColor(genre) {
-      if (!genre) return '#b8ae9f';
+      if (!genre || genre === 'Sem gênero') return '#9e9990';
       let hash = 0;
       for (let i = 0; i < genre.length; i++) {
         hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
@@ -971,26 +763,30 @@
       return String(book[key] ?? '').trim();
     }
 
-    function renderHeaderMeta() {
+    function renderStats() {
       const withPages = books.filter((b) => Number(b.paginas) > 0).length;
       $('shelfKicker').textContent = `ESTANTE PESSOAL · ${books.length} LIVROS · ${withPages} COM PÁGINAS`;
+      $('statTotal').textContent = String(books.length);
+      $('statRead').textContent = String(books.filter((b) => b.status === 'Lido').length);
+      $('statReading').textContent = String(
+        books.filter((b) => b.status === 'Lendo' || b.status === 'Relendo').length
+      );
+      const totalPages = books.reduce((sum, b) => sum + (Number(b.paginas) || 0), 0);
+      $('statPages').textContent = totalPages.toLocaleString('pt-BR');
+      $('footerCount').textContent = `${books.length} livros`;
       $('saveStatus').textContent = `Base local · ${books.length} livros`;
     }
 
     function syncGenreControls() {
       const counts = getGenreCounts();
       const sel = $('genreSelect');
-      const datalist = $('genreSuggestions');
-
       sel.innerHTML =
         `<option value="all">Todos os gêneros (${books.length})</option>` +
-        counts
-          .map(([g, n]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${n})</option>`)
-          .join('');
+        counts.map(([g, n]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${n})</option>`).join('');
       sel.value = [...sel.options].some((o) => o.value === activeGenre) ? activeGenre : 'all';
       activeGenre = sel.value;
 
-      datalist.innerHTML = counts
+      $('genreSuggestions').innerHTML = counts
         .filter(([g]) => g !== 'Sem gênero')
         .map(([g]) => `<option value="${escapeHtml(g)}"></option>`)
         .join('');
@@ -998,20 +794,26 @@
 
     function syncSecondaryControls() {
       const values = [
-        ...new Set(
-          books
-            .map((b) => String(b[secondaryField] ?? '').trim())
-            .filter(Boolean)
-        ),
+        ...new Set(books.map((b) => String(b[secondaryField] ?? '').trim()).filter(Boolean)),
       ].sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }));
 
       const sel = $('secondaryValueSelect');
       sel.innerHTML =
         '<option value="all">Todos (A–Z)</option>' +
         values.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('');
-
       sel.value = values.includes(secondaryValue) ? secondaryValue : 'all';
       secondaryValue = sel.value;
+    }
+
+    function renderStatusChips() {
+      const statuses = ['all', 'Lido', 'Lendo', 'Relendo', 'Quero Ler', 'Na fila infinita', 'Meh', 'Abandonado'];
+      $('statusChips').innerHTML = statuses
+        .map((st) => {
+          const label = st === 'all' ? 'Todos os status' : st;
+          const active = activeStatusChip === st ? ' is-active' : '';
+          return `<button type="button" class="chip${active}" data-status-chip="${escapeHtml(st)}">${escapeHtml(label)}</button>`;
+        })
+        .join('');
     }
 
     function renderGenreDistribution() {
@@ -1032,7 +834,7 @@
             <button type="button" class="genre-pill${active}" data-genre="${escapeHtml(g)}">
               <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
               <span>${escapeHtml(g)}</span>
-              <span class="genre-pill-count">${n}</span>
+              <span class="muted">${n}</span>
             </button>
           `;
         })
@@ -1040,21 +842,18 @@
     }
 
     function getFilteredBooks() {
-      const q = $('searchInput').value;
-      const rows = filterBooks(books, q).filter((b) => {
+      const rows = filterBooks(books, $('searchInput').value).filter((b) => {
         if (activeGenre !== 'all') {
           const g = (b.genero || '').trim() || 'Sem gênero';
           if (g !== activeGenre) return false;
         }
+        if (activeStatusChip !== 'all' && b.status !== activeStatusChip) return false;
         if (secondaryValue !== 'all') {
           const v = String(b[secondaryField] ?? '').trim();
           if (v !== secondaryValue) return false;
         }
         for (const [col, set] of Object.entries(columnFilters)) {
-          if (set && set.size > 0) {
-            const val = String(getColValue(b, col));
-            if (!set.has(val)) return false;
-          }
+          if (set && set.size > 0 && !set.has(String(getColValue(b, col)))) return false;
         }
         return true;
       });
@@ -1068,7 +867,6 @@
           return String(va).localeCompare(String(vb), 'pt-BR', { sensitivity: 'base' }) * mult;
         });
       }
-
       return rows;
     }
 
@@ -1079,11 +877,8 @@
         const isSorted = sortState.key === col;
         btn.classList.toggle('is-filtered', hasFilter || isSorted);
         btn.setAttribute('aria-expanded', String(btn === activeMenuBtn && !$('colFilterMenu').hidden));
-
-        const icon = btn.querySelector('.th-icon');
-        if (!icon) return;
-        if (isSorted) icon.textContent = sortState.dir === 'asc' ? '▲' : '▼';
-        else icon.textContent = hasFilter ? '▾' : '⇕';
+        const icon = btn.querySelector('span[aria-hidden="true"]');
+        if (icon) icon.textContent = isSorted ? (sortState.dir === 'asc' ? '▲' : '▼') : (hasFilter ? '▾' : '⇕');
       });
     }
 
@@ -1095,6 +890,7 @@
       const hasFilter =
         Boolean($('searchInput').value.trim()) ||
         activeGenre !== 'all' ||
+        activeStatusChip !== 'all' ||
         secondaryValue !== 'all' ||
         hasColFilter ||
         Boolean(sortState.key);
@@ -1109,7 +905,7 @@
       syncTableHeadersState();
 
       if (!filtered.length) {
-        $('shelfGrid').innerHTML = '<div class="shelf-card">Nenhum livro encontrado para os filtros atuais.</div>';
+        $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhum livro encontrado.</p></div>';
         $('listBody').innerHTML = '<tr><td colspan="6">Nenhum livro encontrado.</td></tr>';
         return;
       }
@@ -1118,23 +914,28 @@
         $('shelfGrid').innerHTML = filtered
           .map((b) => {
             const g = (b.genero || '').trim() || 'Sem gênero';
-            const meta = [b.edicao ? `Ed. ${b.edicao}` : '', b.status || '', b.formato || '']
-              .filter(Boolean)
-              .join(' · ');
             return `
-              <article class="shelf-card" data-id="${escapeHtml(b.id)}">
-                <span class="shelf-card-badge">
-                  <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
-                  ${escapeHtml(g)}
-                </span>
-                <h2 class="shelf-card-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
-                <p class="shelf-card-author">✎ ${escapeHtml(b.autor || '-')}</p>
-                <div class="shelf-card-footer">
-                  <span>${escapeHtml(meta || '—')}</span>
-                  <div class="card-icon-actions">
-                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
-                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+              <article class="book-card" data-id="${escapeHtml(b.id)}">
+                <div>
+                  <div class="book-top">
+                    <div class="card-actions">
+                      ${b.status ? `<span class="badge green">${escapeHtml(b.status)}</span>` : ''}
+                      <span class="badge purple">${escapeHtml(g)}</span>
+                    </div>
+                    <div class="card-actions">
+                      <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
+                      <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                    </div>
                   </div>
+                  <h2 class="book-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
+                  <p class="book-author">${escapeHtml(b.autor || '-')}</p>
+                  ${b.obs ? `<p class="book-obs">${escapeHtml(b.obs)}</p>` : ''}
+                </div>
+                <div class="book-meta sans">
+                  ${b.formato ? `<span>${escapeHtml(b.formato)}</span>` : ''}
+                  ${b.edicao || b.lancamento ? `<span>Ed. ${escapeHtml(b.edicao || b.lancamento)}</span>` : ''}
+                  ${b.paginas ? `<span>${escapeHtml(b.paginas)} págs</span>` : ''}
+                  ${b.avaliacao_estrelas ? `<span class="book-stars">${escapeHtml(b.avaliacao_estrelas)}</span>` : ''}
                 </div>
               </article>
             `;
@@ -1144,22 +945,18 @@
         $('listBody').innerHTML = filtered
           .map((b) => {
             const g = (b.genero || '').trim() || 'Sem gênero';
-            const fmt = b.formato || '—';
             return `
               <tr data-id="${escapeHtml(b.id)}">
                 <td>${escapeHtml(b.autor || '-')}</td>
                 <td><strong>${escapeHtml(b.titulo || '(Sem título)')}</strong></td>
                 <td>${escapeHtml(b.edicao || b.lancamento || '—')}</td>
-                <td>${escapeHtml(fmt)}</td>
+                <td>${escapeHtml(b.formato || '—')}</td>
+                <td><span class="badge purple">${escapeHtml(g)}</span></td>
                 <td>
-                  <span class="shelf-card-badge">
-                    <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
-                    ${escapeHtml(g)}
-                  </span>
-                </td>
-                <td>
-                  <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
-                  <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                  <div class="card-actions">
+                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
+                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                  </div>
                 </td>
               </tr>
             `;
@@ -1169,9 +966,10 @@
     }
 
     function renderAll() {
-      renderHeaderMeta();
+      renderStats();
       syncGenreControls();
       syncSecondaryControls();
+      renderStatusChips();
       renderGenreDistribution();
       renderViews();
     }
@@ -1206,7 +1004,7 @@
               `;
             })
             .join('')
-        : '<div style="padding:0.4rem;color:var(--shelf-muted);">Sem valores</div>';
+        : '<div class="muted" style="padding:0.4rem;">Sem valores</div>';
     }
 
     function openColMenu(btn) {
@@ -1235,9 +1033,8 @@
       renderColMenuValues('');
 
       const rect = btn.getBoundingClientRect();
-      const left = Math.min(rect.left, window.innerWidth - 260);
       menu.style.top = `${rect.bottom + 6}px`;
-      menu.style.left = `${Math.max(8, left)}px`;
+      menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 265))}px`;
       menu.hidden = false;
       syncTableHeadersState();
     }
@@ -1271,12 +1068,9 @@
       if (!btn) return;
       const book = books.find((b) => String(b.id) === String(btn.dataset.id));
       if (!book) return;
-
       if (btn.dataset.action === 'edit') openDrawer(book);
       if (btn.dataset.action === 'delete') {
-        books = removeBook(books, book.id, {
-          onQuotaError: () => showToast('Limite do navegador atingido.'),
-        });
+        books = removeBook(books, book.id, { onQuotaError: () => showToast('Limite do navegador atingido.') });
         renderAll();
         showToast('Livro removido.');
       }
@@ -1285,20 +1079,16 @@
     function handleGenreClick(e) {
       const el = e.target.closest('[data-genre]');
       if (!el) return;
-      const picked = el.dataset.genre;
-      activeGenre = activeGenre === picked ? 'all' : picked;
+      activeGenre = activeGenre === el.dataset.genre ? 'all' : el.dataset.genre;
       renderAll();
     }
 
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
-
     $('btnOpenDrawer').addEventListener('click', () => openDrawer(null));
     $('btnCloseDrawer').addEventListener('click', closeDrawer);
     $('btnCancelDrawer').addEventListener('click', closeDrawer);
-    $('drawerBackdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'drawerBackdrop') closeDrawer();
-    });
+    $('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') closeDrawer(); });
 
     $('searchInput').addEventListener('input', renderViews);
     $('genreSelect').addEventListener('change', (e) => { activeGenre = e.target.value; renderAll(); });
@@ -1307,14 +1097,20 @@
       secondaryValue = 'all';
       renderAll();
     });
-    $('secondaryValueSelect').addEventListener('change', (e) => {
-      secondaryValue = e.target.value;
+    $('secondaryValueSelect').addEventListener('change', (e) => { secondaryValue = e.target.value; renderViews(); });
+
+    $('statusChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-status-chip]');
+      if (!btn) return;
+      activeStatusChip = btn.dataset.statusChip;
+      renderStatusChips();
       renderViews();
     });
 
     $('btnClearFilters').addEventListener('click', () => {
       $('searchInput').value = '';
       activeGenre = 'all';
+      activeStatusChip = 'all';
       secondaryValue = 'all';
       columnFilters = {};
       sortState = { key: null, dir: 'asc', type: 'text' };
@@ -1340,7 +1136,6 @@
         closeColMenu();
         return;
       }
-
       const chk = e.target.closest('input[data-col-val]');
       if (chk && activeMenuCol) {
         const set = columnFilters[activeMenuCol] || new Set();
@@ -1353,7 +1148,6 @@
     });
 
     $('colFilterSearch').addEventListener('input', (e) => renderColMenuValues(e.target.value));
-
     $('btnClearColFilter').addEventListener('click', () => {
       if (!activeMenuCol) return;
       delete columnFilters[activeMenuCol];
@@ -1363,9 +1157,7 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) {
-        closeColMenu();
-      }
+      if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
     });
 
     $('bookForm').addEventListener('submit', (e) => {
@@ -1373,7 +1165,6 @@
       const fd = new FormData(e.currentTarget);
       const existing = books.find((b) => String(b.id) === String(fd.get('id')));
       const rating = Number(fd.get('avaliacao') || 0);
-
       books = upsertBook(
         books,
         {
