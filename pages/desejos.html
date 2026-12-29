@@ -46,6 +46,39 @@
       color: var(--green);
     }
 
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .auth-form input {
+      min-width: 170px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
     .genre-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -152,10 +185,17 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
+    .mini-btn:hover:not(:disabled) {
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green);
+    }
+
+    .mini-btn:disabled,
+    .btn:disabled,
+    .icon-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .card-actions {
@@ -175,7 +215,7 @@
       cursor: pointer;
     }
 
-    .icon-btn:hover {
+    .icon-btn:hover:not(:disabled) {
       border-color: var(--purple);
       color: var(--purple);
       background: var(--purple-soft);
@@ -204,7 +244,6 @@
       font-weight: 600;
     }
 
-    /* Modo Lista (tabela + menu embutido) */
     .list-table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -348,7 +387,6 @@
       justify-content: flex-end;
     }
 
-    /* Drawer lateral */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -456,7 +494,7 @@
     <section class="catalog-header">
       <div class="catalog-header-top">
         <div>
-          <p class="eyebrow sans" id="wishKicker">LISTA DE DESEJOS · 0 LIVROS</p>
+          <p class="eyebrow sans" id="wishKicker">FIREBASE FIRESTORE · CONECTANDO...</p>
           <h1>Quero, mas não tenho</h1>
         </div>
 
@@ -465,8 +503,18 @@
             <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
             <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
           </div>
-          <button id="btnOpenDrawer" class="btn" type="button">+ Adicionar livro</button>
+          <button id="btnOpenDrawer" class="btn" type="button" disabled>+ Adicionar livro</button>
         </div>
+      </div>
+
+      <div class="auth-bar" aria-label="Sessão do editor">
+        <span id="authStatus">Modo leitura · Faça login para editar desejos.</span>
+        <form id="authLoginForm" class="auth-form">
+          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+          <input id="authPassword" type="password" placeholder="Senha" required />
+          <button type="submit" class="mini-btn">Entrar</button>
+        </form>
+        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
       </div>
 
       <div class="stats-grid sans" aria-label="Resumo da lista de desejos">
@@ -537,7 +585,7 @@
     </section>
 
     <div class="sub-toolbar">
-      <span id="saveStatus">Base local · 0 desejos</span>
+      <span id="saveStatus">Sincronizando com Firestore...</span>
       <div class="sub-actions">
         <button id="btnExportJson" class="mini-btn" type="button">Exportar JSON</button>
         <button id="btnExportCsv" class="mini-btn" type="button">Exportar CSV</button>
@@ -548,10 +596,8 @@
       </div>
     </div>
 
-    <!-- Visualização 1: Estante -->
     <section id="shelfGrid" class="book-grid" aria-label="Desejos em estante"></section>
 
-    <!-- Visualização 2: Lista (com filtro/ordenação nas colunas) -->
     <section id="listView" class="list-table-wrap" aria-label="Desejos em lista" hidden>
       <table class="list-table">
         <thead>
@@ -581,12 +627,11 @@
     </div>
 
     <footer class="site-footer sans">
-      <span>Salvo localmente em <code>localStorage</code>.</span>
+      <span>Sincronizado em tempo real via Firebase Firestore.</span>
       <span id="footerCount">0 livros</span>
     </footer>
   </main>
 
-  <!-- Drawer lateral: Adicionar / Editar desejo -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <form id="wishForm" class="drawer-panel">
       <div class="drawer-head">
@@ -672,22 +717,24 @@
   <div id="toast" class="toast-msg" hidden></div>
 
   <script type="module">
-    const WISH_KEY = 'biblioteca_pessoal_desejos_v1';
-    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
+    import {
+      watchCollection,
+      upsertDoc,
+      removeDoc,
+      moveWishToCatalog,
+      watchAuth,
+      loginEmail,
+      logout,
+    } from '../js/firebase-store.js';
 
-    const SEED_WISHES = [
-      { id: 1, autor: 'Bill Gates', titulo: 'Código-fonte: como tudo começou', edicao: 2025, onde_comprar: 'https://www.amazon.com.br', genero: 'Biografia', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Físico', obs: '' },
-      { id: 2, autor: 'Márcio Pinheiro', titulo: 'Um Homem Chamado Opinião', edicao: 2026, onde_comprar: 'https://www.martinsfontespaulista.com.br', genero: 'Biografia', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Físico', obs: '' },
-      { id: 3, autor: 'Gabriel García Márquez', titulo: 'Cem anos de solidão', edicao: 2009, onde_comprar: 'https://www.amazon.com.br', genero: 'Clássicos', preco_alvo: null, preco_atual: null, prioridade: 'Alta', formato: 'Físico', obs: '' },
-      { id: 4, autor: 'Max Fisher', titulo: 'A máquina do caos: Como as redes sociais reprogramaram nossa mente e nosso mundo', edicao: 2023, onde_comprar: 'https://www.amazon.com.br', genero: 'Comunicação', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Tanto faz', obs: '' },
-    ];
-
+    const COLLECTION = 'desejos';
     const PALETTE = [
       '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
       '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
     ];
 
     let wishes = [];
+    let currentUser = null;
     let viewMode = 'shelf';
     let activeGenre = 'all';
     let activePriority = 'all';
@@ -699,6 +746,7 @@
     let activeMenuType = 'text';
     let activeMenuBtn = null;
     let toastTimer = null;
+    let unsubscribeWishes = null;
 
     const $ = (id) => document.getElementById(id);
     const escapeHtml = (v) =>
@@ -710,7 +758,9 @@
 
     const formatMoney = (v) => {
       const n = Number(v);
-      return Number.isFinite(n) && n > 0 ? n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+      return Number.isFinite(n) && n > 0
+        ? n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+        : '';
     };
 
     const getDomain = (url) => {
@@ -732,22 +782,20 @@
       el.textContent = msg;
       el.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
     }
 
-    function saveWishes() {
-      localStorage.setItem(WISH_KEY, JSON.stringify({ version: 1, items: wishes }));
-    }
-
-    function loadWishes() {
-      try {
-        const raw = localStorage.getItem(WISH_KEY);
-        if (!raw) return [...SEED_WISHES];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : [...SEED_WISHES]);
-      } catch {
-        return [...SEED_WISHES];
-      }
+    function syncAuthUi() {
+      const logged = Boolean(currentUser);
+      $('authStatus').textContent = logged
+        ? `Editor conectado: ${currentUser.email}`
+        : 'Modo leitura · Faça login para editar desejos.';
+      $('authLoginForm').hidden = logged;
+      $('btnLogout').hidden = !logged;
+      $('btnOpenDrawer').disabled = !logged;
+      document.querySelectorAll('[data-write-action]').forEach((el) => {
+        el.disabled = !logged;
+      });
     }
 
     function getGenreColor(genre) {
@@ -781,12 +829,15 @@
       const promos = wishes.filter(isPromo).length;
       const budget = wishes.reduce((sum, w) => sum + (Number(w.preco_alvo) || 0), 0);
 
-      $('wishKicker').textContent = `LISTA DE DESEJOS · ${wishes.length} LIVROS · ${withLink} COM LINK`;
+      $('wishKicker').textContent = `FIRESTORE · ${wishes.length} DESEJOS · ${withLink} COM LINK`;
       $('statTotal').textContent = String(wishes.length);
       $('statLinks').textContent = String(withLink);
       $('statPromo').textContent = String(promos);
-      $('statBudget').textContent = budget > 0 ? budget.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }) : 'R$ 0';
-      $('saveStatus').textContent = `Base local · ${wishes.length} desejos`;
+      $('statBudget').textContent =
+        budget > 0
+          ? budget.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 })
+          : 'R$ 0';
+      $('saveStatus').textContent = `Ao vivo · ${wishes.length} desejos`;
       $('footerCount').textContent = `${wishes.length} livros`;
     }
 
@@ -899,6 +950,8 @@
       if (viewMode !== 'list') closeColMenu();
       syncTableHeadersState();
 
+      const disabledAttr = currentUser ? '' : 'disabled';
+
       if (!list.length) {
         $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhum livro encontrado.</p></div>';
         $('listBody').innerHTML = '<tr><td colspan="7">Nenhum livro encontrado.</td></tr>';
@@ -925,9 +978,9 @@
                       ${promo ? '<span class="badge promo">Em promoção!</span>' : ''}
                     </div>
                     <div class="card-actions">
-                      <button class="icon-btn" type="button" data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo">✓</button>
-                      <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar">✎</button>
-                      <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir">🗑</button>
+                      <button class="icon-btn" type="button" data-write-action data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo" ${disabledAttr}>✓</button>
+                      <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar" ${disabledAttr}>✎</button>
+                      <button class="icon-btn" type="button" data-write-action data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir" ${disabledAttr}>🗑</button>
                     </div>
                   </div>
                   <h2 class="book-title">${escapeHtml(w.titulo)}</h2>
@@ -961,9 +1014,9 @@
                 <td class="price-tag">${escapeHtml(priceTxt)}</td>
                 <td>
                   <div class="card-actions">
-                    <button class="icon-btn" type="button" data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo">✓</button>
-                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar">✎</button>
-                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir">🗑</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo" ${disabledAttr}>✓</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar" ${disabledAttr}>✎</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir" ${disabledAttr}>🗑</button>
                   </div>
                 </td>
               </tr>
@@ -1033,6 +1086,10 @@
     }
 
     function openDrawer(item = null) {
+      if (!currentUser) {
+        showToast('Faça login para adicionar ou editar desejos.');
+        return;
+      }
       const form = $('wishForm');
       $('drawerTitle').textContent = item ? 'Editar livro' : 'Adicionar livro';
       form.elements.id.value = item ? String(item.id) : String(Date.now());
@@ -1055,52 +1112,32 @@
       $('drawerBackdrop').classList.remove('is-open');
     }
 
-    function moveToCatalog(wish) {
-      try {
-        const raw = localStorage.getItem(CATALOG_KEY);
-        const parsed = raw ? JSON.parse(raw) : { version: 1, items: [] };
-        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
-        const nextId = items.reduce((m, b) => Math.max(m, Number(b?.id) || 0), 0) + 1;
-        items.unshift({
-          id: nextId,
-          autor: wish.autor,
-          titulo: wish.titulo,
-          pais: '',
-          editora: '',
-          lancamento: wish.edicao || null,
-          edicao: wish.edicao || null,
-          paginas: null,
-          genero: wish.genero || '',
-          formato: wish.formato === 'Tanto faz' ? '' : (wish.formato || ''),
-          status: 'Quero Ler',
-          avaliacao: 0,
-          avaliacao_estrelas: '☆☆☆☆☆',
-          obs: wish.obs || '',
-          tags: [],
-        });
-        localStorage.setItem(CATALOG_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items }));
-        wishes = wishes.filter((w) => String(w.id) !== String(wish.id));
-        saveWishes();
-        renderAll();
-        showToast('Movido para o Catálogo!');
-      } catch {
-        showToast('Não foi possível mover para o Catálogo.');
-      }
-    }
-
-    function handleActionClick(e) {
+    async function handleActionClick(e) {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
+      if (!currentUser) {
+        showToast('Faça login para editar ou mover itens.');
+        return;
+      }
       const item = wishes.find((w) => String(w.id) === String(btn.dataset.id));
       if (!item) return;
 
       if (btn.dataset.action === 'edit') openDrawer(item);
-      if (btn.dataset.action === 'bought') moveToCatalog(item);
+      if (btn.dataset.action === 'bought') {
+        try {
+          await moveWishToCatalog(item);
+          showToast('Movido para o Catálogo na nuvem!');
+        } catch (err) {
+          showToast(err.message || 'Não foi possível mover para o Catálogo.');
+        }
+      }
       if (btn.dataset.action === 'delete') {
-        wishes = wishes.filter((w) => String(w.id) !== String(item.id));
-        saveWishes();
-        renderAll();
-        showToast('Removido da lista.');
+        try {
+          await removeDoc(COLLECTION, item.id);
+          showToast('Removido da lista na nuvem.');
+        } catch (err) {
+          showToast(err.message || 'Falha ao excluir.');
+        }
       }
     }
 
@@ -1110,6 +1147,22 @@
       activeGenre = activeGenre === el.dataset.genre ? 'all' : el.dataset.genre;
       renderAll();
     }
+
+    $('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await loginEmail($('authEmail').value.trim(), $('authPassword').value);
+        $('authLoginForm').reset();
+        showToast('Sessão iniciada.');
+      } catch (err) {
+        showToast(err.message || 'Falha no login.');
+      }
+    });
+
+    $('btnLogout').addEventListener('click', async () => {
+      await logout();
+      showToast('Sessão encerrada.');
+    });
 
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
@@ -1179,40 +1232,39 @@
       if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
     });
 
-    $('wishForm').addEventListener('submit', (e) => {
+    $('wishForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!currentUser) {
+        showToast('Faça login para salvar.');
+        return;
+      }
       const fd = new FormData(e.currentTarget);
-      const id = fd.get('id');
-      const record = {
-        id: Number(id) || Date.now(),
-        titulo: String(fd.get('titulo') || '').trim(),
-        autor: String(fd.get('autor') || '').trim(),
-        genero: String(fd.get('genero') || '').trim(),
-        edicao: fd.get('edicao') ? Number(fd.get('edicao')) : null,
-        onde_comprar: String(fd.get('onde_comprar') || '').trim(),
-        preco_alvo: fd.get('preco_alvo') ? Number(fd.get('preco_alvo')) : null,
-        preco_atual: fd.get('preco_atual') ? Number(fd.get('preco_atual')) : null,
-        prioridade: String(fd.get('prioridade') || 'Média'),
-        formato: String(fd.get('formato') || 'Tanto faz'),
-        obs: String(fd.get('obs') || '').trim(),
-      };
-
-      const exists = wishes.some((w) => String(w.id) === String(record.id));
-      wishes = exists
-        ? wishes.map((w) => (String(w.id) === String(record.id) ? record : w))
-        : [record, ...wishes];
-
-      saveWishes();
-      closeDrawer();
-      renderAll();
-      showToast('Desejo salvo.');
+      try {
+        await upsertDoc(COLLECTION, {
+          id: fd.get('id') || String(Date.now()),
+          titulo: String(fd.get('titulo') || '').trim(),
+          autor: String(fd.get('autor') || '').trim(),
+          genero: String(fd.get('genero') || '').trim(),
+          edicao: fd.get('edicao') ? Number(fd.get('edicao')) : null,
+          onde_comprar: String(fd.get('onde_comprar') || '').trim(),
+          preco_alvo: fd.get('preco_alvo') ? Number(fd.get('preco_alvo')) : null,
+          preco_atual: fd.get('preco_atual') ? Number(fd.get('preco_atual')) : null,
+          prioridade: String(fd.get('prioridade') || 'Média'),
+          formato: String(fd.get('formato') || 'Tanto faz'),
+          obs: String(fd.get('obs') || '').trim(),
+        });
+        closeDrawer();
+        showToast('Desejo salvo no Firestore.');
+      } catch (err) {
+        showToast(err.message || 'Falha ao salvar.');
+      }
     });
 
     $('btnExportJson').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ total: wishes.length, version: 1, items: wishes }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ total: wishes.length, items: wishes }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'desejos.json';
+      a.download = 'desejos-firestore.json';
       a.click();
     });
 
@@ -1229,27 +1281,30 @@
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'desejos.csv';
+      a.download = 'desejos-firestore.csv';
       a.click();
     });
 
     $('importFileInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (!currentUser) {
+        showToast('Faça login para importar na nuvem.');
+        e.target.value = '';
+        return;
+      }
       try {
         const text = await file.text();
+        let items = [];
         if (file.name.toLowerCase().endsWith('.json')) {
           const parsed = JSON.parse(text);
-          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
-          if (!arr.length) throw new Error('JSON sem itens.');
-          wishes = arr.map((w, i) => ({ ...w, id: w.id ?? i + 1 }));
+          items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
         } else {
           const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
-          const dataRows = rows.slice(1);
-          wishes = dataRows.map((line, i) => {
+          items = rows.slice(1).map((line, i) => {
             const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map((c) => c.replace(/^"|"$/g, '').replaceAll('""', '"').trim());
             return {
-              id: i + 1,
+              id: String(Date.now() + i),
               autor: cols[0] || '',
               titulo: cols[1] || '',
               edicao: cols[2] ? Number(cols[2]) : null,
@@ -1261,11 +1316,13 @@
               formato: cols[8] || 'Tanto faz',
               obs: cols[9] || '',
             };
-          }).filter((w) => w.titulo || w.autor);
+          });
         }
-        saveWishes();
-        renderAll();
-        showToast('Lista importada!');
+        for (const w of items) {
+          if (!w.titulo && !w.autor) continue;
+          await upsertDoc(COLLECTION, { ...w, id: String(w.id || Date.now() + Math.random()) });
+        }
+        showToast(`${items.length} desejos enviados ao Firestore.`);
       } catch (err) {
         showToast(err.message || 'Erro ao importar.');
       }
@@ -1279,8 +1336,28 @@
       }
     });
 
-    wishes = loadWishes();
-    renderAll();
+    watchAuth((user) => {
+      currentUser = user;
+      syncAuthUi();
+      renderViews();
+    });
+
+    unsubscribeWishes = watchCollection(
+      COLLECTION,
+      (items) => {
+        wishes = items;
+        renderAll();
+      },
+      (err) => {
+        console.error(err);
+        $('saveStatus').textContent = 'Erro ao ler Firestore';
+        showToast('Não foi possível conectar a desejos no Firestore.');
+      }
+    );
+
+    window.addEventListener('pagehide', () => {
+      if (typeof unsubscribeWishes === 'function') unsubscribeWishes();
+    });
   </script>
 </body>
 </html>
