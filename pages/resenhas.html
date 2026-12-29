@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resenhas — Biblioteca Pessoal</title>
+  <title>Resenhas — Radar Literário</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,114 +19,240 @@
       --accent-ink: #ffffff;
     }
 
+    body {
+      margin: 0;
+      background: var(--bg, #f6f3ec);
+      color: var(--ink, #222027);
+    }
+
+    /* Topbar igual às outras páginas */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface, #fbf9f5);
+      border-bottom: 1px solid var(--border, #e2ddd2);
+    }
+
+    .topbar-inner {
+      max-width: var(--container-max, 1160px);
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--green, #2c6b5a);
+      font-family: var(--font-display, "Fjalla One", sans-serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--purple, #5a3e85);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .topnav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .topnav a {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--ink, #222027);
+      font-size: 0.92rem;
+    }
+
+    .topnav a:hover {
+      background: rgba(44, 107, 90, 0.08);
+    }
+
+    .topnav a[aria-current="page"] {
+      background: rgba(44, 107, 90, 0.14);
+      color: var(--green, #2c6b5a);
+      font-weight: 600;
+    }
+
+    /* Container principal */
     .container {
       max-width: var(--container-max, 1160px);
       margin: 0 auto;
-      padding: var(--space-5, 1.5rem) var(--space-4, 1.25rem) 4rem;
+      padding: 1.5rem 1.25rem 4rem;
     }
 
-    .site-header {
+    .page-head {
       display: flex;
       flex-wrap: wrap;
+      align-items: flex-end;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-4, 1rem);
-      padding-bottom: var(--space-3, 0.75rem);
+      gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .site-header h1 {
+    .eyebrow-meta {
+      margin: 0 0 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple, #5a3e85);
+    }
+
+    .page-head h1 {
       margin: 0;
       font-family: var(--font-display, "Fjalla One", sans-serif);
       font-weight: 400;
-      line-height: 1.05;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      line-height: 1;
       color: var(--green, #2c6b5a);
     }
 
-    .header-actions {
+    .head-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
       align-items: center;
+      gap: 0.65rem;
     }
 
-    .auth-bar {
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border, #dcd6ca);
+      border-radius: 999px;
+      background: var(--surface, #fbf9f5);
+      padding: 0.2rem;
+    }
+
+    .segmented button {
+      border: 0;
+      background: transparent;
+      color: var(--ink, #222027);
+      padding: 0.48rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.9rem;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: rgba(44, 107, 90, 0.16);
+      color: var(--green, #2c6b5a);
+      font-weight: 600;
+    }
+
+    .btn-cta {
+      border: 0;
+      background: var(--green, #2c6b5a);
+      color: #fff;
+      padding: 0.72rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .btn-cta:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Faixa de editor igual à imagem */
+    .editor-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
       align-items: center;
-      margin-top: 0.65rem;
-      font-size: 0.88rem;
-      color: var(--muted, #5c5866);
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--surface, #fbf9f5);
+      border: 1px solid var(--border, #e2ddd2);
+      border-radius: 14px;
+      padding: 0.85rem 1.15rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.95rem;
     }
 
-    .auth-bar input {
+    .auth-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .auth-controls input {
       min-width: 0;
       width: auto;
       flex: 0 1 190px;
       padding: 0.45rem 0.7rem;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 8px);
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #dcd6ca);
+      border-radius: 10px;
+      background: #fff;
       color: var(--ink, #222027);
     }
 
-    .site-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-4, 1.25rem);
-      border-bottom: 1px solid var(--border, #d8d2c7);
-      margin-bottom: var(--space-5, 1.5rem);
-    }
-
-    .site-nav a {
-      padding: 0.65rem 0 0.75rem;
-      margin-bottom: -1px;
-      border-bottom: 2px solid transparent;
-      color: var(--muted, #5c5866);
-      font-size: 0.92rem;
-      text-decoration: none;
-    }
-
-    .site-nav a:hover {
-      color: var(--ink, #222027);
-      border-bottom-color: var(--border-strong, #b8b0a2);
-    }
-
-    .site-nav a[aria-current="page"] {
-      color: var(--purple, #5a3e85);
-      border-bottom-color: var(--purple, #5a3e85);
-      font-weight: 600;
-    }
-
+    /* KPIs com subtítulo inferior */
     .stats-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.2rem;
     }
 
     .stat-card {
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 8px);
-      padding: 0.85rem 1rem;
-      background: var(--surface, #fff);
+      background: var(--surface, #fbf9f5);
+      border: 1px solid var(--border, #e2ddd2);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.2rem;
+      gap: 0.25rem;
     }
 
-    .stat-card small {
-      color: var(--muted, #5c5866);
-      font-size: 0.8rem;
+    .stat-card small:first-child {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted, #625e6b);
     }
 
     .stat-card strong {
       font-family: var(--font-display, "Fjalla One", sans-serif);
       font-weight: 400;
-      font-size: 1.4rem;
-      color: var(--ink, #222027);
+      font-size: 2rem;
+      line-height: 1.05;
+      color: var(--green, #2c6b5a);
     }
 
+    .stat-card small:last-child {
+      color: var(--purple, #5a3e85);
+      font-size: 0.86rem;
+    }
+
+    /* Filtros */
     .reviews-toolbar {
       display: grid;
       grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
@@ -141,9 +267,9 @@
       width: 100%;
       flex: none;
       padding: 0.58rem 0.8rem;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 8px);
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #dcd6ca);
+      border-radius: 10px;
+      background: var(--surface, #fbf9f5);
       color: var(--ink, #222027);
       font-size: 0.92rem;
     }
@@ -166,50 +292,27 @@
     }
 
     .chip-btn {
-      border: 1px solid var(--border, #d8d2c7);
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #dcd6ca);
+      background: var(--surface, #fbf9f5);
       color: var(--ink, #222027);
       border-radius: 999px;
-      padding: 0.28rem 0.68rem;
+      padding: 0.28rem 0.72rem;
       font-size: 0.82rem;
       cursor: pointer;
     }
 
     .chip-btn.is-active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+      background: rgba(44, 107, 90, 0.16);
+      color: var(--green, #2c6b5a);
+      border-color: var(--green, #2c6b5a);
+      font-weight: 600;
     }
 
     .toolbar-right {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.5rem;
       align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .segmented {
-      display: inline-flex;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--surface, #fff);
-    }
-
-    .segmented button {
-      border: 0;
-      background: transparent;
-      color: var(--ink, #222027);
-      padding: 0.45rem 0.9rem;
-      cursor: pointer;
-      font-family: var(--font-sans, system-ui, sans-serif);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .segmented button[aria-pressed="true"] {
-      background: var(--accent);
-      color: var(--accent-ink);
     }
 
     .reviews-grid {
@@ -219,10 +322,10 @@
     }
 
     .review-card {
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 10px);
-      padding: 1rem 1.1rem;
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #e2ddd2);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      background: var(--surface, #fbf9f5);
       display: flex;
       flex-direction: column;
       gap: 0.65rem;
@@ -232,7 +335,7 @@
       margin: 0 0 0.2rem;
       font-family: var(--font-display, "Fjalla One", sans-serif);
       font-weight: 400;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       line-height: 1.15;
     }
 
@@ -246,8 +349,8 @@
     .badge {
       padding: 0.16rem 0.55rem;
       border-radius: 999px;
-      border: 1px solid var(--border, #d8d2c7);
-      background: var(--bg, #faf8f4);
+      border: 1px solid var(--border, #dcd6ca);
+      background: var(--bg, #f6f3ec);
       color: var(--ink, #222027);
       font-size: 0.77rem;
       display: inline-flex;
@@ -255,21 +358,9 @@
       gap: 0.25rem;
     }
 
-    .badge-gold {
-      background: #fdf6dc;
-      border-color: #d6b656;
-      color: #5a4300;
-    }
-
-    .badge-spoiler {
-      background: #fff3cd;
-      border-color: #e0b84c;
-      color: #5c4300;
-    }
-
-    .badge-tag {
-      cursor: pointer;
-    }
+    .badge-gold { background: #fdf6dc; border-color: #d6b656; color: #5a4300; }
+    .badge-spoiler { background: #fff3cd; border-color: #e0b84c; color: #5c4300; }
+    .badge-tag { cursor: pointer; }
 
     .review-actions {
       display: flex;
@@ -279,25 +370,17 @@
       align-items: center;
     }
 
-    .btn.sm {
-      padding: 0.45rem 0.85rem;
-      font-size: 0.84rem;
-    }
+    .btn.sm { padding: 0.45rem 0.85rem; font-size: 0.84rem; }
 
     .reviews-table-wrap {
       overflow-x: auto;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 10px);
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #e2ddd2);
+      border-radius: 14px;
+      background: var(--surface, #fbf9f5);
     }
 
-    .reviews-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .reviews-table th,
-    .reviews-table td {
+    .reviews-table { width: 100%; border-collapse: collapse; }
+    .reviews-table th, .reviews-table td {
       border-bottom: 1px solid var(--border, #e5e0d5);
       padding: 0.65rem 0.75rem;
       text-align: left;
@@ -308,82 +391,32 @@
       width: min(700px, 95vw);
       max-height: 92vh;
       overflow-y: auto;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: 12px;
+      border: 1px solid var(--border, #dcd6ca);
+      border-radius: 14px;
       padding: 1.25rem;
-      background: var(--surface, #fff);
+      background: var(--surface, #fbf9f5);
       color: var(--ink, #222027);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    .form-grid .full {
-      grid-column: 1 / -1;
-    }
-
-    .form-grid label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      font-size: 0.9rem;
-    }
-
-    .form-grid input,
-    .form-grid select,
-    .form-grid textarea {
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid label { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.9rem; }
+    .form-grid input, .form-grid select, .form-grid textarea {
       min-width: 0;
       width: 100%;
       padding: 0.55rem 0.75rem;
-      border: 1px solid var(--border, #d8d2c7);
-      border-radius: var(--radius-sm, 8px);
-      background: var(--surface, #fff);
+      border: 1px solid var(--border, #dcd6ca);
+      border-radius: 10px;
+      background: #fff;
       color: var(--ink, #222027);
       font-family: inherit;
     }
-
-    .inline-check {
-      flex-direction: row !important;
-      align-items: center;
-      gap: 0.45rem !important;
-    }
-
-    .inline-check input {
-      width: auto;
-    }
-
-    .criteria-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-    }
-
-    .template-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
-      margin-top: 0.25rem;
-    }
-
-    .writer-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted, #5c5866);
-      margin-top: 0.25rem;
-    }
-
-    .spoiler-box {
-      margin-top: 0.9rem;
-      padding: 0.85rem;
-      border: 1px dashed #d6b656;
-      border-radius: 8px;
-      background: #fffdf5;
-    }
+    .inline-check { flex-direction: row !important; align-items: center; gap: 0.45rem !important; }
+    .inline-check input { width: auto; }
+    .criteria-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .template-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.25rem; }
+    .writer-meta { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--muted, #625e6b); margin-top: 0.25rem; }
+    .spoiler-box { margin-top: 0.9rem; padding: 0.85rem; border: 1px dashed #d6b656; border-radius: 10px; background: #fffdf5; }
 
     .toast {
       position: fixed;
@@ -392,113 +425,127 @@
       background: var(--ink, #222027);
       color: #fff;
       padding: 0.7rem 1rem;
-      border-radius: 8px;
+      border-radius: 10px;
       display: none;
       z-index: 50;
     }
-
-    .toast.show {
-      display: block;
-    }
+    .toast.show { display: block; }
 
     @media (max-width: 960px) {
-      .reviews-toolbar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .reviews-toolbar input[type="search"] {
-        grid-column: 1 / -1;
-      }
-      .form-grid,
-      .criteria-grid {
-        grid-template-columns: 1fr;
-      }
+      .reviews-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reviews-toolbar input[type="search"] { grid-column: 1 / -1; }
+      .form-grid, .criteria-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="site-header">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge" aria-hidden="true">RL</span>
+        <span>Radar Literário</span>
+      </a>
+      <nav class="topnav" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./catalogo.html">Catálogo</a>
+        <a href="./desejos.html">Desejos</a>
+        <a href="./lidos-no-ano.html">Lidos no ano</a>
+        <a href="./resenhas.html" aria-current="page">Resenhas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
       <div>
-        <p class="eyebrow">Biblioteca Pessoal</p>
+        <p class="eyebrow-meta" id="eyebrowMeta">FIRESTORE · 0 LIDOS · 0 RESENHAS</p>
         <h1>Resenhas e Avaliações</h1>
-        <div class="auth-bar" id="authBar">
-          <span id="authStatus">Modo leitura</span>
-          <input id="authEmail" type="email" placeholder="E-mail do editor" autocomplete="username" />
-          <input id="authPassword" type="password" placeholder="Senha" autocomplete="current-password" />
-          <button id="btnLogin" type="button" class="btn alt sm">Entrar</button>
-          <button id="btnLogout" type="button" class="btn alt sm" style="display:none;">Sair</button>
-        </div>
       </div>
-      <div class="header-actions">
+      <div class="head-actions">
+        <div class="segmented" role="group" aria-label="Modo de visualização">
+          <button id="viewShelf" type="button" aria-pressed="true">Estante</button>
+          <button id="viewList" type="button" aria-pressed="false">Lista</button>
+        </div>
+        <button id="btnNewReview" type="button" class="btn-cta" data-write-only disabled>+ Nova resenha</button>
+      </div>
+    </div>
+
+    <section class="editor-strip" aria-label="Sessão do editor">
+      <span id="authStatus">Modo leitura</span>
+      <div class="auth-controls">
+        <input id="authEmail" type="email" placeholder="E-mail do editor" autocomplete="username" />
+        <input id="authPassword" type="password" placeholder="Senha" autocomplete="current-password" />
+        <button id="btnLogin" type="button" class="btn alt sm">Entrar</button>
+        <button id="btnLogout" type="button" class="btn alt sm" style="display:none;">Sair</button>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Resumo das resenhas">
+      <div class="stat-card">
+        <small>Lidos no catálogo</small>
+        <strong id="statReadCount">0</strong>
+        <small>prontos para resenhar</small>
+      </div>
+      <div class="stat-card">
+        <small>Com resenha escrita</small>
+        <strong id="statReviewedCount">0</strong>
+        <small id="statPendingLabel">pendentes</small>
+      </div>
+      <div class="stat-card">
+        <small>Nota média</small>
+        <strong id="statAvgRating">—</strong>
+        <small>avaliações registradas</small>
+      </div>
+      <div class="stat-card">
+        <small>Estante de ouro</small>
+        <strong id="statGoldCount">0</strong>
+        <small>destaques 5★ / favoritos</small>
+      </div>
+    </section>
+
+    <section class="reviews-toolbar" aria-label="Filtros principais">
+      <input id="searchInput" type="search" placeholder="Buscar por título, autor, tag ou trecho..." />
+      <select id="ratingFilter" aria-label="Filtrar por nota">
+        <option value="all">Todas as notas</option>
+        <option value="eq5">Exatamente 5★</option>
+        <option value="gte4">4★ ou mais</option>
+        <option value="gte3">3★ ou mais</option>
+        <option value="unrated">Sem nota</option>
+        <option value="reviewed">Apenas com resenha</option>
+        <option value="missing">Lidos sem resenha</option>
+      </select>
+      <select id="yearFilter" aria-label="Filtrar por ano">
+        <option value="all">Todos os anos</option>
+      </select>
+      <select id="spoilerFilter" aria-label="Filtrar spoilers">
+        <option value="all">Spoilers: todos</option>
+        <option value="safe">Sem spoiler</option>
+        <option value="spoilers">Com spoiler</option>
+      </select>
+      <select id="sortFilter" aria-label="Ordenar por">
+        <option value="updated">Atualizadas recentemente</option>
+        <option value="rating-desc">Maior nota</option>
+        <option value="rating-asc">Menor nota</option>
+        <option value="date-desc">Leitura mais recente</option>
+        <option value="title">Título (A–Z)</option>
+        <option value="author">Autor (A–Z)</option>
+      </select>
+    </section>
+
+    <section class="reviews-toolbar-sub">
+      <div id="tagChips" class="tag-chips" aria-label="Filtrar por tag"></div>
+      <div class="toolbar-right">
         <label class="btn alt sm" style="cursor:pointer;">
           Importar JSON
           <input id="importJsonInput" type="file" accept="application/json" hidden />
         </label>
         <button id="btnExportReviews" type="button" class="btn alt sm">Exportar JSON</button>
-        <button id="btnNewReview" type="button" class="btn sm" data-write-only disabled>+ Nova resenha</button>
+        <button id="btnClearFilters" type="button" class="btn alt sm">Limpar filtros</button>
       </div>
-    </header>
+    </section>
 
-    <nav class="site-nav" aria-label="Seções da biblioteca">
-      <a href="../index.html">Radar</a>
-      <a href="./catalogo.html">Catálogo</a>
-      <a href="./desejos.html">Desejos</a>
-      <a href="./lidos-no-ano.html">Lidos no ano</a>
-      <a href="./resenhas.html" aria-current="page">Resenhas</a>
-    </nav>
-
-    <main>
-      <section class="stats-strip" aria-label="Resumo das resenhas">
-        <div class="stat-card"><small>Lidos no catálogo</small><strong id="statReadCount">0</strong></div>
-        <div class="stat-card"><small>Com resenha escrita</small><strong id="statReviewedCount">0</strong></div>
-        <div class="stat-card"><small>Nota média</small><strong id="statAvgRating">—</strong></div>
-        <div class="stat-card"><small>Estante de ouro</small><strong id="statGoldCount">0</strong></div>
-        <div class="stat-card"><small>Tags em uso</small><strong id="statTagCount">0</strong></div>
-      </section>
-
-      <section class="reviews-toolbar" aria-label="Filtros principais">
-        <input id="searchInput" type="search" placeholder="Buscar por título, autor, tag ou trecho..." />
-        <select id="ratingFilter" aria-label="Filtrar por nota">
-          <option value="all">Todas as notas</option>
-          <option value="eq5">Exatamente 5★</option>
-          <option value="gte4">4★ ou mais</option>
-          <option value="gte3">3★ ou mais</option>
-          <option value="unrated">Sem nota</option>
-          <option value="reviewed">Apenas com resenha</option>
-          <option value="missing">Lidos sem resenha</option>
-        </select>
-        <select id="yearFilter" aria-label="Filtrar por ano">
-          <option value="all">Todos os anos</option>
-        </select>
-        <select id="spoilerFilter" aria-label="Filtrar spoilers">
-          <option value="all">Spoilers: todos</option>
-          <option value="safe">Sem spoiler</option>
-          <option value="spoilers">Com spoiler</option>
-        </select>
-        <select id="sortFilter" aria-label="Ordenar por">
-          <option value="updated">Atualizadas recentemente</option>
-          <option value="rating-desc">Maior nota</option>
-          <option value="rating-asc">Menor nota</option>
-          <option value="date-desc">Leitura mais recente</option>
-          <option value="title">Título (A–Z)</option>
-          <option value="author">Autor (A–Z)</option>
-        </select>
-      </section>
-
-      <section class="reviews-toolbar-sub">
-        <div id="tagChips" class="tag-chips" aria-label="Filtrar por tag"></div>
-        <div class="toolbar-right">
-          <div class="segmented" role="group" aria-label="Modo de visualização">
-            <button id="viewShelf" type="button" aria-pressed="true">Estante</button>
-            <button id="viewList" type="button" aria-pressed="false">Lista</button>
-          </div>
-          <button id="btnClearFilters" type="button" class="btn alt sm">Limpar filtros</button>
-        </div>
-      </section>
-
-      <section id="reviewsContainer" aria-live="polite">Carregando do Firestore...</section>
-    </main>
-  </div>
+    <section id="reviewsContainer" aria-live="polite">Carregando do Firestore...</section>
+  </main>
 
   <dialog id="reviewDialog" class="drawer-dialog">
     <form id="reviewForm" method="dialog">
@@ -633,6 +680,7 @@
     const $ = (id) => document.getElementById(id);
 
     const els = {
+      eyebrowMeta: $('eyebrowMeta'),
       authStatus: $('authStatus'),
       authEmail: $('authEmail'),
       authPassword: $('authPassword'),
@@ -641,9 +689,9 @@
       importJsonInput: $('importJsonInput'),
       statReadCount: $('statReadCount'),
       statReviewedCount: $('statReviewedCount'),
+      statPendingLabel: $('statPendingLabel'),
       statAvgRating: $('statAvgRating'),
       statGoldCount: $('statGoldCount'),
-      statTagCount: $('statTagCount'),
       searchInput: $('searchInput'),
       ratingFilter: $('ratingFilter'),
       yearFilter: $('yearFilter'),
@@ -715,7 +763,9 @@
     function applyAuthUi(user) {
       state.user = user;
       const logged = Boolean(user);
-      els.authStatus.textContent = logged ? `Editor: ${user.email}` : 'Modo leitura (faça login para editar)';
+      els.authStatus.textContent = logged
+        ? `Editor conectado: ${user.email}`
+        : 'Modo leitura — faça login para criar ou editar resenhas';
       els.authEmail.style.display = logged ? 'none' : '';
       els.authPassword.style.display = logged ? 'none' : '';
       els.btnLogin.style.display = logged ? 'none' : '';
@@ -804,7 +854,6 @@
       const allTags = [...new Set(entries.flatMap((e) => e.tags || []))].sort((a, b) =>
         a.localeCompare(b, 'pt-BR')
       );
-      els.statTagCount.textContent = allTags.length;
       els.tagsDatalist.innerHTML = allTags.map((t) => `<option value="${escapeHtml(t)}"></option>`).join('');
 
       els.tagChips.innerHTML = allTags.length
@@ -830,10 +879,7 @@
     }
 
     function openEditor(entry = null) {
-      if (!state.user) {
-        showToast('Faça login como editor para criar ou editar resenhas.');
-        return;
-      }
+      if (!state.user) return showToast('Faça login como editor para criar ou editar resenhas.');
       state.editingBookId = entry?.id || null;
       populateBookSelect(entry?.id || '');
       els.bookSelect.disabled = Boolean(entry);
@@ -924,15 +970,19 @@
       const entries = buildMergedEntries();
       const readCount = entries.filter((e) => e.book.status !== 'Resenha avulsa').length;
       const reviewed = entries.filter((e) => Boolean(e.body || e.spoilerNotes));
+      const pending = Math.max(0, readCount - reviewed.length);
       const rated = entries.filter((e) => e.rating > 0);
       const avg = rated.length
         ? (rated.reduce((acc, e) => acc + e.rating, 0) / rated.length).toFixed(2)
         : '—';
+      const goldCount = entries.filter((e) => e.gold).length;
 
+      els.eyebrowMeta.textContent = `FIRESTORE · ${readCount} LIDOS · ${reviewed.length} RESENHAS`;
       els.statReadCount.textContent = readCount;
       els.statReviewedCount.textContent = reviewed.length;
+      els.statPendingLabel.textContent = `${pending} pendentes`;
       els.statAvgRating.textContent = avg === '—' ? avg : `${avg}★`;
-      els.statGoldCount.textContent = entries.filter((e) => e.gold).length;
+      els.statGoldCount.textContent = goldCount;
 
       syncFilterOptions(entries);
 
@@ -1045,10 +1095,7 @@
 
     watchCollection(
       'catalogo',
-      (items) => {
-        state.books = items;
-        render();
-      },
+      (items) => { state.books = items; render(); },
       () => showToast('Erro ao carregar catálogo do Firestore.')
     );
 
@@ -1065,11 +1112,7 @@
 
     els.reviewsContainer.addEventListener('click', (ev) => {
       const tagBtn = ev.target.closest('button[data-filter-tag]');
-      if (tagBtn) {
-        state.tag = tagBtn.dataset.filterTag;
-        render();
-        return;
-      }
+      if (tagBtn) { state.tag = tagBtn.dataset.filterTag; render(); return; }
       const btn = ev.target.closest('button[data-action]');
       if (!btn) return;
       const entry = state.entries.find((item) => item.id === btn.dataset.id);
