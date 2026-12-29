@@ -749,6 +749,22 @@
       '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
     ];
 
+    const HEADER_MAP = {
+      autor: 'autor',
+      titulo: 'titulo',
+      pais: 'pais',
+      editora: 'editora',
+      lancamento: 'lancamento',
+      edicao: 'edicao',
+      paginas: 'paginas',
+      genero: 'genero',
+      formato: 'formato',
+      status: 'status',
+      avaliacao: 'avaliacao',
+      obs: 'obs',
+      observacoes: 'obs',
+    };
+
     let books = [];
     let currentUser = null;
     let viewMode = 'shelf';
@@ -772,6 +788,14 @@
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
 
+    const normalizeHeader = (h) =>
+      String(h ?? '')
+        .replace(/^\uFEFF/, '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+
     const normalizeKey = (s) =>
       String(s ?? '')
         .normalize('NFD')
@@ -779,6 +803,76 @@
         .toLowerCase()
         .replace(/\s+/g, ' ')
         .trim();
+
+    const parseIntOrNull = (val) => {
+      if (val === null || val === undefined) return null;
+      const s = String(val).trim();
+      if (!s || s === '-') return null;
+      const n = Number(s.replace(/[^\d-]/g, ''));
+      return Number.isFinite(n) ? n : null;
+    };
+
+    const parseRating = (val) => {
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return Math.max(0, Math.min(5, Math.round(val)));
+      }
+      const s = String(val ?? '').trim();
+      if (!s || s === '-') return 0;
+      const stars = (s.match(/★/g) || []).length;
+      if (stars > 0) return Math.min(5, stars);
+      const n = Number(s);
+      return Number.isFinite(n) ? Math.max(0, Math.min(5, Math.round(n))) : 0;
+    };
+
+    const splitCsvLine = (line) =>
+      line
+        .split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/)
+        .map((c) => c.replace(/^"|"$/g, '').replaceAll('""', '"').trim());
+
+    function normalizeBookPayload(raw, fallbackId) {
+      const rating = parseRating(raw.avaliacao);
+      const edicao = parseIntOrNull(raw.edicao);
+      const lancamento = parseIntOrNull(raw.lancamento);
+      const paginas = parseIntOrNull(raw.paginas);
+
+      return {
+        id: String(raw.id ?? fallbackId),
+        titulo: String(raw.titulo ?? '').trim(),
+        autor: String(raw.autor ?? '').trim(),
+        pais: String(raw.pais ?? '').trim(),
+        editora: String(raw.editora ?? '').trim(),
+        lancamento: lancamento ?? edicao,
+        edicao: edicao ?? lancamento,
+        paginas,
+        genero: String(raw.genero ?? '').trim(),
+        formato: String(raw.formato ?? '').trim(),
+        status: String(raw.status ?? '').trim(),
+        avaliacao: rating,
+        avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
+        obs: String(raw.obs ?? '').trim(),
+        tags: Array.isArray(raw.tags) ? raw.tags : [],
+      };
+    }
+
+    function parseCsvBooks(text) {
+      const rows = text
+        .replace(/^\uFEFF/, '')
+        .split(/\r?\n/)
+        .filter((l) => l.trim());
+      if (rows.length < 2) return [];
+
+      const headers = splitCsvLine(rows[0]).map(normalizeHeader);
+      return rows.slice(1).map((line, i) => {
+        const cols = splitCsvLine(line);
+        const raw = {};
+        headers.forEach((h, idx) => {
+          const field = HEADER_MAP[h];
+          if (!field) return;
+          raw[field] = cols[idx] ?? '';
+        });
+        return normalizeBookPayload(raw, Date.now() + i);
+      });
+    }
 
     function deduplicateBooks(list) {
       const seenIds = new Set();
@@ -1275,26 +1369,28 @@
       }
       const fd = new FormData(e.currentTarget);
       const existing = books.find((b) => String(b.id) === String(fd.get('id')));
-      const rating = Number(fd.get('avaliacao') || 0);
+      const payload = normalizeBookPayload(
+        {
+          id: fd.get('id') || String(Date.now()),
+          titulo: fd.get('titulo'),
+          autor: fd.get('autor'),
+          genero: fd.get('genero'),
+          edicao: fd.get('edicao'),
+          lancamento: existing?.lancamento ?? fd.get('edicao'),
+          status: fd.get('status'),
+          formato: fd.get('formato'),
+          editora: fd.get('editora'),
+          pais: fd.get('pais'),
+          paginas: fd.get('paginas'),
+          avaliacao: fd.get('avaliacao'),
+          obs: fd.get('obs'),
+          tags: existing?.tags ?? [],
+        },
+        Date.now()
+      );
 
       try {
-        await upsertDoc(COLLECTION, {
-          id: fd.get('id') || String(Date.now()),
-          titulo: String(fd.get('titulo') || '').trim(),
-          autor: String(fd.get('autor') || '').trim(),
-          genero: String(fd.get('genero') || '').trim(),
-          edicao: fd.get('edicao') ? Number(fd.get('edicao')) : null,
-          lancamento: existing?.lancamento ?? (fd.get('edicao') ? Number(fd.get('edicao')) : null),
-          status: String(fd.get('status') || '').trim(),
-          formato: String(fd.get('formato') || '').trim(),
-          editora: String(fd.get('editora') || '').trim(),
-          pais: String(fd.get('pais') || '').trim(),
-          paginas: fd.get('paginas') ? Number(fd.get('paginas')) : null,
-          avaliacao: rating,
-          avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
-          obs: String(fd.get('obs') || '').trim(),
-          tags: existing?.tags ?? [],
-        });
+        await upsertDoc(COLLECTION, payload);
         closeDrawer();
         showToast('Livro salvo no Firestore.');
       } catch (err) {
@@ -1311,11 +1407,26 @@
     });
 
     $('btnExportCsv').addEventListener('click', () => {
-      const headers = ['id', 'titulo', 'autor', 'genero', 'status', 'formato', 'editora', 'pais', 'edicao', 'paginas', 'avaliacao', 'obs'];
+      const headers = ['Autor', 'Título', 'País', 'Editora', 'Lançamento', 'Edição', 'Páginas', 'Gênero', 'Formato', 'Status', 'Avaliação', 'OBS'];
       const lines = [
         headers.join(','),
         ...books.map((b) =>
-          headers.map((h) => `"${String(b[h] ?? '').replaceAll('"', '""')}"`).join(',')
+          [
+            b.autor,
+            b.titulo,
+            b.pais,
+            b.editora,
+            b.lancamento ?? '',
+            b.edicao ?? '',
+            b.paginas ?? '',
+            b.genero,
+            b.formato,
+            b.status,
+            b.avaliacao_estrelas || '☆☆☆☆☆',
+            b.obs,
+          ]
+            .map((v) => `"${String(v ?? '').replaceAll('"', '""')}"`)
+            .join(',')
         ),
       ];
       const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
@@ -1338,19 +1449,19 @@
         let items = [];
         if (file.name.toLowerCase().endsWith('.json')) {
           const parsed = JSON.parse(text);
-          items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+          const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+          items = rawList.map((raw, i) => normalizeBookPayload(raw, Date.now() + i));
         } else {
-          const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
-          items = rows.slice(1).map((line, i) => {
-            const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map((c) => c.replace(/^"|"$/g, '').replaceAll('""', '"').trim());
-            return { id: String(Date.now() + i), titulo: cols[1] || cols[0] || '', autor: cols[2] || cols[1] || '', genero: cols[3] || '' };
-          });
+          items = parseCsvBooks(text);
         }
+
+        let sent = 0;
         for (const item of items) {
           if (!item.titulo && !item.autor) continue;
-          await upsertDoc(COLLECTION, { ...item, id: String(item.id || Date.now() + Math.random()) });
+          await upsertDoc(COLLECTION, item);
+          sent++;
         }
-        showToast(`${items.length} livros enviados ao Firestore.`);
+        showToast(`${sent} livros enviados ao Firestore.`);
       } catch (err) {
         showToast(err.message || 'Arquivo inválido.');
       }
@@ -1362,14 +1473,15 @@
       try {
         const res = await fetch(SEED_URL, { cache: 'no-store' });
         const parsed = await res.json();
-        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+        const rawList = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
         let added = 0;
-        for (const item of items) {
+        for (let i = 0; i < rawList.length; i++) {
+          const item = normalizeBookPayload(rawList[i], Date.now() + i);
           const exists = books.some(
             (b) => normalizeKey(b.titulo) === normalizeKey(item.titulo) && normalizeKey(b.autor) === normalizeKey(item.autor)
           );
           if (exists) continue;
-          await upsertDoc(COLLECTION, { ...item, id: String(item.id || Date.now() + added) });
+          await upsertDoc(COLLECTION, item);
           added++;
         }
         showToast(`Seed concluído: ${added} novos livros.`);
