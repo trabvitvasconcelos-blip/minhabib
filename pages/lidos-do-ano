@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lidos no ano — Radar Literário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <style>
+    .catalog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .goal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .goal-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+    }
+
+    .goal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .goal-controls input,
+    .goal-controls select {
+      min-width: 0;
+      width: auto;
+      padding: 0.4rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: var(--radius-pill);
+      background: var(--border);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+
+    .genre-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .genre-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .genre-bar {
+      display: flex;
+      height: 11px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: var(--border);
+      gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+
+    .genre-bar-seg {
+      height: 100%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .genre-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .genre-pill.is-active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .genre-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.48rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .year-inline-select {
+      width: auto;
+      min-width: 0;
+      padding: 0.24rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+    }
+
+    .list-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .list-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .list-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .list-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .th-filter-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .th-filter-btn:hover,
+    .th-filter-btn.is-filtered,
+    .th-filter-btn[aria-expanded="true"] {
+      color: var(--green);
+    }
+
+    .col-filter-menu {
+      position: fixed;
+      z-index: calc(var(--z-topbar) + 40);
+      width: 250px;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      padding: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .col-menu-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .col-menu-item:hover,
+    .col-menu-item.is-active {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .col-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.35rem 0;
+    }
+
+    .col-menu-search {
+      margin: 0 0.25rem 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .col-menu-values {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0 0.15rem;
+    }
+
+    .col-value-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.45rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .col-value-option input {
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .col-menu-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 0.4rem;
+      margin-top: 0.35rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: none;
+      justify-content: flex-end;
+      z-index: calc(var(--z-topbar) + 50);
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .drawer-panel input,
+    .drawer-panel select,
+    .drawer-panel textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.62rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .drawer-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .toast-msg {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: calc(var(--z-topbar) + 60);
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <span>Radar Literário</span>
+      </a>
+      <nav class="nav sans" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./catalogo.html">Catálogo</a>
+        <a href="./desejos.html">Desejos</a>
+        <a href="./lidos-no-ano.html" aria-current="page">Lidos no ano</a>
+        <a href="./resenhas.html">Resenhas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="catalog-header">
+      <div class="catalog-header-top">
+        <div>
+          <p class="eyebrow sans" id="yearKicker">RETROSPECTIVA · 2026</p>
+          <h1>Lidos no ano</h1>
+        </div>
+
+        <div class="catalog-actions sans">
+          <div class="view-switch" role="group" aria-label="Modo de visualização">
+            <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
+            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
+          </div>
+          <button id="btnOpenDrawer" class="btn" type="button">+ Registrar leitura</button>
+        </div>
+      </div>
+
+      <div class="stats-grid sans" aria-label="Resumo anual">
+        <div class="stat-card">
+          <span class="stat-label">Lidos no ano</span>
+          <strong class="stat-value" id="statCount">0</strong>
+          <span class="stat-sub" id="statGoalSub">meta de leitura</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Páginas</span>
+          <strong class="stat-value" id="statPages">0</strong>
+          <span class="stat-sub">concluídas no período</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Média</span>
+          <strong class="stat-value" id="statAvg">0.0</strong>
+          <span class="stat-sub">avaliação (0–5)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">5 estrelas</span>
+          <strong class="stat-value" id="statFive">0</strong>
+          <span class="stat-sub">favoritos do ano</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="goal-panel sans" aria-label="Meta anual de leitura">
+      <div class="goal-head">
+        <span id="goalSummary">Progresso da meta: 0 / 12 livros (0%)</span>
+        <div class="goal-controls">
+          <label for="yearSelect">Ano:</label>
+          <select id="yearSelect"></select>
+          <label for="goalInput">Meta:</label>
+          <input id="goalInput" type="number" min="1" max="500" style="width:78px;" />
+          <button id="btnSaveGoal" class="mini-btn" type="button">Salvar meta</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="goalFill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <section class="filter-panel sans" aria-label="Filtros dos lidos no ano">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label class="field-label" for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Título, autor, editora ou observação..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="genreSelect">Gênero</label>
+          <select id="genreSelect">
+            <option value="all">Todos os gêneros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="ratingSelect">Avaliação mínima</label>
+          <select id="ratingSelect">
+            <option value="0">Todas</option>
+            <option value="3">3+ estrelas</option>
+            <option value="4">4+ estrelas</option>
+            <option value="5">5 estrelas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <span class="muted" id="syncStatus">Sincronizado com o Catálogo</span>
+        <span class="muted" id="resultCounter">Exibindo 0 de 0</span>
+      </div>
+    </section>
+
+    <section class="genre-panel" aria-label="Distribuição por gênero no ano">
+      <div class="genre-panel-head">
+        <span><strong>Distribuição por gênero</strong> · Clique para filtrar</span>
+        <button id="btnClearFilters" class="mini-btn" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="genreBar" class="genre-bar"></div>
+      <div id="genrePills" class="genre-pills"></div>
+    </section>
+
+    <div class="sub-toolbar">
+      <span>Atribuição de ano fica salva localmente para cada livro marcado como <strong>Lido</strong>.</span>
+      <button id="btnExportYearJson" class="mini-btn" type="button">Exportar JSON do ano</button>
+    </div>
+
+    <section id="shelfGrid" class="book-grid" aria-label="Lidos no ano em estante"></section>
+
+    <section id="listView" class="list-table-wrap" aria-label="Lidos no ano em lista" hidden>
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="th-filter-btn" data-col="autor" data-type="text" aria-expanded="false">Autor <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="titulo" data-type="text" aria-expanded="false">Título <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="genero" data-type="text" aria-expanded="false">Gênero <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="paginas" data-type="number" aria-expanded="false">Páginas <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="avaliacao" data-type="number" aria-expanded="false">Avaliação <span aria-hidden="true">⇕</span></button></th>
+            <th>Ano</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </section>
+
+    <div id="colFilterMenu" class="col-filter-menu" role="menu" hidden>
+      <button type="button" class="col-menu-item" data-sort="asc">Classificar A a Z</button>
+      <button type="button" class="col-menu-item" data-sort="desc">Classificar Z a A</button>
+      <div class="col-menu-divider"></div>
+      <input id="colFilterSearch" type="search" class="col-menu-search" placeholder="Filtrar valores..." />
+      <div id="colFilterValues" class="col-menu-values"></div>
+      <div class="col-menu-foot">
+        <button type="button" id="btnClearColFilter" class="mini-btn">Limpar coluna</button>
+      </div>
+    </div>
+
+    <footer class="site-footer sans">
+      <span>Fonte: <code>localStorage</code> do Catálogo.</span>
+      <span id="footerCount">0 livros</span>
+    </footer>
+  </main>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <form id="readForm" class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Registrar leitura</h2>
+        <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="fTitulo">Título *</label>
+          <input id="fTitulo" name="titulo" type="text" required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="fAutor">Autor *</label>
+          <input id="fAutor" name="autor" type="text" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fGenero">Gênero</label>
+            <input id="fGenero" name="genero" type="text" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fAno">Ano de conclusão</label>
+            <input id="fAno" name="ano" type="number" min="1900" max="2100" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fPaginas">Páginas</label>
+            <input id="fPaginas" name="paginas" type="number" min="0" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fAvaliacao">Avaliação (0–5)</label>
+            <select id="fAvaliacao" name="avaliacao">
+              <option value="0">0 (☆☆☆☆☆)</option>
+              <option value="1">1 (★☆☆☆☆)</option>
+              <option value="2">2 (★★☆☆☆)</option>
+              <option value="3">3 (★★★☆☆)</option>
+              <option value="4">4 (★★★★☆)</option>
+              <option value="5">5 (★★★★★)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fObs">Observações</label>
+          <textarea id="fObs" name="obs" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <button id="btnCancelDrawer" class="mini-btn" type="button">Cancelar</button>
+        <button class="btn" type="submit">✓ Salvar no Catálogo</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast-msg" hidden></div>
+
+  <script type="module">
+    import { loadInitialBooks, filterBooks, upsertBook, nextBookId } from '../js/io.js';
+
+    const CATALOG_URL = '../data/catalogo.json';
+    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
+    const YEAR_MAP_KEY = 'biblioteca_pessoal_lidos_ano_v1';
+    const GOAL_KEY = 'biblioteca_pessoal_meta_anual_v1';
+    const CURRENT_YEAR = new Date().getFullYear();
+
+    const PALETTE = [
+      '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
+      '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
+    ];
+
+    let allBooks = [];
+    let yearMap = {};
+    let goals = {};
+    let selectedYear = CURRENT_YEAR;
+    let viewMode = 'shelf';
+    let activeGenre = 'all';
+    let minRating = 0;
+    let sortState = { key: null, dir: 'asc', type: 'text' };
+    let columnFilters = {};
+    let activeMenuCol = null;
+    let activeMenuType = 'text';
+    let activeMenuBtn = null;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (v) =>
+      String(v ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function loadJsonMap(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
+        return parsed && typeof parsed === 'object' ? parsed : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function getBookYear(book) {
+      const mapped = Number(yearMap[String(book.id)]);
+      if (Number.isFinite(mapped) && mapped > 0) return mapped;
+      return CURRENT_YEAR;
+    }
+
+    function getReadBooks() {
+      return allBooks.filter((b) => b.status === 'Lido');
+    }
+
+    function getYearBooks() {
+      return getReadBooks().filter((b) => getBookYear(b) === selectedYear);
+    }
+
+    function getGenreColor(genre) {
+      if (!genre || genre === 'Sem gênero') return '#9e9990';
+      let hash = 0;
+      for (let i = 0; i < genre.length; i++) hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
+      return PALETTE[hash % PALETTE.length];
+    }
+
+    function getGenreCounts(list) {
+      const map = new Map();
+      for (const b of list) {
+        const key = (b.genero || '').trim() || 'Sem gênero';
+        map.set(key, (map.get(key) || 0) + 1);
+      }
+      return [...map.entries()].sort((a, b) => {
+        if (a[0] === 'Sem gênero') return 1;
+        if (b[0] === 'Sem gênero') return -1;
+        return b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR');
+      });
+    }
+
+    function syncYearSelector() {
+      const years = new Set([CURRENT_YEAR, CURRENT_YEAR - 1]);
+      for (const b of getReadBooks()) years.add(getBookYear(b));
+      for (const y of Object.values(yearMap)) {
+        if (Number(y) > 0) years.add(Number(y));
+      }
+      const sorted = [...years].sort((a, b) => b - a);
+      $('yearSelect').innerHTML = sorted.map((y) => `<option value="${y}">${y}</option>`).join('');
+      if (!sorted.includes(selectedYear)) selectedYear = sorted[0] || CURRENT_YEAR;
+      $('yearSelect').value = String(selectedYear);
+      $('yearKicker').textContent = `RETROSPECTIVA · ${selectedYear}`;
+    }
+
+    function renderGoalAndStats(yearList) {
+      const goal = Math.max(1, Number(goals[selectedYear]) || 12);
+      $('goalInput').value = String(goal);
+      const count = yearList.length;
+      const pct = Math.min(100, Math.round((count / goal) * 100));
+      $('goalSummary').textContent = `Progresso da meta (${selectedYear}): ${count} / ${goal} livros (${pct}%)`;
+      $('goalFill').style.width = `${pct}%`;
+
+      const pages = yearList.reduce((sum, b) => sum + (Number(b.paginas) || 0), 0);
+      const rated = yearList.filter((b) => Number(b.avaliacao) > 0);
+      const avg = rated.length
+        ? (rated.reduce((sum, b) => sum + Number(b.avaliacao), 0) / rated.length).toFixed(1)
+        : '0.0';
+      const five = yearList.filter((b) => Number(b.avaliacao) === 5).length;
+
+      $('statCount').textContent = String(count);
+      $('statGoalSub').textContent = `${pct}% da meta (${goal})`;
+      $('statPages').textContent = pages.toLocaleString('pt-BR');
+      $('statAvg').textContent = avg;
+      $('statFive').textContent = String(five);
+      $('footerCount').textContent = `${count} lidos em ${selectedYear}`;
+    }
+
+    function syncGenreControls(yearList) {
+      const counts = getGenreCounts(yearList);
+      const sel = $('genreSelect');
+      sel.innerHTML =
+        `<option value="all">Todos os gêneros (${yearList.length})</option>` +
+        counts.map(([g, n]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${n})</option>`).join('');
+      sel.value = [...sel.options].some((o) => o.value === activeGenre) ? activeGenre : 'all';
+      activeGenre = sel.value;
+
+      const total = yearList.length || 1;
+      $('genreBar').innerHTML = counts
+        .map(([g, n]) => {
+          const pct = Math.max((n / total) * 100, 1.2);
+          return `<button type="button" class="genre-bar-seg" style="width:${pct}%;background:${getGenreColor(g)}" title="${escapeHtml(g)} (${n})" data-genre="${escapeHtml(g)}"></button>`;
+        })
+        .join('');
+
+      $('genrePills').innerHTML = counts
+        .map(([g, n]) => {
+          const active = activeGenre === g ? ' is-active' : '';
+          return `
+            <button type="button" class="genre-pill${active}" data-genre="${escapeHtml(g)}">
+              <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
+              <span>${escapeHtml(g)}</span>
+              <span class="muted">${n}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function getColValue(book, key) {
+      if (key === 'paginas' || key === 'avaliacao') return Number(book[key] || 0);
+      return String(book[key] ?? '').trim();
+    }
+
+    function getFilteredYearBooks(yearList) {
+      const rows = filterBooks(yearList, $('searchInput').value).filter((b) => {
+        if (activeGenre !== 'all') {
+          const g = (b.genero || '').trim() || 'Sem gênero';
+          if (g !== activeGenre) return false;
+        }
+        if (minRating > 0 && Number(b.avaliacao || 0) < minRating) return false;
+        for (const [col, set] of Object.entries(columnFilters)) {
+          if (set && set.size > 0 && !set.has(String(getColValue(b, col)))) return false;
+        }
+        return true;
+      });
+
+      if (sortState.key) {
+        const mult = sortState.dir === 'asc' ? 1 : -1;
+        rows.sort((a, b) => {
+          const va = getColValue(a, sortState.key);
+          const vb = getColValue(b, sortState.key);
+          if (sortState.type === 'number') return (Number(va) - Number(vb)) * mult;
+          return String(va).localeCompare(String(vb), 'pt-BR', { sensitivity: 'base' }) * mult;
+        });
+      }
+      return rows;
+    }
+
+    function syncTableHeadersState() {
+      $('listView').querySelectorAll('.th-filter-btn').forEach((btn) => {
+        const col = btn.dataset.col;
+        const hasFilter = Boolean(columnFilters[col]?.size);
+        const isSorted = sortState.key === col;
+        btn.classList.toggle('is-filtered', hasFilter || isSorted);
+        btn.setAttribute('aria-expanded', String(btn === activeMenuBtn && !$('colFilterMenu').hidden));
+        const icon = btn.querySelector('span[aria-hidden="true"]');
+        if (icon) icon.textContent = isSorted ? (sortState.dir === 'asc' ? '▲' : '▼') : (hasFilter ? '▾' : '⇕');
+      });
+    }
+
+    function renderViews(yearList) {
+      const filtered = getFilteredYearBooks(yearList);
+      $('resultCounter').textContent = `Exibindo ${filtered.length} de ${yearList.length}`;
+
+      const hasColFilter = Object.values(columnFilters).some((s) => s && s.size > 0);
+      $('btnClearFilters').hidden = !(
+        Boolean($('searchInput').value.trim()) ||
+        activeGenre !== 'all' ||
+        minRating > 0 ||
+        hasColFilter ||
+        Boolean(sortState.key)
+      );
+
+      $('btnViewShelf').setAttribute('aria-pressed', String(viewMode === 'shelf'));
+      $('btnViewList').setAttribute('aria-pressed', String(viewMode === 'list'));
+      $('shelfGrid').hidden = viewMode !== 'shelf';
+      $('listView').hidden = viewMode !== 'list';
+
+      if (viewMode !== 'list') closeColMenu();
+      syncTableHeadersState();
+
+      const yearOptions = [...new Set([CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2, selectedYear])]
+        .sort((a, b) => b - a);
+
+      if (!filtered.length) {
+        $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhum livro marcado como Lido neste ano.</p></div>';
+        $('listBody').innerHTML = '<tr><td colspan="6">Nenhum livro encontrado.</td></tr>';
+        return;
+      }
+
+      if (viewMode === 'shelf') {
+        $('shelfGrid').innerHTML = filtered
+          .map((b) => {
+            const g = (b.genero || '').trim() || 'Sem gênero';
+            const opts = yearOptions
+              .map((y) => `<option value="${y}" ${y === getBookYear(b) ? 'selected' : ''}>${y}</option>`)
+              .join('');
+            return `
+              <article class="book-card">
+                <div>
+                  <div class="book-top">
+                    <span class="badge purple">${escapeHtml(g)}</span>
+                    <select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão">${opts}</select>
+                  </div>
+                  <h2 class="book-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
+                  <p class="book-author">${escapeHtml(b.autor || '-')}</p>
+                  ${b.obs ? `<p class="book-obs">${escapeHtml(b.obs)}</p>` : ''}
+                </div>
+                <div class="book-meta sans">
+                  ${b.paginas ? `<span>${escapeHtml(b.paginas)} págs</span>` : ''}
+                  ${b.avaliacao_estrelas ? `<span class="book-stars">${escapeHtml(b.avaliacao_estrelas)}</span>` : ''}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      } else {
+        $('listBody').innerHTML = filtered
+          .map((b) => {
+            const g = (b.genero || '').trim() || 'Sem gênero';
+            const opts = yearOptions
+              .map((y) => `<option value="${y}" ${y === getBookYear(b) ? 'selected' : ''}>${y}</option>`)
+              .join('');
+            return `
+              <tr>
+                <td>${escapeHtml(b.autor || '-')}</td>
+                <td><strong>${escapeHtml(b.titulo || '(Sem título)')}</strong></td>
+                <td><span class="badge purple">${escapeHtml(g)}</span></td>
+                <td>${escapeHtml(b.paginas || '—')}</td>
+                <td class="book-stars">${escapeHtml(b.avaliacao_estrelas || '☆☆☆☆☆')}</td>
+                <td><select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão">${opts}</select></td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function renderAll() {
+      syncYearSelector();
+      const yearList = getYearBooks();
+      renderGoalAndStats(yearList);
+      syncGenreControls(yearList);
+      renderViews(yearList);
+    }
+
+    function closeColMenu() {
+      $('colFilterMenu').hidden = true;
+      activeMenuCol = null;
+      activeMenuBtn = null;
+      syncTableHeadersState();
+    }
+
+    function renderColMenuValues(filterText) {
+      const col = activeMenuCol;
+      if (!col) return;
+      const yearList = getYearBooks();
+      const q = filterText.trim().toLowerCase();
+      const selected = columnFilters[col] || new Set();
+      const distinct = [...new Set(yearList.map((b) => getColValue(b, col)).filter((v) => v !== '' && v !== 0))]
+        .map(String)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }))
+        .filter((v) => !q || v.toLowerCase().includes(q));
+
+      $('colFilterValues').innerHTML = distinct.length
+        ? distinct.map((v) => `
+            <label class="col-value-option">
+              <input type="checkbox" data-col-val="${escapeHtml(v)}" ${selected.has(v) ? 'checked' : ''} />
+              <span>${escapeHtml(v)}</span>
+            </label>`).join('')
+        : '<div class="muted" style="padding:0.4rem;">Sem valores</div>';
+    }
+
+    function openColMenu(btn) {
+      const col = btn.dataset.col;
+      const type = btn.dataset.type || 'text';
+      const menu = $('colFilterMenu');
+      if (activeMenuCol === col && !menu.hidden) return closeColMenu();
+
+      activeMenuCol = col;
+      activeMenuType = type;
+      activeMenuBtn = btn;
+
+      menu.querySelectorAll('[data-sort]').forEach((el) => {
+        el.classList.toggle('is-active', sortState.key === col && sortState.dir === el.dataset.sort);
+        el.textContent = type === 'number'
+          ? (el.dataset.sort === 'asc' ? 'Classificar menor → maior' : 'Classificar maior → menor')
+          : (el.dataset.sort === 'asc' ? 'Classificar A a Z' : 'Classificar Z a A');
+      });
+
+      $('colFilterSearch').value = '';
+      renderColMenuValues('');
+      const rect = btn.getBoundingClientRect();
+      menu.style.top = `${rect.bottom + 6}px`;
+      menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 265))}px`;
+      menu.hidden = false;
+      syncTableHeadersState();
+    }
+
+    function openDrawer() {
+      $('readForm').reset();
+      $('fAno').value = String(selectedYear);
+      $('drawerBackdrop').classList.add('is-open');
+      $('fTitulo').focus();
+    }
+
+    function closeDrawer() {
+      $('drawerBackdrop').classList.remove('is-open');
+    }
+
+    function handleYearChange(e) {
+      const sel = e.target.closest('select[data-year-id]');
+      if (!sel) return;
+      yearMap[sel.dataset.yearId] = Number(sel.value);
+      localStorage.setItem(YEAR_MAP_KEY, JSON.stringify(yearMap));
+      renderAll();
+      showToast(`Ano atualizado para ${sel.value}.`);
+    }
+
+    $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(getYearBooks()); });
+    $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(getYearBooks()); });
+    $('btnOpenDrawer').addEventListener('click', openDrawer);
+    $('btnCloseDrawer').addEventListener('click', closeDrawer);
+    $('btnCancelDrawer').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') closeDrawer(); });
+
+    $('yearSelect').addEventListener('change', (e) => {
+      selectedYear = Number(e.target.value) || CURRENT_YEAR;
+      activeGenre = 'all';
+      columnFilters = {};
+      renderAll();
+    });
+
+    $('btnSaveGoal').addEventListener('click', () => {
+      const val = Math.max(1, Number($('goalInput').value) || 12);
+      goals[selectedYear] = val;
+      localStorage.setItem(GOAL_KEY, JSON.stringify(goals));
+      renderGoalAndStats(getYearBooks());
+      showToast(`Meta de ${selectedYear} salva: ${val} livros.`);
+    });
+
+    $('searchInput').addEventListener('input', () => renderViews(getYearBooks()));
+    $('genreSelect').addEventListener('change', (e) => { activeGenre = e.target.value; renderAll(); });
+    $('ratingSelect').addEventListener('change', (e) => { minRating = Number(e.target.value) || 0; renderViews(getYearBooks()); });
+
+    $('btnClearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      activeGenre = 'all';
+      minRating = 0;
+      $('ratingSelect').value = '0';
+      columnFilters = {};
+      sortState = { key: null, dir: 'asc', type: 'text' };
+      closeColMenu();
+      renderAll();
+    });
+
+    const onGenreClick = (e) => {
+      const el = e.target.closest('[data-genre]');
+      if (!el) return;
+      activeGenre = activeGenre === el.dataset.genre ? 'all' : el.dataset.genre;
+      renderAll();
+    };
+    $('genreBar').addEventListener('click', onGenreClick);
+    $('genrePills').addEventListener('click', onGenreClick);
+
+    $('shelfGrid').addEventListener('change', handleYearChange);
+    $('listBody').addEventListener('change', handleYearChange);
+
+    $('listView').querySelector('thead').addEventListener('click', (e) => {
+      const btn = e.target.closest('.th-filter-btn');
+      if (btn) openColMenu(btn);
+    });
+
+    $('colFilterMenu').addEventListener('click', (e) => {
+      const sortBtn = e.target.closest('[data-sort]');
+      if (sortBtn && activeMenuCol) {
+        sortState = { key: activeMenuCol, dir: sortBtn.dataset.sort, type: activeMenuType };
+        renderViews(getYearBooks());
+        closeColMenu();
+        return;
+      }
+      const chk = e.target.closest('input[data-col-val]');
+      if (chk && activeMenuCol) {
+        const set = columnFilters[activeMenuCol] || new Set();
+        if (chk.checked) set.add(chk.dataset.colVal);
+        else set.delete(chk.dataset.colVal);
+        if (set.size) columnFilters[activeMenuCol] = set;
+        else delete columnFilters[activeMenuCol];
+        renderViews(getYearBooks());
+      }
+    });
+
+    $('colFilterSearch').addEventListener('input', (e) => renderColMenuValues(e.target.value));
+    $('btnClearColFilter').addEventListener('click', () => {
+      if (!activeMenuCol) return;
+      delete columnFilters[activeMenuCol];
+      if (sortState.key === activeMenuCol) sortState = { key: null, dir: 'asc', type: 'text' };
+      renderViews(getYearBooks());
+      closeColMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
+    });
+
+    $('readForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const rating = Number(fd.get('avaliacao') || 0);
+      const newId = nextBookId(allBooks);
+      const year = Number(fd.get('ano')) || selectedYear;
+
+      allBooks = upsertBook(allBooks, {
+        id: newId,
+        titulo: fd.get('titulo'),
+        autor: fd.get('autor'),
+        genero: fd.get('genero'),
+        paginas: fd.get('paginas'),
+        status: 'Lido',
+        avaliacao: rating,
+        avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
+        obs: fd.get('obs'),
+        tags: [],
+      });
+
+      yearMap[String(newId)] = year;
+      localStorage.setItem(YEAR_MAP_KEY, JSON.stringify(yearMap));
+      selectedYear = year;
+      closeDrawer();
+      renderAll();
+      showToast(`Leitura registrada em ${year}!`);
+    });
+
+    $('btnExportYearJson').addEventListener('click', () => {
+      const items = getYearBooks();
+      const blob = new Blob([JSON.stringify({ ano: selectedYear, total: items.length, items }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `lidos-${selectedYear}.json`;
+      a.click();
+    });
+
+    async function refreshCatalog() {
+      allBooks = await loadInitialBooks(CATALOG_URL, { forceReload: false });
+      renderAll();
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === CATALOG_KEY || e.key === YEAR_MAP_KEY || e.key === GOAL_KEY) {
+        yearMap = loadJsonMap(YEAR_MAP_KEY, {});
+        goals = loadJsonMap(GOAL_KEY, {});
+        refreshCatalog();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refreshCatalog();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeColMenu();
+      }
+    });
+
+    async function boot() {
+      yearMap = loadJsonMap(YEAR_MAP_KEY, {});
+      goals = loadJsonMap(GOAL_KEY, {});
+      try {
+        allBooks = await loadInitialBooks(CATALOG_URL, { forceReload: false });
+      } catch (err) {
+        console.error(err);
+        allBooks = [];
+        showToast('Falha ao carregar o catálogo.');
+      }
+      renderAll();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
