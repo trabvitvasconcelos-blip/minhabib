@@ -1,1 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desejos — Radar Literário</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fjalla+One&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+  <style>
+    .catalog-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .genre-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .genre-panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .genre-bar {
+      display: flex;
+      height: 11px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: var(--border);
+      gap: 2px;
+      margin-bottom: 0.85rem;
+    }
+
+    .genre-bar-seg {
+      height: 100%;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .genre-bar-seg:hover {
+      opacity: 0.82;
+    }
+
+    .genre-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .genre-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .genre-pill.is-active {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .genre-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 0.36rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.48rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--purple);
+      color: var(--purple);
+      background: var(--purple-soft);
+    }
+
+    .store-link {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .store-link:hover {
+      text-decoration: underline;
+    }
+
+    .price-tag {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badge.promo {
+      background: #e3f3ea;
+      border-color: #2c6b5a;
+      color: #1f5445;
+      font-weight: 600;
+    }
+
+    /* Modo Lista (tabela + menu embutido) */
+    .list-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    .list-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+    }
+
+    .list-table th {
+      text-align: left;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .list-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .list-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .th-filter-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .th-filter-btn:hover,
+    .th-filter-btn.is-filtered,
+    .th-filter-btn[aria-expanded="true"] {
+      color: var(--green);
+    }
+
+    .col-filter-menu {
+      position: fixed;
+      z-index: calc(var(--z-topbar) + 40);
+      width: 250px;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      padding: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+    }
+
+    .col-menu-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .col-menu-item:hover,
+    .col-menu-item.is-active {
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .col-menu-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.35rem 0;
+    }
+
+    .col-menu-search {
+      margin: 0 0.25rem 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .col-menu-values {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0 0.15rem;
+    }
+
+    .col-value-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.45rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .col-value-option:hover {
+      background: var(--bg);
+    }
+
+    .col-value-option input {
+      width: auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .col-menu-foot {
+      border-top: 1px solid var(--border);
+      padding-top: 0.4rem;
+      margin-top: 0.35rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Drawer lateral */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.38);
+      display: none;
+      justify-content: flex-end;
+      z-index: calc(var(--z-topbar) + 50);
+    }
+
+    .drawer-backdrop.is-open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: var(--space-5);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .drawer-panel input,
+    .drawer-panel select,
+    .drawer-panel textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 0.62rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+    }
+
+    .drawer-foot {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .toast-msg {
+      position: fixed;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      z-index: calc(var(--z-topbar) + 60);
+      background: var(--green);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-pill);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">RL</span>
+        <span>Radar Literário</span>
+      </a>
+      <nav class="nav sans" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./catalogo.html">Catálogo</a>
+        <a href="./desejos.html" aria-current="page">Desejos</a>
+        <a href="./lidos-no-ano.html">Lidos no ano</a>
+        <a href="./resenhas.html">Resenhas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="catalog-header">
+      <div class="catalog-header-top">
+        <div>
+          <p class="eyebrow sans" id="wishKicker">LISTA DE DESEJOS · 0 LIVROS</p>
+          <h1>Quero, mas não tenho</h1>
+        </div>
+
+        <div class="catalog-actions sans">
+          <div class="view-switch" role="group" aria-label="Modo de visualização">
+            <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
+            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
+          </div>
+          <button id="btnOpenDrawer" class="btn" type="button">+ Adicionar livro</button>
+        </div>
+      </div>
+
+      <div class="stats-grid sans" aria-label="Resumo da lista de desejos">
+        <div class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+          <span class="stat-sub">livros desejados</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Com link</span>
+          <strong class="stat-value" id="statLinks">0</strong>
+          <span class="stat-sub">prontos para compra</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Em promoção</span>
+          <strong class="stat-value" id="statPromo">0</strong>
+          <span class="stat-sub">abaixo do preço-alvo</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Orçamento alvo</span>
+          <strong class="stat-value" id="statBudget">R$ 0</strong>
+          <span class="stat-sub">soma dos tetos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filter-panel sans" aria-label="Filtros da lista de desejos">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label class="field-label" for="searchInput">Buscar</label>
+          <input id="searchInput" type="search" placeholder="Título, autor, gênero ou nota..." />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="genreSelect">Gênero</label>
+          <select id="genreSelect">
+            <option value="all">Todos os gêneros</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="prioritySelect">Prioridade</label>
+          <select id="prioritySelect">
+            <option value="all">Todas</option>
+            <option value="Alta">Alta</option>
+            <option value="Média">Média</option>
+            <option value="Baixa">Baixa</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-meta">
+        <div class="quick-chips">
+          <button type="button" class="chip" id="chipWithLink">Com link de compra</button>
+          <button type="button" class="chip" id="chipPromoOnly">Em promoção (≤ preço-alvo)</button>
+        </div>
+        <span class="muted" id="resultCounter">Exibindo 0 de 0</span>
+      </div>
+    </section>
+
+    <section class="genre-panel" aria-label="Distribuição por gênero">
+      <div class="genre-panel-head">
+        <span><strong>Distribuição por gênero</strong> · Clique em um gênero para filtrar</span>
+        <button id="btnClearFilters" class="mini-btn" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="genreBar" class="genre-bar"></div>
+      <div id="genrePills" class="genre-pills"></div>
+    </section>
+
+    <div class="sub-toolbar">
+      <span id="saveStatus">Base local · 0 desejos</span>
+      <div class="sub-actions">
+        <button id="btnExportJson" class="mini-btn" type="button">Exportar JSON</button>
+        <button id="btnExportCsv" class="mini-btn" type="button">Exportar CSV</button>
+        <label class="mini-btn" style="cursor:pointer;">
+          Importar JSON/CSV
+          <input id="importFileInput" type="file" accept=".json,.csv" hidden />
+        </label>
+      </div>
+    </div>
+
+    <!-- Visualização 1: Estante -->
+    <section id="shelfGrid" class="book-grid" aria-label="Desejos em estante"></section>
+
+    <!-- Visualização 2: Lista (com filtro/ordenação nas colunas) -->
+    <section id="listView" class="list-table-wrap" aria-label="Desejos em lista" hidden>
+      <table class="list-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="th-filter-btn" data-col="autor" data-type="text" aria-expanded="false">Autor <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="titulo" data-type="text" aria-expanded="false">Título <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="edicao" data-type="number" aria-expanded="false">Edição <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="onde_comprar" data-type="text" aria-expanded="false">Onde comprar <span aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="genero" data-type="text" aria-expanded="false">Gênero <span aria-hidden="true">⇕</span></button></th>
+            <th>Preço</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </section>
+
+    <div id="colFilterMenu" class="col-filter-menu" role="menu" hidden>
+      <button type="button" class="col-menu-item" data-sort="asc">Classificar A a Z</button>
+      <button type="button" class="col-menu-item" data-sort="desc">Classificar Z a A</button>
+      <div class="col-menu-divider"></div>
+      <input id="colFilterSearch" type="search" class="col-menu-search" placeholder="Filtrar valores..." />
+      <div id="colFilterValues" class="col-menu-values"></div>
+      <div class="col-menu-foot">
+        <button type="button" id="btnClearColFilter" class="mini-btn">Limpar coluna</button>
+      </div>
+    </div>
+
+    <footer class="site-footer sans">
+      <span>Salvo localmente em <code>localStorage</code>.</span>
+      <span id="footerCount">0 livros</span>
+    </footer>
+  </main>
+
+  <!-- Drawer lateral: Adicionar / Editar desejo -->
+  <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <form id="wishForm" class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">Adicionar livro</h2>
+        <button id="btnCloseDrawer" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <input id="wishId" name="id" type="hidden" />
+
+      <div class="field-grid">
+        <div class="field">
+          <label class="field-label" for="fTitulo">Título *</label>
+          <input id="fTitulo" name="titulo" type="text" required placeholder="Ex.: Cem anos de solidão" />
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fAutor">Autor *</label>
+          <input id="fAutor" name="autor" type="text" required placeholder="Ex.: Gabriel García Márquez" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fGenero">Gênero</label>
+            <input id="fGenero" name="genero" type="text" list="genreSuggestions" placeholder="Ex.: Biografia" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fEdicao">Edição (Ano)</label>
+            <input id="fEdicao" name="edicao" type="number" placeholder="Ex.: 2025" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fUrl">Onde comprar (URL)</label>
+          <input id="fUrl" name="onde_comprar" type="url" placeholder="https://www.amazon.com.br/..." />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fPrecoAlvo">Preço-alvo (R$)</label>
+            <input id="fPrecoAlvo" name="preco_alvo" type="number" step="0.01" min="0" placeholder="Ex.: 45.00" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="fPrecoAtual">Preço atual (R$)</label>
+            <input id="fPrecoAtual" name="preco_atual" type="number" step="0.01" min="0" placeholder="Ex.: 39.90" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="fPrioridade">Prioridade</label>
+            <select id="fPrioridade" name="prioridade">
+              <option value="Média">Média</option>
+              <option value="Alta">Alta</option>
+              <option value="Baixa">Baixa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="fFormato">Formato desejado</label>
+            <select id="fFormato" name="formato">
+              <option value="Tanto faz">Tanto faz</option>
+              <option value="Físico">Físico</option>
+              <option value="eBook">eBook</option>
+              <option value="Capa dura">Capa dura</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="fObs">Notas</label>
+          <textarea id="fObs" name="obs" rows="2" placeholder="Ex.: Esperar promoção, conferir edição..."></textarea>
+        </div>
+      </div>
+
+      <datalist id="genreSuggestions"></datalist>
+
+      <div class="drawer-foot">
+        <button id="btnCancelDrawer" class="mini-btn" type="button">Cancelar</button>
+        <button class="btn" type="submit">✓ Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast-msg" hidden></div>
+
+  <script type="module">
+    const WISH_KEY = 'biblioteca_pessoal_desejos_v1';
+    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
+
+    const SEED_WISHES = [
+      { id: 1, autor: 'Bill Gates', titulo: 'Código-fonte: como tudo começou', edicao: 2025, onde_comprar: 'https://www.amazon.com.br', genero: 'Biografia', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Físico', obs: '' },
+      { id: 2, autor: 'Márcio Pinheiro', titulo: 'Um Homem Chamado Opinião', edicao: 2026, onde_comprar: 'https://www.martinsfontespaulista.com.br', genero: 'Biografia', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Físico', obs: '' },
+      { id: 3, autor: 'Gabriel García Márquez', titulo: 'Cem anos de solidão', edicao: 2009, onde_comprar: 'https://www.amazon.com.br', genero: 'Clássicos', preco_alvo: null, preco_atual: null, prioridade: 'Alta', formato: 'Físico', obs: '' },
+      { id: 4, autor: 'Max Fisher', titulo: 'A máquina do caos: Como as redes sociais reprogramaram nossa mente e nosso mundo', edicao: 2023, onde_comprar: 'https://www.amazon.com.br', genero: 'Comunicação', preco_alvo: null, preco_atual: null, prioridade: 'Média', formato: 'Tanto faz', obs: '' },
+    ];
+
+    const PALETTE = [
+      '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
+      '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
+    ];
+
+    let wishes = [];
+    let viewMode = 'shelf';
+    let activeGenre = 'all';
+    let activePriority = 'all';
+    let onlyWithLink = false;
+    let onlyPromo = false;
+    let sortState = { key: null, dir: 'asc', type: 'text' };
+    let columnFilters = {};
+    let activeMenuCol = null;
+    let activeMenuType = 'text';
+    let activeMenuBtn = null;
+    let toastTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (v) =>
+      String(v ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+
+    const formatMoney = (v) => {
+      const n = Number(v);
+      return Number.isFinite(n) && n > 0 ? n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '';
+    };
+
+    const getDomain = (url) => {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch {
+        return url ? 'Ver link' : '';
+      }
+    };
+
+    const isPromo = (w) => {
+      const alvo = Number(w.preco_alvo);
+      const atual = Number(w.preco_atual);
+      return alvo > 0 && atual > 0 && atual <= alvo;
+    };
+
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+    }
+
+    function saveWishes() {
+      localStorage.setItem(WISH_KEY, JSON.stringify({ version: 1, items: wishes }));
+    }
+
+    function loadWishes() {
+      try {
+        const raw = localStorage.getItem(WISH_KEY);
+        if (!raw) return [...SEED_WISHES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : [...SEED_WISHES]);
+      } catch {
+        return [...SEED_WISHES];
+      }
+    }
+
+    function getGenreColor(genre) {
+      if (!genre || genre === 'Sem gênero') return '#9e9990';
+      let hash = 0;
+      for (let i = 0; i < genre.length; i++) hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
+      return PALETTE[hash % PALETTE.length];
+    }
+
+    function getGenreCounts() {
+      const map = new Map();
+      for (const w of wishes) {
+        const key = (w.genero || '').trim() || 'Sem gênero';
+        map.set(key, (map.get(key) || 0) + 1);
+      }
+      return [...map.entries()].sort((a, b) => {
+        if (a[0] === 'Sem gênero') return 1;
+        if (b[0] === 'Sem gênero') return -1;
+        return b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR');
+      });
+    }
+
+    function getColValue(item, key) {
+      if (key === 'edicao') return Number(item.edicao || 0);
+      if (key === 'onde_comprar') return getDomain(item.onde_comprar);
+      return String(item[key] ?? '').trim();
+    }
+
+    function renderStats() {
+      const withLink = wishes.filter((w) => String(w.onde_comprar || '').trim()).length;
+      const promos = wishes.filter(isPromo).length;
+      const budget = wishes.reduce((sum, w) => sum + (Number(w.preco_alvo) || 0), 0);
+
+      $('wishKicker').textContent = `LISTA DE DESEJOS · ${wishes.length} LIVROS · ${withLink} COM LINK`;
+      $('statTotal').textContent = String(wishes.length);
+      $('statLinks').textContent = String(withLink);
+      $('statPromo').textContent = String(promos);
+      $('statBudget').textContent = budget > 0 ? budget.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }) : 'R$ 0';
+      $('saveStatus').textContent = `Base local · ${wishes.length} desejos`;
+      $('footerCount').textContent = `${wishes.length} livros`;
+    }
+
+    function syncGenreControls() {
+      const counts = getGenreCounts();
+      const sel = $('genreSelect');
+      sel.innerHTML =
+        `<option value="all">Todos os gêneros (${wishes.length})</option>` +
+        counts.map(([g, n]) => `<option value="${escapeHtml(g)}">${escapeHtml(g)} (${n})</option>`).join('');
+      sel.value = [...sel.options].some((o) => o.value === activeGenre) ? activeGenre : 'all';
+      activeGenre = sel.value;
+
+      $('genreSuggestions').innerHTML = counts
+        .filter(([g]) => g !== 'Sem gênero')
+        .map(([g]) => `<option value="${escapeHtml(g)}"></option>`)
+        .join('');
+    }
+
+    function renderGenreDistribution() {
+      const counts = getGenreCounts();
+      const total = wishes.length || 1;
+      $('genreBar').innerHTML = counts
+        .map(([g, n]) => {
+          const pct = Math.max((n / total) * 100, 1.2);
+          return `<button type="button" class="genre-bar-seg" style="width:${pct}%;background:${getGenreColor(g)}" title="${escapeHtml(g)} (${n})" data-genre="${escapeHtml(g)}"></button>`;
+        })
+        .join('');
+
+      $('genrePills').innerHTML = counts
+        .map(([g, n]) => {
+          const active = activeGenre === g ? ' is-active' : '';
+          return `
+            <button type="button" class="genre-pill${active}" data-genre="${escapeHtml(g)}">
+              <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
+              <span>${escapeHtml(g)}</span>
+              <span class="muted">${n}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function getFiltered() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const rows = wishes.filter((w) => {
+        if (q) {
+          const hay = [w.titulo, w.autor, w.genero, w.obs, getDomain(w.onde_comprar)].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        if (activeGenre !== 'all') {
+          const g = (w.genero || '').trim() || 'Sem gênero';
+          if (g !== activeGenre) return false;
+        }
+        if (activePriority !== 'all' && w.prioridade !== activePriority) return false;
+        if (onlyWithLink && !String(w.onde_comprar || '').trim()) return false;
+        if (onlyPromo && !isPromo(w)) return false;
+
+        for (const [col, set] of Object.entries(columnFilters)) {
+          if (set && set.size > 0 && !set.has(String(getColValue(w, col)))) return false;
+        }
+        return true;
+      });
+
+      if (sortState.key) {
+        const mult = sortState.dir === 'asc' ? 1 : -1;
+        rows.sort((a, b) => {
+          const va = getColValue(a, sortState.key);
+          const vb = getColValue(b, sortState.key);
+          if (sortState.type === 'number') return (Number(va) - Number(vb)) * mult;
+          return String(va).localeCompare(String(vb), 'pt-BR', { sensitivity: 'base' }) * mult;
+        });
+      }
+      return rows;
+    }
+
+    function syncTableHeadersState() {
+      $('listView').querySelectorAll('.th-filter-btn').forEach((btn) => {
+        const col = btn.dataset.col;
+        const hasFilter = Boolean(columnFilters[col]?.size);
+        const isSorted = sortState.key === col;
+        btn.classList.toggle('is-filtered', hasFilter || isSorted);
+        btn.setAttribute('aria-expanded', String(btn === activeMenuBtn && !$('colFilterMenu').hidden));
+        const icon = btn.querySelector('span[aria-hidden="true"]');
+        if (icon) icon.textContent = isSorted ? (sortState.dir === 'asc' ? '▲' : '▼') : (hasFilter ? '▾' : '⇕');
+      });
+    }
+
+    function renderViews() {
+      const list = getFiltered();
+      $('resultCounter').textContent = `Exibindo ${list.length} de ${wishes.length}`;
+      $('chipWithLink').classList.toggle('is-active', onlyWithLink);
+      $('chipPromoOnly').classList.toggle('is-active', onlyPromo);
+
+      const hasColFilter = Object.values(columnFilters).some((s) => s && s.size > 0);
+      const hasFilter =
+        Boolean($('searchInput').value.trim()) ||
+        activeGenre !== 'all' ||
+        activePriority !== 'all' ||
+        onlyWithLink ||
+        onlyPromo ||
+        hasColFilter ||
+        Boolean(sortState.key);
+      $('btnClearFilters').hidden = !hasFilter;
+
+      $('btnViewShelf').setAttribute('aria-pressed', String(viewMode === 'shelf'));
+      $('btnViewList').setAttribute('aria-pressed', String(viewMode === 'list'));
+      $('shelfGrid').hidden = viewMode !== 'shelf';
+      $('listView').hidden = viewMode !== 'list';
+
+      if (viewMode !== 'list') closeColMenu();
+      syncTableHeadersState();
+
+      if (!list.length) {
+        $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhum livro encontrado.</p></div>';
+        $('listBody').innerHTML = '<tr><td colspan="7">Nenhum livro encontrado.</td></tr>';
+        return;
+      }
+
+      if (viewMode === 'shelf') {
+        $('shelfGrid').innerHTML = list
+          .map((w) => {
+            const g = (w.genero || '').trim() || 'Sem gênero';
+            const promo = isPromo(w);
+            const domain = getDomain(w.onde_comprar);
+            const priceLine = [
+              formatMoney(w.preco_atual) ? `Atual: ${formatMoney(w.preco_atual)}` : '',
+              formatMoney(w.preco_alvo) ? `Alvo: ${formatMoney(w.preco_alvo)}` : '',
+            ].filter(Boolean).join(' · ');
+
+            return `
+              <article class="book-card" data-id="${escapeHtml(w.id)}">
+                <div>
+                  <div class="book-top">
+                    <div class="card-actions">
+                      <span class="badge purple">${escapeHtml(g)}</span>
+                      ${promo ? '<span class="badge promo">Em promoção!</span>' : ''}
+                    </div>
+                    <div class="card-actions">
+                      <button class="icon-btn" type="button" data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo">✓</button>
+                      <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar">✎</button>
+                      <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir">🗑</button>
+                    </div>
+                  </div>
+                  <h2 class="book-title">${escapeHtml(w.titulo)}</h2>
+                  <p class="book-author">${escapeHtml(w.autor)}</p>
+                  ${w.obs ? `<p class="book-obs">${escapeHtml(w.obs)}</p>` : ''}
+                </div>
+                <div class="book-meta sans">
+                  ${w.edicao ? `<span>Ed. ${escapeHtml(w.edicao)}</span>` : ''}
+                  ${priceLine ? `<span class="price-tag">${escapeHtml(priceLine)}</span>` : ''}
+                  ${domain ? `<a class="store-link" href="${escapeHtml(w.onde_comprar)}" target="_blank" rel="noopener noreferrer">${escapeHtml(domain)} ↗</a>` : '<span>Sem link</span>'}
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      } else {
+        $('listBody').innerHTML = list
+          .map((w) => {
+            const g = (w.genero || '').trim() || 'Sem gênero';
+            const domain = getDomain(w.onde_comprar);
+            const promo = isPromo(w);
+            const priceTxt = formatMoney(w.preco_atual) || formatMoney(w.preco_alvo) || '—';
+
+            return `
+              <tr data-id="${escapeHtml(w.id)}">
+                <td>${escapeHtml(w.autor)}</td>
+                <td><strong>${escapeHtml(w.titulo)}</strong> ${promo ? '<span class="badge promo">Promo</span>' : ''}</td>
+                <td>${escapeHtml(w.edicao || '—')}</td>
+                <td>${domain ? `<a class="store-link" href="${escapeHtml(w.onde_comprar)}" target="_blank" rel="noopener noreferrer">${escapeHtml(domain)} ↗</a>` : '—'}</td>
+                <td><span class="badge purple">${escapeHtml(g)}</span></td>
+                <td class="price-tag">${escapeHtml(priceTxt)}</td>
+                <td>
+                  <div class="card-actions">
+                    <button class="icon-btn" type="button" data-action="bought" data-id="${escapeHtml(w.id)}" title="Comprei! Mover para o Catálogo">✓</button>
+                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(w.id)}" title="Editar">✎</button>
+                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(w.id)}" title="Excluir">🗑</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    function renderAll() {
+      renderStats();
+      syncGenreControls();
+      renderGenreDistribution();
+      renderViews();
+    }
+
+    function closeColMenu() {
+      $('colFilterMenu').hidden = true;
+      activeMenuCol = null;
+      activeMenuBtn = null;
+      syncTableHeadersState();
+    }
+
+    function renderColMenuValues(filterText) {
+      const col = activeMenuCol;
+      if (!col) return;
+      const q = filterText.trim().toLowerCase();
+      const selected = columnFilters[col] || new Set();
+      const distinct = [...new Set(wishes.map((w) => getColValue(w, col)).filter((v) => v !== '' && v !== 0))]
+        .map(String)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }))
+        .filter((v) => !q || v.toLowerCase().includes(q));
+
+      $('colFilterValues').innerHTML = distinct.length
+        ? distinct.map((v) => `
+            <label class="col-value-option">
+              <input type="checkbox" data-col-val="${escapeHtml(v)}" ${selected.has(v) ? 'checked' : ''} />
+              <span>${escapeHtml(v)}</span>
+            </label>`).join('')
+        : '<div class="muted" style="padding:0.4rem;">Sem valores</div>';
+    }
+
+    function openColMenu(btn) {
+      const col = btn.dataset.col;
+      const type = btn.dataset.type || 'text';
+      const menu = $('colFilterMenu');
+      if (activeMenuCol === col && !menu.hidden) return closeColMenu();
+
+      activeMenuCol = col;
+      activeMenuType = type;
+      activeMenuBtn = btn;
+
+      menu.querySelectorAll('[data-sort]').forEach((el) => {
+        el.classList.toggle('is-active', sortState.key === col && sortState.dir === el.dataset.sort);
+        el.textContent = type === 'number'
+          ? (el.dataset.sort === 'asc' ? 'Classificar menor → maior' : 'Classificar maior → menor')
+          : (el.dataset.sort === 'asc' ? 'Classificar A a Z' : 'Classificar Z a A');
+      });
+
+      $('colFilterSearch').value = '';
+      renderColMenuValues('');
+      const rect = btn.getBoundingClientRect();
+      menu.style.top = `${rect.bottom + 6}px`;
+      menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 265))}px`;
+      menu.hidden = false;
+      syncTableHeadersState();
+    }
+
+    function openDrawer(item = null) {
+      const form = $('wishForm');
+      $('drawerTitle').textContent = item ? 'Editar livro' : 'Adicionar livro';
+      form.elements.id.value = item ? String(item.id) : String(Date.now());
+      form.elements.titulo.value = item?.titulo ?? '';
+      form.elements.autor.value = item?.autor ?? '';
+      form.elements.genero.value = item?.genero ?? '';
+      form.elements.edicao.value = item?.edicao ?? '';
+      form.elements.onde_comprar.value = item?.onde_comprar ?? '';
+      form.elements.preco_alvo.value = item?.preco_alvo ?? '';
+      form.elements.preco_atual.value = item?.preco_atual ?? '';
+      form.elements.prioridade.value = item?.prioridade ?? 'Média';
+      form.elements.formato.value = item?.formato ?? 'Tanto faz';
+      form.elements.obs.value = item?.obs ?? '';
+      $('drawerBackdrop').classList.add('is-open');
+      form.elements.titulo.focus();
+    }
+
+    function closeDrawer() {
+      $('wishForm').reset();
+      $('drawerBackdrop').classList.remove('is-open');
+    }
+
+    function moveToCatalog(wish) {
+      try {
+        const raw = localStorage.getItem(CATALOG_KEY);
+        const parsed = raw ? JSON.parse(raw) : { version: 1, items: [] };
+        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+        const nextId = items.reduce((m, b) => Math.max(m, Number(b?.id) || 0), 0) + 1;
+        items.unshift({
+          id: nextId,
+          autor: wish.autor,
+          titulo: wish.titulo,
+          pais: '',
+          editora: '',
+          lancamento: wish.edicao || null,
+          edicao: wish.edicao || null,
+          paginas: null,
+          genero: wish.genero || '',
+          formato: wish.formato === 'Tanto faz' ? '' : (wish.formato || ''),
+          status: 'Quero Ler',
+          avaliacao: 0,
+          avaliacao_estrelas: '☆☆☆☆☆',
+          obs: wish.obs || '',
+          tags: [],
+        });
+        localStorage.setItem(CATALOG_KEY, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items }));
+        wishes = wishes.filter((w) => String(w.id) !== String(wish.id));
+        saveWishes();
+        renderAll();
+        showToast('Movido para o Catálogo!');
+      } catch {
+        showToast('Não foi possível mover para o Catálogo.');
+      }
+    }
+
+    function handleActionClick(e) {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const item = wishes.find((w) => String(w.id) === String(btn.dataset.id));
+      if (!item) return;
+
+      if (btn.dataset.action === 'edit') openDrawer(item);
+      if (btn.dataset.action === 'bought') moveToCatalog(item);
+      if (btn.dataset.action === 'delete') {
+        wishes = wishes.filter((w) => String(w.id) !== String(item.id));
+        saveWishes();
+        renderAll();
+        showToast('Removido da lista.');
+      }
+    }
+
+    function handleGenreClick(e) {
+      const el = e.target.closest('[data-genre]');
+      if (!el) return;
+      activeGenre = activeGenre === el.dataset.genre ? 'all' : el.dataset.genre;
+      renderAll();
+    }
+
+    $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
+    $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
+    $('btnOpenDrawer').addEventListener('click', () => openDrawer(null));
+    $('btnCloseDrawer').addEventListener('click', closeDrawer);
+    $('btnCancelDrawer').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', (e) => { if (e.target.id === 'drawerBackdrop') closeDrawer(); });
+
+    $('searchInput').addEventListener('input', renderViews);
+    $('genreSelect').addEventListener('change', (e) => { activeGenre = e.target.value; renderAll(); });
+    $('prioritySelect').addEventListener('change', (e) => { activePriority = e.target.value; renderViews(); });
+    $('chipWithLink').addEventListener('click', () => { onlyWithLink = !onlyWithLink; renderViews(); });
+    $('chipPromoOnly').addEventListener('click', () => { onlyPromo = !onlyPromo; renderViews(); });
+
+    $('btnClearFilters').addEventListener('click', () => {
+      $('searchInput').value = '';
+      activeGenre = 'all';
+      activePriority = 'all';
+      $('prioritySelect').value = 'all';
+      onlyWithLink = false;
+      onlyPromo = false;
+      columnFilters = {};
+      sortState = { key: null, dir: 'asc', type: 'text' };
+      closeColMenu();
+      renderAll();
+    });
+
+    $('genreBar').addEventListener('click', handleGenreClick);
+    $('genrePills').addEventListener('click', handleGenreClick);
+    $('shelfGrid').addEventListener('click', handleActionClick);
+    $('listBody').addEventListener('click', handleActionClick);
+
+    $('listView').querySelector('thead').addEventListener('click', (e) => {
+      const btn = e.target.closest('.th-filter-btn');
+      if (btn) openColMenu(btn);
+    });
+
+    $('colFilterMenu').addEventListener('click', (e) => {
+      const sortBtn = e.target.closest('[data-sort]');
+      if (sortBtn && activeMenuCol) {
+        sortState = { key: activeMenuCol, dir: sortBtn.dataset.sort, type: activeMenuType };
+        renderViews();
+        closeColMenu();
+        return;
+      }
+      const chk = e.target.closest('input[data-col-val]');
+      if (chk && activeMenuCol) {
+        const set = columnFilters[activeMenuCol] || new Set();
+        if (chk.checked) set.add(chk.dataset.colVal);
+        else set.delete(chk.dataset.colVal);
+        if (set.size) columnFilters[activeMenuCol] = set;
+        else delete columnFilters[activeMenuCol];
+        renderViews();
+      }
+    });
+
+    $('colFilterSearch').addEventListener('input', (e) => renderColMenuValues(e.target.value));
+    $('btnClearColFilter').addEventListener('click', () => {
+      if (!activeMenuCol) return;
+      delete columnFilters[activeMenuCol];
+      if (sortState.key === activeMenuCol) sortState = { key: null, dir: 'asc', type: 'text' };
+      renderViews();
+      closeColMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
+    });
+
+    $('wishForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.currentTarget);
+      const id = fd.get('id');
+      const record = {
+        id: Number(id) || Date.now(),
+        titulo: String(fd.get('titulo') || '').trim(),
+        autor: String(fd.get('autor') || '').trim(),
+        genero: String(fd.get('genero') || '').trim(),
+        edicao: fd.get('edicao') ? Number(fd.get('edicao')) : null,
+        onde_comprar: String(fd.get('onde_comprar') || '').trim(),
+        preco_alvo: fd.get('preco_alvo') ? Number(fd.get('preco_alvo')) : null,
+        preco_atual: fd.get('preco_atual') ? Number(fd.get('preco_atual')) : null,
+        prioridade: String(fd.get('prioridade') || 'Média'),
+        formato: String(fd.get('formato') || 'Tanto faz'),
+        obs: String(fd.get('obs') || '').trim(),
+      };
+
+      const exists = wishes.some((w) => String(w.id) === String(record.id));
+      wishes = exists
+        ? wishes.map((w) => (String(w.id) === String(record.id) ? record : w))
+        : [record, ...wishes];
+
+      saveWishes();
+      closeDrawer();
+      renderAll();
+      showToast('Desejo salvo.');
+    });
+
+    $('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ total: wishes.length, version: 1, items: wishes }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'desejos.json';
+      a.click();
+    });
+
+    $('btnExportCsv').addEventListener('click', () => {
+      const headers = ['Autor', 'Título', 'Edição', 'Onde comprar', 'Gênero', 'Preço Alvo', 'Preço Atual', 'Prioridade', 'Formato', 'OBS'];
+      const lines = [
+        headers.join(','),
+        ...wishes.map((w) =>
+          [w.autor, w.titulo, w.edicao ?? '', w.onde_comprar, w.genero, w.preco_alvo ?? '', w.preco_atual ?? '', w.prioridade, w.formato, w.obs]
+            .map((v) => `"${String(v ?? '').replaceAll('"', '""')}"`)
+            .join(',')
+        ),
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'desejos.csv';
+      a.click();
+    });
+
+    $('importFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        if (file.name.toLowerCase().endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+          if (!arr.length) throw new Error('JSON sem itens.');
+          wishes = arr.map((w, i) => ({ ...w, id: w.id ?? i + 1 }));
+        } else {
+          const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+          const dataRows = rows.slice(1);
+          wishes = dataRows.map((line, i) => {
+            const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map((c) => c.replace(/^"|"$/g, '').replaceAll('""', '"').trim());
+            return {
+              id: i + 1,
+              autor: cols[0] || '',
+              titulo: cols[1] || '',
+              edicao: cols[2] ? Number(cols[2]) : null,
+              onde_comprar: cols[3] || '',
+              genero: cols[4] || '',
+              preco_alvo: cols[5] ? Number(cols[5]) : null,
+              preco_atual: cols[6] ? Number(cols[6]) : null,
+              prioridade: cols[7] || 'Média',
+              formato: cols[8] || 'Tanto faz',
+              obs: cols[9] || '',
+            };
+          }).filter((w) => w.titulo || w.autor);
+        }
+        saveWishes();
+        renderAll();
+        showToast('Lista importada!');
+      } catch (err) {
+        showToast(err.message || 'Erro ao importar.');
+      }
+      e.target.value = '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeColMenu();
+      }
+    });
+
+    wishes = loadWishes();
+    renderAll();
+  </script>
+</body>
+</html>
