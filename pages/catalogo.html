@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estante — Biblioteca Pessoal</title>
+  <title>Estante — Entre Páginas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -11,6 +11,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="../css/token.css" />
+  <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/pages.css" />
   <style>
     :root {
@@ -21,6 +22,40 @@
       --shelf-border: var(--border, #e2ddd3);
       --shelf-accent: var(--green, #6b4423);
       --shelf-accent-ink: #ffffff;
+    }
+
+    .site-nav {
+      max-width: var(--container-max, 1180px);
+      margin: var(--space-4, 1.25rem) auto 0;
+      padding: 0 var(--space-4, 1.25rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.88rem;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      color: var(--shelf-muted);
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      padding: 0.42rem 0.82rem;
+      border-radius: 999px;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .site-nav a:hover {
+      color: var(--shelf-ink);
+      border-color: var(--shelf-accent);
+    }
+
+    .site-nav a[aria-current="page"] {
+      background: var(--shelf-accent);
+      border-color: var(--shelf-accent);
+      color: var(--shelf-accent-ink);
+      font-weight: 600;
     }
 
     .shelf-shell {
@@ -245,7 +280,7 @@
       border: 0;
       padding: 0;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.15s ease;
     }
 
     .genre-bar-seg:hover {
@@ -403,8 +438,9 @@
       color: var(--shelf-ink);
     }
 
-    /* Modo Lista (tabela) */
+    /* Modo Lista (tabela + menu embutido de coluna) */
     .list-table-wrap {
+      position: relative;
       background: var(--shelf-surface);
       border: 1px solid var(--shelf-border);
       border-radius: 14px;
@@ -437,6 +473,118 @@
 
     .list-table tr:last-child td {
       border-bottom: 0;
+    }
+
+    .th-filter-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .th-filter-btn:hover,
+    .th-filter-btn.is-filtered,
+    .th-filter-btn[aria-expanded="true"] {
+      color: var(--shelf-accent);
+    }
+
+    .th-icon {
+      font-size: 0.85rem;
+      opacity: 0.75;
+    }
+
+    .col-filter-menu {
+      position: fixed;
+      z-index: 95;
+      width: 245px;
+      max-height: 340px;
+      display: flex;
+      flex-direction: column;
+      background: var(--shelf-surface);
+      border: 1px solid var(--shelf-border);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+      padding: 0.35rem;
+      font-family: var(--font-sans, system-ui, sans-serif);
+      font-size: 0.86rem;
+    }
+
+    .col-menu-item {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--shelf-ink);
+      padding: 0.52rem 0.65rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .col-menu-item:hover,
+    .col-menu-item.is-active {
+      background: var(--green-soft, rgba(107, 68, 35, 0.12));
+      color: var(--shelf-accent);
+      font-weight: 600;
+    }
+
+    .col-menu-divider {
+      height: 1px;
+      background: var(--shelf-border);
+      margin: 0.35rem 0;
+    }
+
+    .col-menu-search {
+      margin: 0 0.25rem 0.4rem;
+      padding: 0.42rem 0.55rem;
+      border-radius: 7px;
+      border: 1px solid var(--shelf-border);
+      background: var(--shelf-bg);
+      color: var(--shelf-ink);
+      font-size: 0.82rem;
+    }
+
+    .col-menu-values {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0 0.15rem;
+    }
+
+    .col-value-option {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.45rem;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--shelf-ink);
+    }
+
+    .col-value-option:hover {
+      background: var(--shelf-bg);
+    }
+
+    .col-value-option input {
+      width: auto;
+      margin: 0;
+    }
+
+    .col-menu-foot {
+      border-top: 1px solid var(--shelf-border);
+      padding-top: 0.4rem;
+      margin-top: 0.35rem;
+      display: flex;
+      justify-content: flex-end;
     }
 
     /* Drawer lateral de Adicionar / Editar livro */
@@ -550,6 +698,7 @@
     <a href="./lidos-no-ano.html">Lidos no ano</a>
     <a href="./resenhas.html">Resenhas</a>
   </nav>
+
   <main class="shelf-shell">
     <p class="shelf-kicker" id="shelfKicker">ESTANTE PESSOAL · CARREGANDO...</p>
 
@@ -620,22 +769,34 @@
     <!-- Visualização 1: Estante (cards) -->
     <section id="shelfGrid" class="shelf-grid" aria-label="Estante em grade"></section>
 
-    <!-- Visualização 2: Lista (tabela) -->
+    <!-- Visualização 2: Lista (tabela com filtros por coluna) -->
     <section id="listView" class="list-table-wrap" aria-label="Estante em lista" hidden>
       <table class="list-table">
         <thead>
           <tr>
-            <th>Título</th>
-            <th>Autor</th>
-            <th>Gênero</th>
-            <th>Status / Formato</th>
-            <th>Edição</th>
+            <th><button type="button" class="th-filter-btn" data-col="autor" data-type="text" aria-expanded="false">Autor <span class="th-icon" aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="titulo" data-type="text" aria-expanded="false">Título <span class="th-icon" aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="edicao" data-type="number" aria-expanded="false">Edição <span class="th-icon" aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="formato" data-type="text" aria-expanded="false">Formato <span class="th-icon" aria-hidden="true">⇕</span></button></th>
+            <th><button type="button" class="th-filter-btn" data-col="genero" data-type="text" aria-expanded="false">Gênero <span class="th-icon" aria-hidden="true">⇕</span></button></th>
             <th>Ações</th>
           </tr>
         </thead>
         <tbody id="listBody"></tbody>
       </table>
     </section>
+
+    <!-- Menu suspenso de ordenação e filtro por coluna -->
+    <div id="colFilterMenu" class="col-filter-menu" role="menu" hidden>
+      <button type="button" class="col-menu-item" data-sort="asc">Classificar A a Z</button>
+      <button type="button" class="col-menu-item" data-sort="desc">Classificar Z a A</button>
+      <div class="col-menu-divider"></div>
+      <input id="colFilterSearch" type="search" class="col-menu-search" placeholder="Filtrar valores..." />
+      <div id="colFilterValues" class="col-menu-values"></div>
+      <div class="col-menu-foot">
+        <button type="button" id="btnClearColFilter" class="mini-btn">Limpar coluna</button>
+      </div>
+    </div>
   </main>
 
   <!-- Drawer lateral: Adicionar / Editar livro -->
@@ -761,6 +922,11 @@
     let activeGenre = 'all';
     let secondaryField = 'status';
     let secondaryValue = 'all';
+    let sortState = { key: null, dir: 'asc', type: 'text' };
+    let columnFilters = {};
+    let activeMenuCol = null;
+    let activeMenuType = 'text';
+    let activeMenuBtn = null;
     let toastTimer = null;
 
     const $ = (id) => document.getElementById(id);
@@ -799,6 +965,11 @@
         if (b[0] === 'Sem gênero') return -1;
         return b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR');
       });
+    }
+
+    function getColValue(book, key) {
+      if (key === 'edicao') return Number(book.edicao || book.lancamento || 0);
+      return String(book[key] ?? '').trim();
     }
 
     function renderHeaderMeta() {
@@ -871,7 +1042,7 @@
 
     function getFilteredBooks() {
       const q = $('searchInput').value;
-      return filterBooks(books, q).filter((b) => {
+      const rows = filterBooks(books, q).filter((b) => {
         if (activeGenre !== 'all') {
           const g = (b.genero || '').trim() || 'Sem gênero';
           if (g !== activeGenre) return false;
@@ -880,7 +1051,40 @@
           const v = String(b[secondaryField] ?? '').trim();
           if (v !== secondaryValue) return false;
         }
+        for (const [col, set] of Object.entries(columnFilters)) {
+          if (set && set.size > 0) {
+            const val = String(getColValue(b, col));
+            if (!set.has(val)) return false;
+          }
+        }
         return true;
+      });
+
+      if (sortState.key) {
+        const mult = sortState.dir === 'asc' ? 1 : -1;
+        rows.sort((a, b) => {
+          const va = getColValue(a, sortState.key);
+          const vb = getColValue(b, sortState.key);
+          if (sortState.type === 'number') return (Number(va) - Number(vb)) * mult;
+          return String(va).localeCompare(String(vb), 'pt-BR', { sensitivity: 'base' }) * mult;
+        });
+      }
+
+      return rows;
+    }
+
+    function syncTableHeadersState() {
+      $('listView').querySelectorAll('.th-filter-btn').forEach((btn) => {
+        const col = btn.dataset.col;
+        const hasFilter = Boolean(columnFilters[col]?.size);
+        const isSorted = sortState.key === col;
+        btn.classList.toggle('is-filtered', hasFilter || isSorted);
+        btn.setAttribute('aria-expanded', String(btn === activeMenuBtn && !$('colFilterMenu').hidden));
+
+        const icon = btn.querySelector('.th-icon');
+        if (!icon) return;
+        if (isSorted) icon.textContent = sortState.dir === 'asc' ? '▲' : '▼';
+        else icon.textContent = hasFilter ? '▾' : '⇕';
       });
     }
 
@@ -888,13 +1092,22 @@
       const filtered = getFilteredBooks();
       $('resultCounter').textContent = `Exibindo ${filtered.length} de ${books.length}`;
 
-      const hasFilter = Boolean($('searchInput').value.trim()) || activeGenre !== 'all' || secondaryValue !== 'all';
+      const hasColFilter = Object.values(columnFilters).some((s) => s && s.size > 0);
+      const hasFilter =
+        Boolean($('searchInput').value.trim()) ||
+        activeGenre !== 'all' ||
+        secondaryValue !== 'all' ||
+        hasColFilter ||
+        Boolean(sortState.key);
       $('btnClearFilters').hidden = !hasFilter;
 
       $('btnViewShelf').setAttribute('aria-pressed', String(viewMode === 'shelf'));
       $('btnViewList').setAttribute('aria-pressed', String(viewMode === 'list'));
       $('shelfGrid').hidden = viewMode !== 'shelf';
       $('listView').hidden = viewMode !== 'list';
+
+      if (viewMode !== 'list') closeColMenu();
+      syncTableHeadersState();
 
       if (!filtered.length) {
         $('shelfGrid').innerHTML = '<div class="shelf-card">Nenhum livro encontrado para os filtros atuais.</div>';
@@ -932,19 +1145,19 @@
         $('listBody').innerHTML = filtered
           .map((b) => {
             const g = (b.genero || '').trim() || 'Sem gênero';
-            const statusFmt = [b.status, b.formato].filter(Boolean).join(' · ') || '—';
+            const fmt = b.formato || '—';
             return `
               <tr data-id="${escapeHtml(b.id)}">
-                <td><strong>${escapeHtml(b.titulo || '(Sem título)')}</strong></td>
                 <td>${escapeHtml(b.autor || '-')}</td>
+                <td><strong>${escapeHtml(b.titulo || '(Sem título)')}</strong></td>
+                <td>${escapeHtml(b.edicao || b.lancamento || '—')}</td>
+                <td>${escapeHtml(fmt)}</td>
                 <td>
                   <span class="shelf-card-badge">
                     <span class="genre-dot" style="background:${getGenreColor(g)}"></span>
                     ${escapeHtml(g)}
                   </span>
                 </td>
-                <td>${escapeHtml(statusFmt)}</td>
-                <td>${escapeHtml(b.edicao || '—')}</td>
                 <td>
                   <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
                   <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
@@ -962,6 +1175,72 @@
       syncSecondaryControls();
       renderGenreDistribution();
       renderViews();
+    }
+
+    function closeColMenu() {
+      $('colFilterMenu').hidden = true;
+      activeMenuCol = null;
+      activeMenuBtn = null;
+      syncTableHeadersState();
+    }
+
+    function renderColMenuValues(filterText) {
+      const col = activeMenuCol;
+      if (!col) return;
+      const q = filterText.trim().toLowerCase();
+      const selected = columnFilters[col] || new Set();
+
+      const distinct = [...new Set(books.map((b) => getColValue(b, col)).filter((v) => v !== '' && v !== 0))]
+        .map(String)
+        .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }))
+        .filter((v) => !q || v.toLowerCase().includes(q));
+
+      $('colFilterValues').innerHTML = distinct.length
+        ? distinct
+            .map((v) => {
+              const checked = selected.has(v) ? 'checked' : '';
+              return `
+                <label class="col-value-option">
+                  <input type="checkbox" data-col-val="${escapeHtml(v)}" ${checked} />
+                  <span>${escapeHtml(v)}</span>
+                </label>
+              `;
+            })
+            .join('')
+        : '<div style="padding:0.4rem;color:var(--shelf-muted);">Sem valores</div>';
+    }
+
+    function openColMenu(btn) {
+      const col = btn.dataset.col;
+      const type = btn.dataset.type || 'text';
+      const menu = $('colFilterMenu');
+
+      if (activeMenuCol === col && !menu.hidden) {
+        closeColMenu();
+        return;
+      }
+
+      activeMenuCol = col;
+      activeMenuType = type;
+      activeMenuBtn = btn;
+
+      menu.querySelectorAll('[data-sort]').forEach((el) => {
+        el.classList.toggle('is-active', sortState.key === col && sortState.dir === el.dataset.sort);
+        el.textContent =
+          type === 'number'
+            ? (el.dataset.sort === 'asc' ? 'Classificar menor → maior' : 'Classificar maior → menor')
+            : (el.dataset.sort === 'asc' ? 'Classificar A a Z' : 'Classificar Z a A');
+      });
+
+      $('colFilterSearch').value = '';
+      renderColMenuValues('');
+
+      const rect = btn.getBoundingClientRect();
+      const left = Math.min(rect.left, window.innerWidth - 260);
+      menu.style.top = `${rect.bottom + 6}px`;
+      menu.style.left = `${Math.max(8, left)}px`;
+      menu.hidden = false;
+      syncTableHeadersState();
     }
 
     function openDrawer(book = null) {
@@ -1012,7 +1291,6 @@
       renderAll();
     }
 
-    // Eventos
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
 
@@ -1039,6 +1317,9 @@
       $('searchInput').value = '';
       activeGenre = 'all';
       secondaryValue = 'all';
+      columnFilters = {};
+      sortState = { key: null, dir: 'asc', type: 'text' };
+      closeColMenu();
       renderAll();
     });
 
@@ -1046,6 +1327,47 @@
     $('genrePills').addEventListener('click', handleGenreClick);
     $('shelfGrid').addEventListener('click', handleActionClick);
     $('listBody').addEventListener('click', handleActionClick);
+
+    $('listView').querySelector('thead').addEventListener('click', (e) => {
+      const btn = e.target.closest('.th-filter-btn');
+      if (btn) openColMenu(btn);
+    });
+
+    $('colFilterMenu').addEventListener('click', (e) => {
+      const sortBtn = e.target.closest('[data-sort]');
+      if (sortBtn && activeMenuCol) {
+        sortState = { key: activeMenuCol, dir: sortBtn.dataset.sort, type: activeMenuType };
+        renderViews();
+        closeColMenu();
+        return;
+      }
+
+      const chk = e.target.closest('input[data-col-val]');
+      if (chk && activeMenuCol) {
+        const set = columnFilters[activeMenuCol] || new Set();
+        if (chk.checked) set.add(chk.dataset.colVal);
+        else set.delete(chk.dataset.colVal);
+        if (set.size) columnFilters[activeMenuCol] = set;
+        else delete columnFilters[activeMenuCol];
+        renderViews();
+      }
+    });
+
+    $('colFilterSearch').addEventListener('input', (e) => renderColMenuValues(e.target.value));
+
+    $('btnClearColFilter').addEventListener('click', () => {
+      if (!activeMenuCol) return;
+      delete columnFilters[activeMenuCol];
+      if (sortState.key === activeMenuCol) sortState = { key: null, dir: 'asc', type: 'text' };
+      renderViews();
+      closeColMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) {
+        closeColMenu();
+      }
+    });
 
     $('bookForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1106,7 +1428,10 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeDrawer();
+      if (e.key === 'Escape') {
+        closeDrawer();
+        closeColMenu();
+      }
     });
 
     async function boot() {
