@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estante - Biblioteca Pessoal</title>
+  <title>Catálogo — Radar Literário</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -204,7 +204,6 @@
       background: var(--purple-soft);
     }
 
-    /* Modo Lista (tabela + menu embutido) */
     .list-table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -348,7 +347,6 @@
       justify-content: flex-end;
     }
 
-    /* Drawer lateral de Adicionar / Editar livro */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -553,10 +551,8 @@
       </div>
     </div>
 
-    <!-- Visualização 1: Estante -->
     <section id="shelfGrid" class="book-grid" aria-label="Catálogo em estante"></section>
 
-    <!-- Visualização 2: Lista -->
     <section id="listView" class="list-table-wrap" aria-label="Catálogo em lista" hidden>
       <table class="list-table">
         <thead>
@@ -590,7 +586,6 @@
     </footer>
   </main>
 
-  <!-- Drawer lateral: Adicionar / Editar livro -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <form id="bookForm" class="drawer-panel">
       <div class="drawer-head">
@@ -702,6 +697,8 @@
     } from '../js/io.js';
 
     const CATALOG_URL = '../data/catalogo.json';
+    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
+    const WISH_KEY = 'biblioteca_pessoal_desejos_v1';
     const PALETTE = [
       '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
       '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
@@ -728,6 +725,32 @@
         .replaceAll('>', '&gt;')
         .replaceAll('"', '&quot;');
 
+    const normalizeKey = (s) =>
+      String(s ?? '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    // Evita duplicatas por id ou por (titulo + autor) quando um item vem de Desejos
+    function deduplicateBooks(list) {
+      const seenIds = new Set();
+      const seenTitleAuthor = new Set();
+      const out = [];
+
+      for (const b of list) {
+        const idKey = b?.id !== undefined && b?.id !== null ? String(b.id) : '';
+        const taKey = `${normalizeKey(b?.titulo)}::${normalizeKey(b?.autor)}`;
+        if (idKey && seenIds.has(idKey)) continue;
+        if (b?.titulo && seenTitleAuthor.has(taKey)) continue;
+        if (idKey) seenIds.add(idKey);
+        if (b?.titulo) seenTitleAuthor.add(taKey);
+        out.push(b);
+      }
+      return out;
+    }
+
     function showToast(msg) {
       const el = $('toast');
       el.textContent = msg;
@@ -739,9 +762,7 @@
     function getGenreColor(genre) {
       if (!genre || genre === 'Sem gênero') return '#9e9990';
       let hash = 0;
-      for (let i = 0; i < genre.length; i++) {
-        hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
-      }
+      for (let i = 0; i < genre.length; i++) hash = (hash * 31 + genre.charCodeAt(i)) >>> 0;
       return PALETTE[hash % PALETTE.length];
     }
 
@@ -1083,6 +1104,16 @@
       renderAll();
     }
 
+    async function syncFromStorage({ notifyIfImported = false } = {}) {
+      const prevCount = books.length;
+      const loaded = await loadInitialBooks(CATALOG_URL, { forceReload: false });
+      books = deduplicateBooks(loaded);
+      renderAll();
+      if (notifyIfImported && books.length > prevCount) {
+        showToast('Novo livro adquirido importado de Desejos.');
+      }
+    }
+
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
     $('btnOpenDrawer').addEventListener('click', () => openDrawer(null));
@@ -1185,6 +1216,7 @@
         },
         { onQuotaError: () => showToast('Limite do navegador atingido.') }
       );
+      books = deduplicateBooks(books);
       closeDrawer();
       renderAll();
       showToast('Livro salvo.');
@@ -1196,7 +1228,7 @@
       const file = e.target.files?.[0];
       if (!file) return;
       try {
-        books = await importBooksFile(file);
+        books = deduplicateBooks(await importBooksFile(file));
         renderAll();
         showToast('Arquivo importado.');
       } catch (err) {
@@ -1206,15 +1238,32 @@
     });
 
     $('btnReloadBase').addEventListener('click', async () => {
-      books = await loadInitialBooks(CATALOG_URL, { forceReload: true });
+      books = deduplicateBooks(await loadInitialBooks(CATALOG_URL, { forceReload: true }));
       renderAll();
       showToast('Catálogo recarregado.');
     });
 
     $('btnResetBase').addEventListener('click', async () => {
-      books = await resetCatalogToBase(CATALOG_URL);
+      books = deduplicateBooks(await resetCatalogToBase(CATALOG_URL));
       renderAll();
       showToast('Base restaurada.');
+    });
+
+    // Sincronização automática entre abas (Desejos -> Catálogo)
+    window.addEventListener('storage', (e) => {
+      if (e.key === CATALOG_KEY) {
+        syncFromStorage({ notifyIfImported: true });
+      } else if (e.key === WISH_KEY) {
+        syncFromStorage({ notifyIfImported: false });
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') syncFromStorage();
+    });
+
+    window.addEventListener('focus', () => {
+      syncFromStorage();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1227,7 +1276,8 @@
     async function boot() {
       const forceReload = new URLSearchParams(location.search).get('reload') === '1';
       try {
-        books = await loadInitialBooks(CATALOG_URL, { forceReload });
+        const loaded = await loadInitialBooks(CATALOG_URL, { forceReload });
+        books = deduplicateBooks(loaded);
       } catch (err) {
         console.error(err);
         books = [];
