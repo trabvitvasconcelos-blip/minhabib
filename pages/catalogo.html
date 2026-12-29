@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estante - Biblioteca Pessoal</title>
+  <title>Catálogo — Radar Literário</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -44,6 +44,39 @@
     .view-btn[aria-pressed="true"] {
       background: var(--green-soft);
       color: var(--green);
+    }
+
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .auth-form input {
+      min-width: 170px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
     }
 
     .secondary-group {
@@ -177,10 +210,17 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
+    .mini-btn:hover:not(:disabled) {
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green);
+    }
+
+    .mini-btn:disabled,
+    .btn:disabled,
+    .icon-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .card-actions {
@@ -198,7 +238,7 @@
       cursor: pointer;
     }
 
-    .icon-btn:hover {
+    .icon-btn:hover:not(:disabled) {
       border-color: var(--purple);
       color: var(--purple);
       background: var(--purple-soft);
@@ -454,7 +494,7 @@
     <section class="catalog-header">
       <div class="catalog-header-top">
         <div>
-          <p class="eyebrow sans" id="shelfKicker">ESTANTE PESSOAL · CARREGANDO...</p>
+          <p class="eyebrow sans" id="shelfKicker">FIREBASE FIRESTORE · CONECTANDO...</p>
           <h1>Catálogo</h1>
         </div>
 
@@ -463,15 +503,25 @@
             <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
             <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
           </div>
-          <button id="btnOpenDrawer" class="btn" type="button">+ Adicionar livro</button>
+          <button id="btnOpenDrawer" class="btn" type="button" disabled>+ Adicionar livro</button>
         </div>
+      </div>
+
+      <div class="auth-bar" aria-label="Sessão do editor">
+        <span id="authStatus">Modo leitura · Faça login para editar o catálogo.</span>
+        <form id="authLoginForm" class="auth-form">
+          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+          <input id="authPassword" type="password" placeholder="Senha" required />
+          <button type="submit" class="mini-btn">Entrar</button>
+        </form>
+        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
       </div>
 
       <div class="stats-grid sans" aria-label="Estatísticas do catálogo">
         <div class="stat-card">
           <span class="stat-label">Total</span>
           <strong class="stat-value" id="statTotal">0</strong>
-          <span class="stat-sub">livros na base</span>
+          <span class="stat-sub">livros na nuvem</span>
         </div>
         <div class="stat-card">
           <span class="stat-label">Lidos</span>
@@ -538,7 +588,7 @@
     </section>
 
     <div class="sub-toolbar">
-      <span id="saveStatus">Pronto</span>
+      <span id="saveStatus">Sincronizando com Firestore...</span>
       <div class="sub-actions">
         <button id="btnExportJson" class="mini-btn" type="button">Exportar JSON</button>
         <button id="btnExportCsv" class="mini-btn" type="button">Exportar CSV</button>
@@ -546,8 +596,7 @@
           Importar JSON/CSV
           <input id="importFileInput" type="file" accept=".json,.csv" hidden />
         </label>
-        <button id="btnReloadBase" class="mini-btn" type="button">Recarregar</button>
-        <button id="btnResetBase" class="mini-btn" type="button">Resetar base</button>
+        <button id="btnImportSeed" class="mini-btn" type="button" disabled>Importar seed JSON</button>
       </div>
     </div>
 
@@ -581,7 +630,7 @@
     </div>
 
     <footer class="site-footer sans">
-      <span>Dados salvos localmente em <code>localStorage</code>.</span>
+      <span>Sincronizado em tempo real via Firebase Firestore.</span>
       <span id="footerCount">0 livros</span>
     </footer>
   </main>
@@ -685,26 +734,23 @@
 
   <script type="module">
     import {
-      loadInitialBooks,
-      filterBooks,
-      upsertBook,
-      removeBook,
-      nextBookId,
-      exportJSON,
-      exportCSV,
-      importBooksFile,
-      resetCatalogToBase,
-    } from '../js/io.js';
+      watchCollection,
+      upsertDoc,
+      removeDoc,
+      watchAuth,
+      loginEmail,
+      logout,
+    } from '../js/firebase-store.js';
 
-    const CATALOG_URL = '../data/catalogo.json';
-    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
-    const WISH_KEY = 'biblioteca_pessoal_desejos_v1';
+    const SEED_URL = '../data/catalogo.json';
+    const COLLECTION = 'catalogo';
     const PALETTE = [
       '#2c6b5a', '#5a3d8a', '#7a4923', '#3b6998', '#9e3b2b',
       '#6b8e23', '#8c583a', '#4f5d75', '#a66321', '#2f6d5d',
     ];
 
     let books = [];
+    let currentUser = null;
     let viewMode = 'shelf';
     let activeGenre = 'all';
     let activeStatusChip = 'all';
@@ -716,6 +762,7 @@
     let activeMenuType = 'text';
     let activeMenuBtn = null;
     let toastTimer = null;
+    let unsubscribeCatalog = null;
 
     const $ = (id) => document.getElementById(id);
     const escapeHtml = (v) =>
@@ -733,12 +780,10 @@
         .replace(/\s+/g, ' ')
         .trim();
 
-    // Evita duplicatas por id ou por (titulo + autor) quando um item vem de Desejos
     function deduplicateBooks(list) {
       const seenIds = new Set();
       const seenTitleAuthor = new Set();
       const out = [];
-
       for (const b of list) {
         const idKey = b?.id !== undefined && b?.id !== null ? String(b.id) : '';
         const taKey = `${normalizeKey(b?.titulo)}::${normalizeKey(b?.autor)}`;
@@ -756,7 +801,21 @@
       el.textContent = msg;
       el.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    function syncAuthUi() {
+      const logged = Boolean(currentUser);
+      $('authStatus').textContent = logged
+        ? `Editor conectado: ${currentUser.email}`
+        : 'Modo leitura · Faça login para editar o catálogo.';
+      $('authLoginForm').hidden = logged;
+      $('btnLogout').hidden = !logged;
+      $('btnOpenDrawer').disabled = !logged;
+      $('btnImportSeed').disabled = !logged;
+      document.querySelectorAll('[data-write-action]').forEach((el) => {
+        el.disabled = !logged;
+      });
     }
 
     function getGenreColor(genre) {
@@ -784,9 +843,19 @@
       return String(book[key] ?? '').trim();
     }
 
+    function filterBooksLocal(list, q) {
+      const term = String(q || '').trim().toLowerCase();
+      if (!term) return list;
+      return list.filter((b) =>
+        [b.titulo, b.autor, b.editora, b.genero, b.obs, b.pais, b.formato]
+          .map((v) => String(v ?? '').toLowerCase())
+          .some((v) => v.includes(term))
+      );
+    }
+
     function renderStats() {
       const withPages = books.filter((b) => Number(b.paginas) > 0).length;
-      $('shelfKicker').textContent = `ESTANTE PESSOAL · ${books.length} LIVROS · ${withPages} COM PÁGINAS`;
+      $('shelfKicker').textContent = `FIRESTORE · ${books.length} LIVROS · ${withPages} COM PÁGINAS`;
       $('statTotal').textContent = String(books.length);
       $('statRead').textContent = String(books.filter((b) => b.status === 'Lido').length);
       $('statReading').textContent = String(
@@ -795,7 +864,7 @@
       const totalPages = books.reduce((sum, b) => sum + (Number(b.paginas) || 0), 0);
       $('statPages').textContent = totalPages.toLocaleString('pt-BR');
       $('footerCount').textContent = `${books.length} livros`;
-      $('saveStatus').textContent = `Base local · ${books.length} livros`;
+      $('saveStatus').textContent = `Ao vivo · ${books.length} livros`;
     }
 
     function syncGenreControls() {
@@ -863,7 +932,7 @@
     }
 
     function getFilteredBooks() {
-      const rows = filterBooks(books, $('searchInput').value).filter((b) => {
+      const rows = filterBooksLocal(books, $('searchInput').value).filter((b) => {
         if (activeGenre !== 'all') {
           const g = (b.genero || '').trim() || 'Sem gênero';
           if (g !== activeGenre) return false;
@@ -925,6 +994,8 @@
       if (viewMode !== 'list') closeColMenu();
       syncTableHeadersState();
 
+      const disabledAttr = currentUser ? '' : 'disabled';
+
       if (!filtered.length) {
         $('shelfGrid').innerHTML = '<div class="book-card"><p class="muted">Nenhum livro encontrado.</p></div>';
         $('listBody').innerHTML = '<tr><td colspan="6">Nenhum livro encontrado.</td></tr>';
@@ -944,8 +1015,8 @@
                       <span class="badge purple">${escapeHtml(g)}</span>
                     </div>
                     <div class="card-actions">
-                      <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
-                      <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                      <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar" ${disabledAttr}>✎</button>
+                      <button class="icon-btn" type="button" data-write-action data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir" ${disabledAttr}>🗑</button>
                     </div>
                   </div>
                   <h2 class="book-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
@@ -975,8 +1046,8 @@
                 <td><span class="badge purple">${escapeHtml(g)}</span></td>
                 <td>
                   <div class="card-actions">
-                    <button class="icon-btn" type="button" data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar">✎</button>
-                    <button class="icon-btn" type="button" data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir">🗑</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="edit" data-id="${escapeHtml(b.id)}" title="Editar" ${disabledAttr}>✎</button>
+                    <button class="icon-btn" type="button" data-write-action data-action="delete" data-id="${escapeHtml(b.id)}" title="Excluir" ${disabledAttr}>🗑</button>
                   </div>
                 </td>
               </tr>
@@ -1007,24 +1078,17 @@
       if (!col) return;
       const q = filterText.trim().toLowerCase();
       const selected = columnFilters[col] || new Set();
-
       const distinct = [...new Set(books.map((b) => getColValue(b, col)).filter((v) => v !== '' && v !== 0))]
         .map(String)
         .sort((a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' }))
         .filter((v) => !q || v.toLowerCase().includes(q));
 
       $('colFilterValues').innerHTML = distinct.length
-        ? distinct
-            .map((v) => {
-              const checked = selected.has(v) ? 'checked' : '';
-              return `
-                <label class="col-value-option">
-                  <input type="checkbox" data-col-val="${escapeHtml(v)}" ${checked} />
-                  <span>${escapeHtml(v)}</span>
-                </label>
-              `;
-            })
-            .join('')
+        ? distinct.map((v) => `
+            <label class="col-value-option">
+              <input type="checkbox" data-col-val="${escapeHtml(v)}" ${selected.has(v) ? 'checked' : ''} />
+              <span>${escapeHtml(v)}</span>
+            </label>`).join('')
         : '<div class="muted" style="padding:0.4rem;">Sem valores</div>';
     }
 
@@ -1032,11 +1096,7 @@
       const col = btn.dataset.col;
       const type = btn.dataset.type || 'text';
       const menu = $('colFilterMenu');
-
-      if (activeMenuCol === col && !menu.hidden) {
-        closeColMenu();
-        return;
-      }
+      if (activeMenuCol === col && !menu.hidden) return closeColMenu();
 
       activeMenuCol = col;
       activeMenuType = type;
@@ -1044,15 +1104,13 @@
 
       menu.querySelectorAll('[data-sort]').forEach((el) => {
         el.classList.toggle('is-active', sortState.key === col && sortState.dir === el.dataset.sort);
-        el.textContent =
-          type === 'number'
-            ? (el.dataset.sort === 'asc' ? 'Classificar menor → maior' : 'Classificar maior → menor')
-            : (el.dataset.sort === 'asc' ? 'Classificar A a Z' : 'Classificar Z a A');
+        el.textContent = type === 'number'
+          ? (el.dataset.sort === 'asc' ? 'Classificar menor → maior' : 'Classificar maior → menor')
+          : (el.dataset.sort === 'asc' ? 'Classificar A a Z' : 'Classificar Z a A');
       });
 
       $('colFilterSearch').value = '';
       renderColMenuValues('');
-
       const rect = btn.getBoundingClientRect();
       menu.style.top = `${rect.bottom + 6}px`;
       menu.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 265))}px`;
@@ -1061,9 +1119,13 @@
     }
 
     function openDrawer(book = null) {
+      if (!currentUser) {
+        showToast('Faça login para adicionar ou editar livros.');
+        return;
+      }
       const form = $('bookForm');
       $('drawerTitle').textContent = book ? 'Editar livro' : 'Adicionar livro';
-      form.elements.id.value = book ? String(book.id) : String(nextBookId(books));
+      form.elements.id.value = book ? String(book.id) : String(Date.now());
       form.elements.titulo.value = book?.titulo ?? '';
       form.elements.autor.value = book?.autor && book.autor !== '-' ? book.autor : '';
       form.elements.genero.value = book?.genero ?? '';
@@ -1084,16 +1146,24 @@
       $('drawerBackdrop').classList.remove('is-open');
     }
 
-    function handleActionClick(e) {
+    async function handleActionClick(e) {
       const btn = e.target.closest('button[data-action]');
       if (!btn) return;
+      if (!currentUser) {
+        showToast('Faça login para editar ou excluir.');
+        return;
+      }
       const book = books.find((b) => String(b.id) === String(btn.dataset.id));
       if (!book) return;
+
       if (btn.dataset.action === 'edit') openDrawer(book);
       if (btn.dataset.action === 'delete') {
-        books = removeBook(books, book.id, { onQuotaError: () => showToast('Limite do navegador atingido.') });
-        renderAll();
-        showToast('Livro removido.');
+        try {
+          await removeDoc(COLLECTION, book.id);
+          showToast('Livro removido na nuvem.');
+        } catch (err) {
+          showToast(err.message || 'Falha ao excluir.');
+        }
       }
     }
 
@@ -1104,15 +1174,21 @@
       renderAll();
     }
 
-    async function syncFromStorage({ notifyIfImported = false } = {}) {
-      const prevCount = books.length;
-      const loaded = await loadInitialBooks(CATALOG_URL, { forceReload: false });
-      books = deduplicateBooks(loaded);
-      renderAll();
-      if (notifyIfImported && books.length > prevCount) {
-        showToast('Novo livro adquirido importado de Desejos.');
+    $('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await loginEmail($('authEmail').value.trim(), $('authPassword').value);
+        $('authLoginForm').reset();
+        showToast('Sessão iniciada.');
+      } catch (err) {
+        showToast(err.message || 'Falha no login.');
       }
-    }
+    });
+
+    $('btnLogout').addEventListener('click', async () => {
+      await logout();
+      showToast('Sessão encerrada.');
+    });
 
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(); });
@@ -1191,79 +1267,115 @@
       if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
     });
 
-    $('bookForm').addEventListener('submit', (e) => {
+    $('bookForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!currentUser) {
+        showToast('Faça login para salvar.');
+        return;
+      }
       const fd = new FormData(e.currentTarget);
       const existing = books.find((b) => String(b.id) === String(fd.get('id')));
       const rating = Number(fd.get('avaliacao') || 0);
-      books = upsertBook(
-        books,
-        {
-          id: fd.get('id') || nextBookId(books),
-          titulo: fd.get('titulo'),
-          autor: fd.get('autor'),
-          genero: fd.get('genero'),
-          edicao: fd.get('edicao'),
-          status: fd.get('status'),
-          formato: fd.get('formato'),
-          editora: fd.get('editora'),
-          pais: fd.get('pais'),
-          paginas: fd.get('paginas'),
+
+      try {
+        await upsertDoc(COLLECTION, {
+          id: fd.get('id') || String(Date.now()),
+          titulo: String(fd.get('titulo') || '').trim(),
+          autor: String(fd.get('autor') || '').trim(),
+          genero: String(fd.get('genero') || '').trim(),
+          edicao: fd.get('edicao') ? Number(fd.get('edicao')) : null,
+          lancamento: existing?.lancamento ?? (fd.get('edicao') ? Number(fd.get('edicao')) : null),
+          status: String(fd.get('status') || '').trim(),
+          formato: String(fd.get('formato') || '').trim(),
+          editora: String(fd.get('editora') || '').trim(),
+          pais: String(fd.get('pais') || '').trim(),
+          paginas: fd.get('paginas') ? Number(fd.get('paginas')) : null,
           avaliacao: rating,
           avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
-          obs: fd.get('obs'),
+          obs: String(fd.get('obs') || '').trim(),
           tags: existing?.tags ?? [],
-        },
-        { onQuotaError: () => showToast('Limite do navegador atingido.') }
-      );
-      books = deduplicateBooks(books);
-      closeDrawer();
-      renderAll();
-      showToast('Livro salvo.');
+        });
+        closeDrawer();
+        showToast('Livro salvo no Firestore.');
+      } catch (err) {
+        showToast(err.message || 'Falha ao salvar.');
+      }
     });
 
-    $('btnExportJson').addEventListener('click', () => exportJSON(books, 'catalogo.json'));
-    $('btnExportCsv').addEventListener('click', () => exportCSV(books, 'catalogo - Minha Biblioteca.csv'));
+    $('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify({ total: books.length, items: books }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catalogo-firestore.json';
+      a.click();
+    });
+
+    $('btnExportCsv').addEventListener('click', () => {
+      const headers = ['id', 'titulo', 'autor', 'genero', 'status', 'formato', 'editora', 'pais', 'edicao', 'paginas', 'avaliacao', 'obs'];
+      const lines = [
+        headers.join(','),
+        ...books.map((b) =>
+          headers.map((h) => `"${String(b[h] ?? '').replaceAll('"', '""')}"`).join(',')
+        ),
+      ];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'catalogo-firestore.csv';
+      a.click();
+    });
+
     $('importFileInput').addEventListener('change', async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      if (!currentUser) {
+        showToast('Faça login para importar na nuvem.');
+        e.target.value = '';
+        return;
+      }
       try {
-        books = deduplicateBooks(await importBooksFile(file));
-        renderAll();
-        showToast('Arquivo importado.');
+        const text = await file.text();
+        let items = [];
+        if (file.name.toLowerCase().endsWith('.json')) {
+          const parsed = JSON.parse(text);
+          items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+        } else {
+          const rows = text.replace(/^\uFEFF/, '').split(/\r?\n/).filter((l) => l.trim());
+          items = rows.slice(1).map((line, i) => {
+            const cols = line.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map((c) => c.replace(/^"|"$/g, '').replaceAll('""', '"').trim());
+            return { id: String(Date.now() + i), titulo: cols[1] || cols[0] || '', autor: cols[2] || cols[1] || '', genero: cols[3] || '' };
+          });
+        }
+        for (const item of items) {
+          if (!item.titulo && !item.autor) continue;
+          await upsertDoc(COLLECTION, { ...item, id: String(item.id || Date.now() + Math.random()) });
+        }
+        showToast(`${items.length} livros enviados ao Firestore.`);
       } catch (err) {
         showToast(err.message || 'Arquivo inválido.');
       }
       e.target.value = '';
     });
 
-    $('btnReloadBase').addEventListener('click', async () => {
-      books = deduplicateBooks(await loadInitialBooks(CATALOG_URL, { forceReload: true }));
-      renderAll();
-      showToast('Catálogo recarregado.');
-    });
-
-    $('btnResetBase').addEventListener('click', async () => {
-      books = deduplicateBooks(await resetCatalogToBase(CATALOG_URL));
-      renderAll();
-      showToast('Base restaurada.');
-    });
-
-    // Sincronização automática entre abas (Desejos -> Catálogo)
-    window.addEventListener('storage', (e) => {
-      if (e.key === CATALOG_KEY) {
-        syncFromStorage({ notifyIfImported: true });
-      } else if (e.key === WISH_KEY) {
-        syncFromStorage({ notifyIfImported: false });
+    $('btnImportSeed').addEventListener('click', async () => {
+      if (!currentUser) return;
+      try {
+        const res = await fetch(SEED_URL, { cache: 'no-store' });
+        const parsed = await res.json();
+        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+        let added = 0;
+        for (const item of items) {
+          const exists = books.some(
+            (b) => normalizeKey(b.titulo) === normalizeKey(item.titulo) && normalizeKey(b.autor) === normalizeKey(item.autor)
+          );
+          if (exists) continue;
+          await upsertDoc(COLLECTION, { ...item, id: String(item.id || Date.now() + added) });
+          added++;
+        }
+        showToast(`Seed concluído: ${added} novos livros.`);
+      } catch (err) {
+        showToast(err.message || 'Falha ao importar seed.');
       }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') syncFromStorage();
-    });
-
-    window.addEventListener('focus', () => {
-      syncFromStorage();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1273,20 +1385,28 @@
       }
     });
 
-    async function boot() {
-      const forceReload = new URLSearchParams(location.search).get('reload') === '1';
-      try {
-        const loaded = await loadInitialBooks(CATALOG_URL, { forceReload });
-        books = deduplicateBooks(loaded);
-      } catch (err) {
-        console.error(err);
-        books = [];
-        showToast('Falha ao carregar data/catalogo.json.');
-      }
-      renderAll();
-    }
+    watchAuth((user) => {
+      currentUser = user;
+      syncAuthUi();
+      renderViews();
+    });
 
-    boot();
+    unsubscribeCatalog = watchCollection(
+      COLLECTION,
+      (items) => {
+        books = deduplicateBooks(items);
+        renderAll();
+      },
+      (err) => {
+        console.error(err);
+        $('saveStatus').textContent = 'Erro ao ler Firestore';
+        showToast('Não foi possível conectar ao Firestore.');
+      }
+    );
+
+    window.addEventListener('pagehide', () => {
+      if (typeof unsubscribeCatalog === 'function') unsubscribeCatalog();
+    });
   </script>
 </body>
 </html>
