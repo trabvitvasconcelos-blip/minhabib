@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lidos no ano - Biblioteca Pessoal</title>
+  <title>Lidos no ano — Radar Literário</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -44,6 +44,39 @@
     .view-btn[aria-pressed="true"] {
       background: var(--green-soft);
       color: var(--green);
+    }
+
+    .auth-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 1rem;
+      margin-bottom: var(--space-3);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .auth-form input {
+      min-width: 170px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
     }
 
     .goal-panel {
@@ -195,32 +228,17 @@
       cursor: pointer;
     }
 
-    .mini-btn:hover {
+    .mini-btn:hover:not(:disabled) {
       border-color: var(--green);
       background: var(--green-soft);
       color: var(--green);
     }
 
-    .card-actions {
-      display: flex;
-      gap: 0.35rem;
-      align-items: center;
-    }
-
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--muted);
-      border-radius: var(--radius-sm);
-      padding: 0.25rem 0.48rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      border-color: var(--purple);
-      color: var(--purple);
-      background: var(--purple-soft);
+    .mini-btn:disabled,
+    .btn:disabled,
+    .year-inline-select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .year-inline-select {
@@ -360,6 +378,10 @@
       color: var(--ink);
     }
 
+    .col-value-option:hover {
+      background: var(--bg);
+    }
+
     .col-value-option input {
       width: auto;
       min-width: 0;
@@ -441,6 +463,16 @@
       gap: 0.6rem;
     }
 
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.48rem;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
     .toast-msg {
       position: fixed;
       right: var(--space-4);
@@ -481,7 +513,7 @@
     <section class="catalog-header">
       <div class="catalog-header-top">
         <div>
-          <p class="eyebrow sans" id="yearKicker">RETROSPECTIVA · 2026</p>
+          <p class="eyebrow sans" id="yearKicker">FIREBASE FIRESTORE · CONECTANDO...</p>
           <h1>Lidos no ano</h1>
         </div>
 
@@ -490,8 +522,18 @@
             <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
             <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
           </div>
-          <button id="btnOpenDrawer" class="btn" type="button">+ Registrar leitura</button>
+          <button id="btnOpenDrawer" class="btn" type="button" disabled>+ Registrar leitura</button>
         </div>
+      </div>
+
+      <div class="auth-bar" aria-label="Sessão do editor">
+        <span id="authStatus">Modo leitura · Faça login para editar metas e anos.</span>
+        <form id="authLoginForm" class="auth-form">
+          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+          <input id="authPassword" type="password" placeholder="Senha" required />
+          <button type="submit" class="mini-btn">Entrar</button>
+        </form>
+        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
       </div>
 
       <div class="stats-grid sans" aria-label="Resumo anual">
@@ -526,7 +568,7 @@
           <select id="yearSelect"></select>
           <label for="goalInput">Meta:</label>
           <input id="goalInput" type="number" min="1" max="500" style="width:78px;" />
-          <button id="btnSaveGoal" class="mini-btn" type="button">Salvar meta</button>
+          <button id="btnSaveGoal" class="mini-btn" type="button" disabled>Salvar meta</button>
         </div>
       </div>
       <div class="progress-track">
@@ -560,7 +602,7 @@
       </div>
 
       <div class="filter-meta">
-        <span class="muted" id="syncStatus">Sincronizado com o Catálogo</span>
+        <span class="muted" id="syncStatus">Ao vivo · Firestore</span>
         <span class="muted" id="resultCounter">Exibindo 0 de 0</span>
       </div>
     </section>
@@ -575,7 +617,7 @@
     </section>
 
     <div class="sub-toolbar">
-      <span>Atribuição de ano fica salva localmente para cada livro marcado como <strong>Lido</strong>.</span>
+      <span>Atribuição de ano sincronizada em <code>config/lidos_ano</code> para livros com status <strong>Lido</strong>.</span>
       <button id="btnExportYearJson" class="mini-btn" type="button">Exportar JSON do ano</button>
     </div>
 
@@ -609,7 +651,7 @@
     </div>
 
     <footer class="site-footer sans">
-      <span>Fonte: <code>localStorage</code> do Catálogo.</span>
+      <span>Sincronizado em tempo real via Firebase Firestore.</span>
       <span id="footerCount">0 livros</span>
     </footer>
   </main>
@@ -665,7 +707,7 @@
 
       <div class="drawer-foot">
         <button id="btnCancelDrawer" class="mini-btn" type="button">Cancelar</button>
-        <button class="btn" type="submit">✓ Salvar no Catálogo</button>
+        <button class="btn" type="submit">✓ Salvar no Firestore</button>
       </div>
     </form>
   </div>
@@ -673,12 +715,23 @@
   <div id="toast" class="toast-msg" hidden></div>
 
   <script type="module">
-    import { loadInitialBooks, filterBooks, upsertBook, nextBookId } from '../js/io.js';
+    import {
+      db,
+      watchCollection,
+      upsertDoc,
+      watchAuth,
+      loginEmail,
+      logout,
+    } from '../js/firebase-store.js';
+    import {
+      doc,
+      onSnapshot,
+      setDoc,
+      serverTimestamp,
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
-    const CATALOG_URL = '../data/catalogo.json';
-    const CATALOG_KEY = 'biblioteca_pessoal_books_v1';
-    const YEAR_MAP_KEY = 'biblioteca_pessoal_lidos_ano_v1';
-    const GOAL_KEY = 'biblioteca_pessoal_meta_anual_v1';
+    const CATALOG_COLLECTION = 'catalogo';
+    const CONFIG_REF = doc(db, 'config', 'lidos_ano');
     const CURRENT_YEAR = new Date().getFullYear();
 
     const PALETTE = [
@@ -689,6 +742,7 @@
     let allBooks = [];
     let yearMap = {};
     let goals = {};
+    let currentUser = null;
     let selectedYear = CURRENT_YEAR;
     let viewMode = 'shelf';
     let activeGenre = 'all';
@@ -699,6 +753,8 @@
     let activeMenuType = 'text';
     let activeMenuBtn = null;
     let toastTimer = null;
+    let unsubCatalog = null;
+    let unsubConfig = null;
 
     const $ = (id) => document.getElementById(id);
     const escapeHtml = (v) =>
@@ -713,16 +769,29 @@
       el.textContent = msg;
       el.hidden = false;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 2800);
     }
 
-    function loadJsonMap(key, fallback) {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed && typeof parsed === 'object' ? parsed : fallback;
-      } catch {
-        return fallback;
-      }
+    function syncAuthUi() {
+      const logged = Boolean(currentUser);
+      $('authStatus').textContent = logged
+        ? `Editor conectado: ${currentUser.email}`
+        : 'Modo leitura · Faça login para editar metas e anos.';
+      $('authLoginForm').hidden = logged;
+      $('btnLogout').hidden = !logged;
+      $('btnOpenDrawer').disabled = !logged;
+      $('btnSaveGoal').disabled = !logged;
+      document.querySelectorAll('select[data-year-id]').forEach((el) => {
+        el.disabled = !logged;
+      });
+    }
+
+    async function saveReadingYearConfig() {
+      await setDoc(
+        CONFIG_REF,
+        { anoMap: yearMap, metas: goals, updatedAt: serverTimestamp() },
+        { merge: true }
+      );
     }
 
     function getBookYear(book) {
@@ -769,7 +838,7 @@
       $('yearSelect').innerHTML = sorted.map((y) => `<option value="${y}">${y}</option>`).join('');
       if (!sorted.includes(selectedYear)) selectedYear = sorted[0] || CURRENT_YEAR;
       $('yearSelect').value = String(selectedYear);
-      $('yearKicker').textContent = `RETROSPECTIVA · ${selectedYear}`;
+      $('yearKicker').textContent = `FIRESTORE · RETROSPECTIVA ${selectedYear}`;
     }
 
     function renderGoalAndStats(yearList) {
@@ -793,6 +862,7 @@
       $('statAvg').textContent = avg;
       $('statFive').textContent = String(five);
       $('footerCount').textContent = `${count} lidos em ${selectedYear}`;
+      $('syncStatus').textContent = `Ao vivo · ${count} lidos em ${selectedYear}`;
     }
 
     function syncGenreControls(yearList) {
@@ -831,8 +901,18 @@
       return String(book[key] ?? '').trim();
     }
 
+    function filterBooksLocal(list, q) {
+      const term = String(q || '').trim().toLowerCase();
+      if (!term) return list;
+      return list.filter((b) =>
+        [b.titulo, b.autor, b.editora, b.genero, b.obs]
+          .map((v) => String(v ?? '').toLowerCase())
+          .some((v) => v.includes(term))
+      );
+    }
+
     function getFilteredYearBooks(yearList) {
-      const rows = filterBooks(yearList, $('searchInput').value).filter((b) => {
+      const rows = filterBooksLocal(yearList, $('searchInput').value).filter((b) => {
         if (activeGenre !== 'all') {
           const g = (b.genero || '').trim() || 'Sem gênero';
           if (g !== activeGenre) return false;
@@ -889,6 +969,7 @@
       if (viewMode !== 'list') closeColMenu();
       syncTableHeadersState();
 
+      const disabledAttr = currentUser ? '' : 'disabled';
       const yearOptions = [...new Set([CURRENT_YEAR, CURRENT_YEAR - 1, CURRENT_YEAR - 2, selectedYear])]
         .sort((a, b) => b - a);
 
@@ -910,7 +991,7 @@
                 <div>
                   <div class="book-top">
                     <span class="badge purple">${escapeHtml(g)}</span>
-                    <select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão">${opts}</select>
+                    <select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão" ${disabledAttr}>${opts}</select>
                   </div>
                   <h2 class="book-title">${escapeHtml(b.titulo || '(Sem título)')}</h2>
                   <p class="book-author">${escapeHtml(b.autor || '-')}</p>
@@ -938,7 +1019,7 @@
                 <td><span class="badge purple">${escapeHtml(g)}</span></td>
                 <td>${escapeHtml(b.paginas || '—')}</td>
                 <td class="book-stars">${escapeHtml(b.avaliacao_estrelas || '☆☆☆☆☆')}</td>
-                <td><select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão">${opts}</select></td>
+                <td><select class="year-inline-select" data-year-id="${escapeHtml(b.id)}" aria-label="Ano de conclusão" ${disabledAttr}>${opts}</select></td>
               </tr>
             `;
           })
@@ -1008,6 +1089,10 @@
     }
 
     function openDrawer() {
+      if (!currentUser) {
+        showToast('Faça login para registrar leituras.');
+        return;
+      }
       $('readForm').reset();
       $('fAno').value = String(selectedYear);
       $('drawerBackdrop').classList.add('is-open');
@@ -1018,14 +1103,38 @@
       $('drawerBackdrop').classList.remove('is-open');
     }
 
-    function handleYearChange(e) {
+    async function handleYearChange(e) {
       const sel = e.target.closest('select[data-year-id]');
       if (!sel) return;
-      yearMap[sel.dataset.yearId] = Number(sel.value);
-      localStorage.setItem(YEAR_MAP_KEY, JSON.stringify(yearMap));
-      renderAll();
-      showToast(`Ano atualizado para ${sel.value}.`);
+      if (!currentUser) {
+        showToast('Faça login para alterar o ano.');
+        renderAll();
+        return;
+      }
+      yearMap = { ...yearMap, [sel.dataset.yearId]: Number(sel.value) };
+      try {
+        await saveReadingYearConfig();
+        showToast(`Ano atualizado para ${sel.value} na nuvem.`);
+      } catch (err) {
+        showToast(err.message || 'Falha ao salvar ano.');
+      }
     }
+
+    $('authLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await loginEmail($('authEmail').value.trim(), $('authPassword').value);
+        $('authLoginForm').reset();
+        showToast('Sessão iniciada.');
+      } catch (err) {
+        showToast(err.message || 'Falha no login.');
+      }
+    });
+
+    $('btnLogout').addEventListener('click', async () => {
+      await logout();
+      showToast('Sessão encerrada.');
+    });
 
     $('btnViewShelf').addEventListener('click', () => { viewMode = 'shelf'; renderViews(getYearBooks()); });
     $('btnViewList').addEventListener('click', () => { viewMode = 'list'; renderViews(getYearBooks()); });
@@ -1041,12 +1150,16 @@
       renderAll();
     });
 
-    $('btnSaveGoal').addEventListener('click', () => {
+    $('btnSaveGoal').addEventListener('click', async () => {
+      if (!currentUser) return;
       const val = Math.max(1, Number($('goalInput').value) || 12);
-      goals[selectedYear] = val;
-      localStorage.setItem(GOAL_KEY, JSON.stringify(goals));
-      renderGoalAndStats(getYearBooks());
-      showToast(`Meta de ${selectedYear} salva: ${val} livros.`);
+      goals = { ...goals, [String(selectedYear)]: val };
+      try {
+        await saveReadingYearConfig();
+        showToast(`Meta de ${selectedYear} salva na nuvem: ${val} livros.`);
+      } catch (err) {
+        showToast(err.message || 'Falha ao salvar meta.');
+      }
     });
 
     $('searchInput').addEventListener('input', () => renderViews(getYearBooks()));
@@ -1113,58 +1226,49 @@
       if (!e.target.closest('#colFilterMenu') && !e.target.closest('.th-filter-btn')) closeColMenu();
     });
 
-    $('readForm').addEventListener('submit', (e) => {
+    $('readForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (!currentUser) {
+        showToast('Faça login para registrar leituras.');
+        return;
+      }
       const fd = new FormData(e.currentTarget);
       const rating = Number(fd.get('avaliacao') || 0);
-      const newId = nextBookId(allBooks);
       const year = Number(fd.get('ano')) || selectedYear;
 
-      allBooks = upsertBook(allBooks, {
-        id: newId,
-        titulo: fd.get('titulo'),
-        autor: fd.get('autor'),
-        genero: fd.get('genero'),
-        paginas: fd.get('paginas'),
-        status: 'Lido',
-        avaliacao: rating,
-        avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
-        obs: fd.get('obs'),
-        tags: [],
-      });
-
-      yearMap[String(newId)] = year;
-      localStorage.setItem(YEAR_MAP_KEY, JSON.stringify(yearMap));
-      selectedYear = year;
-      closeDrawer();
-      renderAll();
-      showToast(`Leitura registrada em ${year}!`);
+      try {
+        const savedId = await upsertDoc(CATALOG_COLLECTION, {
+          id: String(Date.now()),
+          titulo: String(fd.get('titulo') || '').trim(),
+          autor: String(fd.get('autor') || '').trim(),
+          genero: String(fd.get('genero') || '').trim(),
+          paginas: fd.get('paginas') ? Number(fd.get('paginas')) : null,
+          status: 'Lido',
+          avaliacao: rating,
+          avaliacao_estrelas: '★'.repeat(rating) + '☆'.repeat(5 - rating),
+          obs: String(fd.get('obs') || '').trim(),
+          tags: [],
+        });
+        yearMap = { ...yearMap, [String(savedId)]: year };
+        await saveReadingYearConfig();
+        selectedYear = year;
+        closeDrawer();
+        showToast(`Leitura registrada em ${year} na nuvem!`);
+      } catch (err) {
+        showToast(err.message || 'Falha ao registrar leitura.');
+      }
     });
 
     $('btnExportYearJson').addEventListener('click', () => {
       const items = getYearBooks();
-      const blob = new Blob([JSON.stringify({ ano: selectedYear, total: items.length, items }, null, 2)], { type: 'application/json' });
+      const blob = new Blob(
+        [JSON.stringify({ ano: selectedYear, meta: goals[selectedYear] || 12, total: items.length, items }, null, 2)],
+        { type: 'application/json' }
+      );
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `lidos-${selectedYear}.json`;
       a.click();
-    });
-
-    async function refreshCatalog() {
-      allBooks = await loadInitialBooks(CATALOG_URL, { forceReload: false });
-      renderAll();
-    }
-
-    window.addEventListener('storage', (e) => {
-      if (e.key === CATALOG_KEY || e.key === YEAR_MAP_KEY || e.key === GOAL_KEY) {
-        yearMap = loadJsonMap(YEAR_MAP_KEY, {});
-        goals = loadJsonMap(GOAL_KEY, {});
-        refreshCatalog();
-      }
-    });
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') refreshCatalog();
     });
 
     document.addEventListener('keydown', (e) => {
@@ -1174,20 +1278,43 @@
       }
     });
 
-    async function boot() {
-      yearMap = loadJsonMap(YEAR_MAP_KEY, {});
-      goals = loadJsonMap(GOAL_KEY, {});
-      try {
-        allBooks = await loadInitialBooks(CATALOG_URL, { forceReload: false });
-      } catch (err) {
-        console.error(err);
-        allBooks = [];
-        showToast('Falha ao carregar o catálogo.');
-      }
-      renderAll();
-    }
+    watchAuth((user) => {
+      currentUser = user;
+      syncAuthUi();
+      renderViews(getYearBooks());
+    });
 
-    boot();
+    unsubCatalog = watchCollection(
+      CATALOG_COLLECTION,
+      (items) => {
+        allBooks = items;
+        renderAll();
+      },
+      (err) => {
+        console.error(err);
+        $('syncStatus').textContent = 'Erro ao ler Firestore';
+        showToast('Não foi possível conectar ao catálogo no Firestore.');
+      }
+    );
+
+    unsubConfig = onSnapshot(
+      CONFIG_REF,
+      (snap) => {
+        const data = snap.exists() ? snap.data() : {};
+        yearMap = data?.anoMap && typeof data.anoMap === 'object' ? data.anoMap : {};
+        goals = data?.metas && typeof data.metas === 'object' ? data.metas : {};
+        renderAll();
+      },
+      (err) => {
+        console.error(err);
+        showToast('Não foi possível ler config/lidos_ano.');
+      }
+    );
+
+    window.addEventListener('pagehide', () => {
+      if (typeof unsubCatalog === 'function') unsubCatalog();
+      if (typeof unsubConfig === 'function') unsubConfig();
+    });
   </script>
 </body>
 </html>
