@@ -233,11 +233,6 @@
       line-height: 1.45;
     }
 
-    .obs-box strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -489,7 +484,7 @@
         <div class="catalog-actions sans">
           <div class="view-switch" role="group" aria-label="Modo de visualização">
             <button id="btnViewShelf" class="view-btn" type="button" aria-pressed="true">⊞ Estante</button>
-            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button
+            <button id="btnViewList" class="view-btn" type="button" aria-pressed="false">☰ Lista</button>
           </div>
           <button id="btnOpenDrawer" class="btn" type="button" data-write-action disabled>+ Nova resenha</button>
         </div>
@@ -540,9 +535,9 @@
           <label class="field-label" for="ratingSelect">Avaliação</label>
           <select id="ratingSelect">
             <option value="all">Todas as notas</option>
-            <option value="eq5">Exatamente 5★</option>
-            <option value="gte4">4★ ou mais</option>
-            <option value="gte3">3★ ou mais</option>
+            <option value="eq5">Exatamente 5</option>
+            <option value="gte4">4 ou mais</option>
+            <option value="gte3">3 ou mais</option>
             <option value="unrated">Sem nota</option>
             <option value="reviewed">Apenas com resenha</option>
             <option value="missing">Lidos sem resenha</option>
@@ -621,7 +616,6 @@
     </footer>
   </main>
 
-  <!-- Drawer de edição/criação -->
   <div id="drawerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <form id="reviewForm" class="drawer-panel">
       <div class="drawer-head">
@@ -716,7 +710,6 @@
     </form>
   </div>
 
-  <!-- Drawer de leitura completa -->
   <div id="readerBackdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="drawer-panel">
       <div class="drawer-head">
@@ -781,7 +774,7 @@
     let currentUser = null;
     let viewMode = 'shelf';
     let activeTag = 'all';
-    let spoilerMode = 'all'; // 'all' | 'safe' | 'spoilers'
+    let spoilerMode = 'all';
     let onlyGold = false;
     let editingBookId = null;
     let activeReaderEntry = null;
@@ -904,7 +897,7 @@
       $('statReadCount').textContent = String(readCount);
       $('statReviewedCount').textContent = String(reviewedCount);
       $('statPendingSub').textContent = `${pending} pendentes`;
-      $('statAvgRating').textContent = avg === '—' ? avg : `${avg}★`;
+      $('statAvgRating').textContent = avg;
       $('statGoldCount').textContent = String(goldCount);
       $('saveStatus').textContent = `Ao vivo · ${reviewedCount} resenhas no Firestore`;
       $('footerCount').textContent = `${readCount} livros lidos`;
@@ -914,17 +907,19 @@
       const prevYear = $('yearSelect').value;
       $('yearSelect').innerHTML =
         '<option value="all">Todos os anos</option>' +
-        years.map((y) => `<option value="${y}">${y}</option>`).join('');
+        years.map((y) => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join('');
       $('yearSelect').value = years.includes(prevYear) ? prevYear : 'all';
 
       const allTags = [...new Set(entries.flatMap((e) => e.tags))].sort((a, b) =>
         a.localeCompare(b, 'pt-BR')
       );
-      $('tagsDatalist').innerHTML = allTags.map((t) => `<option value="${escapeHtml(t)}"></option>`).join('');
+      $('tagsDatalist').innerHTML = allTags
+        .map((t) => `<option value="${escapeHtml(t)}"></option>`)
+        .join('');
       $('tagPills').innerHTML = allTags.length
         ? [
-            `<button type="button" class="tag-pill ${activeTag === 'all' ? 'is-active' : ''}" data-tag="all">Todas (${allTags.length})</button>`,
-            ...allTags.map((t) => `<button type="button" class="tag-pill ${activeTag === t ? 'is-active' : ''}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`),
+            `<button type="button" class="tag-pill${activeTag === 'all' ? ' is-active' : ''}" data-tag="all">Todas (${entries.length})</button>`,
+            ...allTags.map((t) => `<button type="button" class="tag-pill${activeTag === t ? ' is-active' : ''}" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`),
           ].join('')
         : '<span class="muted">Adicione tags nas resenhas para filtrar aqui.</span>';
     }
@@ -1072,7 +1067,7 @@
       const readBooks = books.filter((b) => String(b.status || '').toLowerCase() === 'lido');
       const pool = readBooks.length ? readBooks : books;
       $('bookSelect').innerHTML = pool
-        .map((b) => `<option value="${escapeHtml(b.id)}" ${String(b.id) === String(selectedId) ? 'selected' : ''}>${escapeHtml(b.titulo)} — ${escapeHtml(b.autor || '')}</option>`)
+        .map((b) => `<option value="${escapeHtml(b.id)}"${String(b.id) === String(selectedId) ? ' selected' : ''}>${escapeHtml(b.titulo)} — ${escapeHtml(b.autor || '')}</option>`)
         .join('');
     }
 
@@ -1107,7 +1102,8 @@
     function openReader(entry) {
       activeReaderEntry = entry;
       $('readerTitle').textContent = entry.book.titulo;
-      $('readerMeta').textContent = `${entry.book.autor || ''} · ${entry.rating ? `${entry.rating}★` : 'Sem nota'} · Ritmo ${entry.criteria.pace}/5 · Escrita ${entry.criteria.writing}/5${entry.readDate ? ` · ${entry.readDate}` : ''}`;
+      $('readerMeta').textContent =
+        `${entry.book.autor || ''} · ${entry.rating ? `${entry.rating}★` : 'Sem nota'} · Ritmo ${entry.criteria.pace}/5 · Escrita ${entry.criteria.writing}/5${entry.readDate ? ` · ${entry.readDate}` : ''}`;
       $('readerTags').innerHTML = [
         entry.gold ? '<span class="rank-badge gold">Estante de ouro</span>' : '',
         entry.isReread ? '<span class="badge">Releitura</span>' : '',
@@ -1162,7 +1158,7 @@
       const lines = [
         `# ${e.book.titulo}`,
         `**Autor:** ${e.book.autor || '—'}`,
-        `**Nota:** ${e.rating ? `${e.rating}/5★` : 'Sem nota'} | **Ritmo:** ${e.criteria.pace}/5 | **Escrita:** ${e.criteria.writing}/5 | **Releitura:** ${e.criteria.reread}/5`,
+        `**Nota:** ${e.rating ? `${e.rating}/5` : 'Sem nota'} | **Ritmo:** ${e.criteria.pace}/5 | **Escrita:** ${e.criteria.writing}/5 | **Releitura:** ${e.criteria.reread}/5`,
         e.readDate ? `**Lido em:** ${e.readDate}` : '',
         e.tags.length ? `**Tags:** ${e.tags.map((t) => `#${t}`).join(' ')}` : '',
         '',
@@ -1220,7 +1216,8 @@
     $('reviewForm').addEventListener('click', (e) => {
       const tpl = e.target.closest('button[data-tpl]');
       if (!tpl) return;
-      $('bodyInput').value = ($('bodyInput').value + TEMPLATES[tpl.dataset.tpl]).replace(/^\n+/, '');
+      const base = $('bodyInput').value.trimEnd();
+      $('bodyInput').value = `${base}${TEMPLATES[tpl.dataset.tpl]}`.replace(/^\n+/, '');
       $('bodyInput').focus();
       updateWordCount();
     });
