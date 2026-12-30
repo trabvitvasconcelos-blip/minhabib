@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estatísticas de Leitura — Entre Páginas</title>
+
+  <!-- Links externos: fontes e folhas de estilo do projeto (com fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/pages.css" />
+
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fbf9f5;
+      --ink: #222027;
+      --muted: #5c5966;
+      --border: #d7d2c8;
+      --green: #2c6b5a;
+      --radius: 20px;
+      --space-4: 1.25rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--ink);
+      background: var(--bg);
+      border-color: var(--border);
+    }
+
+    .page-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .page-title h1 {
+      margin: 0 0 0.35rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+    }
+
+    .page-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+    }
+
+    .heatmap-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .heatmap-summary strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--green);
+    }
+
+    .heatmap-summary span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .heatmap-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .heatmap-legend i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(34, 32, 39, 0.14);
+    }
+
+    .lvl-0 { background: #ece8df; } /* 0 páginas */
+    .lvl-1 { background: #cfe8ff; } /* 1–9: azul pastel */
+    .lvl-2 { background: #f8c8dc; } /* 10–19: rosa leve */
+    .lvl-3 { background: #7e57c2; } /* 20–49: roxo médio */
+    .lvl-4 { background: #d64545; } /* 50–99: vermelho */
+    .lvl-5 { background: #6d4c41; } /* 100+: marrom */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card h2 {
+      margin: 0 0 0.75rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    input, button {
+      font: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+    }
+
+    input {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    button {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .status-msg {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Entre Páginas</a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="../index.html">Início</a>
+        <a href="./catalogo.html">Catálogo</a>
+        <a href="./desejos.html">Desejos</a>
+        <a href="./lidos-no-ano.html">Lidos no ano</a>
+        <a href="./resenhas.html">Resenhas</a>
+        <a class="active" href="./estatisticas.html">Estatísticas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="page-title">
+      <h1>Estatísticas de Leitura</h1>
+      <p>Dias lidos, sequência e páginas registradas em tempo real no Cloud Firestore.</p>
+    </section>
+
+    <section class="card" aria-label="Heatmap de leitura">
+      <div class="heatmap-summary">
+        <div><strong id="stat-dias">0</strong><span>dias lidos</span></div>
+        <div><strong id="stat-streak">0</strong><span>sequência atual</span></div>
+        <div><strong id="stat-paginas">0</strong><span>páginas no período</span></div>
+      </div>
+
+      <div class="heatmap-scroll" id="heatmap-scroll">
+        <svg id="heatmap-svg" role="img" aria-label="Mapa de leitura diária"></svg>
+      </div>
+
+      <div class="heatmap-footer">
+        <span id="sync-status">Conectando ao Firestore...</span>
+        <div class="heatmap-legend" aria-label="Legenda de páginas por dia">
+          <span>0</span>
+          <i class="lvl-0" title="0 páginas"></i>
+          <i class="lvl-1" title="1–9 páginas (azul pastel)"></i>
+          <i class="lvl-2" title="10–19 páginas (rosa leve)"></i>
+          <i class="lvl-3" title="20–49 páginas (roxo médio)"></i>
+          <i class="lvl-4" title="50–99 páginas (vermelho)"></i>
+          <i class="lvl-5" title="100+ páginas (marrom)"></i>
+          <span>100+</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Registrar páginas do dia</h2>
+        <form id="leitura-form" class="form-row">
+          <label>
+            Data
+            <input type="date" id="input-data" required />
+          </label>
+          <label>
+            Páginas lidas
+            <input type="number" id="input-paginas" min="1" step="1" required />
+          </label>
+          <label>
+            Livro (opcional)
+            <input type="text" id="input-livro" placeholder="Ex.: Dom Casmurro" />
+          </label>
+          <button type="submit" id="btn-salvar" disabled>Salvar no Firestore</button>
+        </form>
+        <div class="status-msg" id="form-status">Faça login ao lado para editar.</div>
+      </div>
+
+      <div class="card">
+        <h2>Acesso de editor (Firebase Auth)</h2>
+        <form id="auth-form" class="form-row">
+          <label>
+            E-mail
+            <input type="email" id="auth-email" autocomplete="username" required />
+          </label>
+          <label>
+            Senha
+            <input type="password" id="auth-password" autocomplete="current-password" required />
+          </label>
+          <div class="btn-row">
+            <button type="submit" id="btn-login">Entrar</button>
+            <button type="button" class="secondary" id="btn-logout">Sair</button>
+          </div>
+        </form>
+        <div class="status-msg" id="auth-status">Desconectado (modo leitura).</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, setDoc, onSnapshot, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+    // Substitua pelos dados do seu app Web em Configurações do projeto no Firebase
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const READING_COLORS = [
+      "#ece8df", // 0: sem leitura
+      "#cfe8ff", // 1: 1–9 (azul pastel)
+      "#f8c8dc", // 2: 10–19 (rosa leve)
+      "#7e57c2", // 3: 20–49 (roxo médio)
+      "#d64545", // 4: 50–99 (vermelho)
+      "#6d4c41"  // 5: 100+ (marrom)
+    ];
+    const MESES = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+
+    function toLocalDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function levelForPages(pages) {
+      if (!pages || pages <= 0) return 0;
+      if (pages < 10) return 1;
+      if (pages < 20) return 2;
+      if (pages < 50) return 3;
+      if (pages < 100) return 4;
+      return 5;
+    }
+
+    function renderHeatmap(registros, daysBack = 365) {
+      const byDate = new Map();
+      let totalPages = 0;
+
+      for (const r of registros) {
+        if (!r.data) continue;
+        const p = Number(r.paginas) || 0;
+        byDate.set(r.data, (byDate.get(r.data) || 0) + p);
+        totalPages += p;
+      }
+
+      document.getElementById("stat-dias").textContent = [...byDate.values()].filter(v => v > 0).length;
+      document.getElementById("stat-paginas").textContent = totalPages;
+
+      const end = new Date();
+      end.setHours(0, 0, 0, 0);
+      const start = new Date(end);
+      start.setDate(start.getDate() - (daysBack - 1));
+      start.setDate(start.getDate() - start.getDay());
+
+      let streak = 0;
+      const cursor = new Date(end);
+      while ((byDate.get(toLocalDateKey(cursor)) || 0) > 0) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      document.getElementById("stat-streak").textContent = streak;
+
+      const cell = 12, gap = 3, step = cell + gap, topOffset = 22;
+      const totalWeeks = Math.ceil((end - start) / (7 * 86400000)) + 1;
+
+      const svg = document.getElementById("heatmap-svg");
+      svg.setAttribute("width", totalWeeks * step);
+      svg.setAttribute("height", topOffset + 7 * step);
+      svg.innerHTML = "";
+
+      let lastMonth = -1;
+      for (let w = 0; w < totalWeeks; w++) {
+        const weekStart = new Date(start);
+        weekStart.setDate(start.getDate() + w * 7);
+        const m = weekStart.getMonth();
+
+        if (m !== lastMonth) {
+          const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          label.setAttribute("x", w * step);
+          label.setAttribute("y", 12);
+          label.setAttribute("font-size", "11");
+          label.setAttribute("fill", "#5c5966");
+          label.textContent = MESES[m];
+          svg.appendChild(label);
+          lastMonth = m;
+        }
+
+        for (let d = 0; d < 7; d++) {
+          const day = new Date(weekStart);
+          day.setDate(weekStart.getDate() + d);
+          if (day > end) continue;
+
+          const key = toLocalDateKey(day);
+          const pages = byDate.get(key) || 0;
+
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x", w * step);
+          rect.setAttribute("y", topOffset + d * step);
+          rect.setAttribute("width", cell);
+          rect.setAttribute("height", cell);
+          rect.setAttribute("rx", 3);
+          rect.setAttribute("fill", READING_COLORS[levelForPages(pages)]);
+          rect.setAttribute("stroke", "rgba(34, 32, 39, 0.14)");
+          rect.setAttribute("stroke-width", "1");
+
+          const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+          title.textContent = `${pages} páginas em ${key}`;
+          rect.appendChild(title);
+          svg.appendChild(rect);
+        }
+      }
+
+      const scroller = document.getElementById("heatmap-scroll");
+      scroller.scrollLeft = scroller.scrollWidth;
+    }
+
+    // Data padrão de hoje no fuso local
+    document.getElementById("input-data").value = toLocalDateKey(new Date());
+
+    // Listener em tempo real na coleção leituras
+    const syncStatus = document.getElementById("sync-status");
+    onSnapshot(
+      collection(db, "leituras"),
+      (snap) => {
+        const registros = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderHeatmap(registros);
+        syncStatus.textContent = `Sincronizado com Firestore (${registros.length} registros)`;
+      },
+      (err) => {
+        renderHeatmap([]);
+        syncStatus.textContent = `Erro ao ler Firestore: ${err.message}`;
+      }
+    );
+
+    // Autenticação
+    const btnSalvar = document.getElementById("btn-salvar");
+    const authStatus = document.getElementById("auth-status");
+    const formStatus = document.getElementById("form-status");
+
+    onAuthStateChanged(auth, (user) => {
+      btnSalvar.disabled = !user;
+      if (user) {
+        authStatus.textContent = `Autenticado como ${user.email}`;
+        formStatus.textContent = "Pronto para salvar no Firestore.";
+      } else {
+        authStatus.textContent = "Desconectado (modo leitura).";
+        formStatus.textContent = "Faça login ao lado para editar.";
+      }
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        authStatus.textContent = `Falha no login: ${err.message}`;
+      }
+    });
+
+    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+
+    // Salvar registro diário (usa a data como ID do documento para somar/atualizar por dia)
+    document.getElementById("leitura-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+
+      const data = document.getElementById("input-data").value;
+      const paginas = Number(document.getElementById("input-paginas").value) || 0;
+      const livroTitulo = document.getElementById("input-livro").value.trim();
+
+      try {
+        await setDoc(
+          doc(db, "leituras", data),
+          { data, paginas, livroTitulo, updatedAt: serverTimestamp() },
+          { merge: true }
+        );
+        formStatus.textContent = `Salvo: ${paginas} páginas em ${data}.`;
+        document.getElementById("input-paginas").value = "";
+      } catch (err) {
+        formStatus.textContent = `Erro ao salvar: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
