@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estatísticas de Leitura — Radar Literários</title>
+  <title>Estatísticas de Leitura — Radar Literário</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,175 +14,172 @@
   <link rel="stylesheet" href="../css/token.css" />
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/pages.css" />
- 
+
   <style>
-    .catalog-actions {
+    .stats-page {
+      max-width: var(--container-max, 1180px);
+      margin: 0 auto;
+      padding: 1.5rem var(--space-4, 1.25rem) 3.5rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .page-title h1 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-display, "Fjalla One", sans-serif);
+      color: var(--green, #2c6b5a);
+      font-weight: 400;
+    }
+    .page-title p {
+      margin: 0;
+      color: var(--muted, #5c5966);
+    }
+
+    .auth-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.1rem;
+      background: var(--surface, #fbf9f5);
+      border: 1px solid var(--border, #d7d2c8);
+      border-radius: var(--radius, 16px);
+    }
+    .auth-bar .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-left: auto;
+    }
+    .auth-bar input {
+      min-width: 170px;
+      padding: 0.48rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border, #d7d2c8);
+      background: #fff;
+      color: var(--ink, #222027);
+      font: inherit;
     }
 
-    .view-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 3px;
+    .card {
+      background: var(--surface, #fbf9f5);
+      border: 1px solid var(--border, #d7d2c8);
+      border-radius: var(--radius, 20px);
+      padding: 1.25rem 1.5rem;
+    }
+    .card h2 {
+      margin: 0;
+      font-family: var(--font-display, "Fjalla One", sans-serif);
+      font-weight: 400;
+      color: var(--green, #2c6b5a);
+      font-size: 1.35rem;
     }
 
-    .view-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: var(--font-sans);
+    .heatmap-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.25rem;
+      margin-bottom: 1rem;
+    }
+    .heatmap-summary div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .heatmap-summary strong {
+      font-size: 1.65rem;
+      line-height: 1.1;
+      color: var(--green, #2c6b5a);
+    }
+    .heatmap-summary span {
       font-size: 0.85rem;
+      color: var(--muted, #5c5966);
+    }
+
+    .heatmap-scroll {
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .heatmap-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted, #5c5966);
+    }
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .heatmap-legend i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(34, 32, 39, 0.14);
+    }
+    .lvl-0 { background: #ece8df; } /* 0 páginas */
+    .lvl-1 { background: #cfe8ff; } /* 1–9: azul pastel */
+    .lvl-2 { background: #f8c8dc; } /* 10–19: rosa leve */
+    .lvl-3 { background: #7e57c2; } /* 20–49: roxo médio */
+    .lvl-4 { background: #d64545; } /* 50–99: vermelho */
+    .lvl-5 { background: #6d4c41; } /* 100+: marrom */
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+      align-items: end;
+      margin-top: 0.85rem;
+    }
+    .form-row label {
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--muted, #5c5966);
+    }
+    .form-row input,
+    .form-row button,
+    .mini-btn {
+      min-width: 0;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border, #d7d2c8);
+      font: inherit;
+    }
+    .form-row input {
+      width: 100%;
+      background: #fff;
+      color: var(--ink, #222027);
+    }
+    .form-row button,
+    .mini-btn {
+      background: var(--green, #2c6b5a);
+      color: #fff;
+      border-color: var(--green, #2c6b5a);
       font-weight: 600;
-      padding: 0.42rem 0.85rem;
-      border-radius: var(--radius-pill);
       cursor: pointer;
     }
-
-    .view-btn[aria-pressed="true"] {
-      background: var(--green-soft);
-      color: var(--green);
+    .form-row button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
     }
 
-  .stats-page {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 1.5rem 1.25rem 3.5rem;
-    display: grid;
-    gap: 1.25rem;
-  }
-
-  /* Evita corte da barra de login na direita */
-  .auth-bar,
-  .editor-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.75rem 1rem;
-    background: var(--surface, #fbf9f5);
-    border: 1px solid var(--border, #d7d2c8);
-    border-radius: 16px;
-  }
-  .auth-bar form,
-  .editor-bar form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  /* Card principal */
-  .card {
-    background: var(--surface, #fbf9f5);
-    border: 1px solid var(--border, #d7d2c8);
-    border-radius: var(--radius, 20px);
-    padding: 1.25rem 1.5rem;
-  }
-
-  /* Contadores no topo do heatmap */
-  .heatmap-summary {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    margin-bottom: 1rem;
-  }
-  .heatmap-summary div {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-  .heatmap-summary strong {
-    font-size: 1.6rem;
-    line-height: 1.1;
-    color: var(--green, #2c6b5a);
-  }
-  .heatmap-summary span {
-    font-size: 0.85rem;
-    color: var(--muted, #5c5966);
-  }
-
-  .heatmap-scroll {
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
-  }
-
-  /* Rodapé e legenda com os quadradinhos coloridos */
-  .heatmap-footer {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.75rem;
-    font-size: 0.82rem;
-    color: var(--muted, #5c5966);
-  }
-  .heatmap-legend {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .heatmap-legend i {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
-    border: 1px solid rgba(34, 32, 39, 0.14);
-  }
-  .lvl-0 { background: #ece8df; } /* 0 páginas */
-  .lvl-1 { background: #cfe8ff; } /* 1–9: azul pastel */
-  .lvl-2 { background: #f8c8dc; } /* 10–19: rosa leve */
-  .lvl-3 { background: #7e57c2; } /* 20–49: roxo médio */
-  .lvl-4 { background: #d64545; } /* 50–99: vermelho */
-  .lvl-5 { background: #6d4c41; } /* 100+: marrom */
-
-  /* Formulário de registro */
-  .form-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 0.85rem;
-    align-items: end;
-    margin-top: 0.75rem;
-  }
-  .form-row label {
-    display: grid;
-    gap: 0.3rem;
-    font-size: 0.85rem;
-    color: var(--muted, #5c5966);
-  }
-  .form-row input,
-  .form-row button {
-    min-width: 0;
-    width: 100%;
-    padding: 0.55rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--border, #d7d2c8);
-    font: inherit;
-  }
-  .form-row input {
-    background: #fff;
-    color: var(--ink, #222027);
-  }
-  .form-row button {
-    background: var(--green, #2c6b5a);
-    color: #fff;
-    border-color: var(--green, #2c6b5a);
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .form-row button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
-</style>
+    .status-msg {
+      margin-top: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--muted, #5c5966);
+    }
+  </style>
 </head>
-  
+
 <body>
   <header class="topbar">
     <div class="topbar-inner">
@@ -201,21 +198,21 @@
     </div>
   </header>
 
-  <main class="page-container">
+  <main class="stats-page">
     <section class="page-title">
       <h1>Estatísticas de Leitura</h1>
       <p>Dias lidos, sequência e páginas registradas em tempo real.</p>
     </section>
 
     <div class="auth-bar" aria-label="Sessão do editor">
-        <span id="authStatus">Modo leitura · Faça login para criar ou editar resenhas.</span>
-        <form id="authLoginForm" class="auth-form">
-          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
-          <input id="authPassword" type="password" placeholder="Senha" required />
-          <button type="submit" class="mini-btn">Entrar</button>
-        </form>
-        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
-      </div>
+      <span id="authStatus">Modo leitura · Faça login para registrar.</span>
+      <form id="authLoginForm" class="auth-form">
+        <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+        <input id="authPassword" type="password" placeholder="Senha" required />
+        <button type="submit" class="mini-btn">Entrar</button>
+      </form>
+      <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
+    </div>
 
     <section class="card" aria-label="Heatmap de leitura">
       <div class="heatmap-summary">
@@ -243,26 +240,24 @@
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="card">
-        <h2>Registrar páginas do dia</h2>
-        <form id="leitura-form" class="form-row">
-          <label>
-            Data
-            <input type="date" id="input-data" required />
-          </label>
-          <label>
-            Páginas lidas
-            <input type="number" id="input-paginas" min="1" step="1" required />
-          </label>
-          <label>
-            Livro (opcional)
-            <input type="text" id="input-livro" placeholder="Ex.: Dom Casmurro" />
-          </label>
-          <button type="submit" id="btn-salvar" disabled>Salvar no Firestore</button>
-        </form>
-        <div class="status-msg" id="form-status">Faça login ao lado para editar.</div>
-      </div>
+    <section class="card">
+      <h2>Registrar páginas do dia</h2>
+      <form id="leitura-form" class="form-row">
+        <label>
+          Data
+          <input type="date" id="input-data" required />
+        </label>
+        <label>
+          Páginas lidas
+          <input type="number" id="input-paginas" min="1" step="1" required />
+        </label>
+        <label>
+          Livro (opcional)
+          <input type="text" id="input-livro" placeholder="Ex.: Dom Casmurro" />
+        </label>
+        <button type="submit" id="btn-salvar" disabled>Registrar</button>
+      </form>
+      <div class="status-msg" id="form-status">Faça login.</div>
     </section>
   </main>
 
@@ -275,16 +270,15 @@
       getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
-    // Substitua pelos dados do seu app Web em Configurações do projeto no Firebase
     const firebaseConfig = {
-  apiKey: "AIzaSyCt8p7lqpyha1Ri00i-k436flAczD1_51s",
-  authDomain: "biblioteca-pessoal-e7c28.firebaseapp.com",
-  projectId: "biblioteca-pessoal-e7c28",
-  storageBucket: "biblioteca-pessoal-e7c28.firebasestorage.app",
-  messagingSenderId: "917813218644",
-  appId: "1:917813218644:web:93b2078c6d1f3a29e74cc1",
-  measurementId: "G-SH2YLWQPWC"
-};
+      apiKey: "AIzaSyCt8p7lqpyha1Ri00i-k436flAczD1_51s",
+      authDomain: "biblioteca-pessoal-e7c28.firebaseapp.com",
+      projectId: "biblioteca-pessoal-e7c28",
+      storageBucket: "biblioteca-pessoal-e7c28.firebasestorage.app",
+      messagingSenderId: "917813218644",
+      appId: "1:917813218644:web:93b2078c6d1f3a29e74cc1",
+      measurementId: "G-SH2YLWQPWC"
+    };
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -299,6 +293,7 @@
       "#6d4c41"  // 5: 100+ (marrom)
     ];
     const MESES = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+    const DIAS_SEMANA = ["D", "", "T", "", "Q", "", "S"];
 
     function toLocalDateKey(dateObj) {
       const y = dateObj.getFullYear();
@@ -344,29 +339,42 @@
       }
       document.getElementById("stat-streak").textContent = streak;
 
-      const cell = 12, gap = 3, step = cell + gap, topOffset = 22;
+      const cell = 12, gap = 3, step = cell + gap, leftOffset = 22, topOffset = 22;
       const totalWeeks = Math.ceil((end - start) / (7 * 86400000)) + 1;
 
       const svg = document.getElementById("heatmap-svg");
-      svg.setAttribute("width", totalWeeks * step);
+      svg.setAttribute("width", leftOffset + totalWeeks * step);
       svg.setAttribute("height", topOffset + 7 * step);
       svg.innerHTML = "";
 
+      for (let d = 0; d < 7; d++) {
+        if (!DIAS_SEMANA[d]) continue;
+        const dayLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        dayLabel.setAttribute("x", 0);
+        dayLabel.setAttribute("y", topOffset + d * step + cell - 2);
+        dayLabel.setAttribute("font-size", "10");
+        dayLabel.setAttribute("fill", "#5c5966");
+        dayLabel.textContent = DIAS_SEMANA[d];
+        svg.appendChild(dayLabel);
+      }
+
       let lastMonth = -1;
+      let lastLabelWeek = -99;
       for (let w = 0; w < totalWeeks; w++) {
         const weekStart = new Date(start);
         weekStart.setDate(start.getDate() + w * 7);
         const m = weekStart.getMonth();
 
-        if (m !== lastMonth) {
+        if (m !== lastMonth && w - lastLabelWeek >= 3) {
           const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
-          label.setAttribute("x", w * step);
+          label.setAttribute("x", leftOffset + w * step);
           label.setAttribute("y", 12);
           label.setAttribute("font-size", "11");
           label.setAttribute("fill", "#5c5966");
           label.textContent = MESES[m];
           svg.appendChild(label);
           lastMonth = m;
+          lastLabelWeek = w;
         }
 
         for (let d = 0; d < 7; d++) {
@@ -378,7 +386,7 @@
           const pages = byDate.get(key) || 0;
 
           const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-          rect.setAttribute("x", w * step);
+          rect.setAttribute("x", leftOffset + w * step);
           rect.setAttribute("y", topOffset + d * step);
           rect.setAttribute("width", cell);
           rect.setAttribute("height", cell);
@@ -398,10 +406,8 @@
       scroller.scrollLeft = scroller.scrollWidth;
     }
 
-    // Data padrão de hoje no fuso local
     document.getElementById("input-data").value = toLocalDateKey(new Date());
 
-    // Listener em tempo real na coleção leituras
     const syncStatus = document.getElementById("sync-status");
     onSnapshot(
       collection(db, "leituras"),
@@ -416,26 +422,29 @@
       }
     );
 
-    // Autenticação
     const btnSalvar = document.getElementById("btn-salvar");
-    const authStatus = document.getElementById("auth-status");
+    const btnLogout = document.getElementById("btn-logout");
+    const authForm = document.getElementById("authLoginForm");
+    const authStatus = document.getElementById("authStatus");
     const formStatus = document.getElementById("form-status");
 
     onAuthStateChanged(auth, (user) => {
       btnSalvar.disabled = !user;
+      authForm.hidden = Boolean(user);
+      btnLogout.hidden = !user;
       if (user) {
         authStatus.textContent = `Autenticado como ${user.email}`;
         formStatus.textContent = "Pronto para salvar no Firestore.";
       } else {
-        authStatus.textContent = "Desconectado (modo leitura).";
-        formStatus.textContent = "Faça login ao lado para editar.";
+        authStatus.textContent = "Modo leitura · Faça login para registrar.";
+        formStatus.textContent = "Faça login";
       }
     });
 
-    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+    authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
       try {
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
@@ -443,9 +452,8 @@
       }
     });
 
-    document.getElementById("btn-logout").addEventListener("click", () => signOut(auth));
+    btnLogout.addEventListener("click", () => signOut(auth));
 
-    // Salvar registro diário (usa a data como ID do documento para somar/atualizar por dia)
     document.getElementById("leitura-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!auth.currentUser) return;
