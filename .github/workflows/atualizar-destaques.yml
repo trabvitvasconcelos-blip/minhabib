@@ -1,0 +1,23 @@
+name: Atualizar destaques no Firestore
+
+on:
+  schedule:
+    - cron: "0 11 * * *" # 08:00 BRT (11:00 UTC)
+  workflow_dispatch: {}
+
+jobs:
+  sync-home:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar Firebase Admin
+        run: npm install firebase-admin
+      - name: Rodar coletor e gravar em config/home
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          YT_PLAYLIST_ID: ${{ secrets.YT_PLAYLIST_ID }}
+          ISBN_DESTAQUE: ${{ secrets.ISBN_DESTAQUE }}
+        run: node scripts/sync-destaques.mjs
