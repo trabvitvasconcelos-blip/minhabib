@@ -498,6 +498,16 @@
       <p>Dias lidos, sequência e páginas registradas em tempo real.</p>
     </section>
 
+    <div class="auth-bar" aria-label="Sessão do editor">
+        <span id="authStatus">Modo leitura · Faça login para criar ou editar resenhas.</span>
+        <form id="authLoginForm" class="auth-form">
+          <input id="authEmail" type="email" placeholder="E-mail do editor" required />
+          <input id="authPassword" type="password" placeholder="Senha" required />
+          <button type="submit" class="mini-btn">Entrar</button>
+        </form>
+        <button id="btnLogout" type="button" class="mini-btn" hidden>Sair</button>
+      </div>
+
     <section class="card" aria-label="Heatmap de leitura">
       <div class="heatmap-summary">
         <div><strong id="stat-dias">0</strong><span>dias lidos</span></div>
@@ -543,25 +553,6 @@
           <button type="submit" id="btn-salvar" disabled>Salvar no Firestore</button>
         </form>
         <div class="status-msg" id="form-status">Faça login ao lado para editar.</div>
-      </div>
-
-      <div class="card">
-        <h2>Acesso de editor (Firebase Auth)</h2>
-        <form id="auth-form" class="form-row">
-          <label>
-            E-mail
-            <input type="email" id="auth-email" autocomplete="username" required />
-          </label>
-          <label>
-            Senha
-            <input type="password" id="auth-password" autocomplete="current-password" required />
-          </label>
-          <div class="btn-row">
-            <button type="submit" id="btn-login">Entrar</button>
-            <button type="button" class="secondary" id="btn-logout">Sair</button>
-          </div>
-        </form>
-        <div class="status-msg" id="auth-status">Desconectado (modo leitura).</div>
       </div>
     </section>
   </main>
