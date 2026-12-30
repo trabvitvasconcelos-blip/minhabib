@@ -1,4 +1,5 @@
-import admin from "firebase-admin";
+import { initializeApp, getApps, cert } from "firebase-admin/app";
+import { getFirestore, FieldValue } from "firebase-admin/firestore";
 
 const rawServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT;
 if (!rawServiceAccount) {
@@ -6,13 +7,14 @@ if (!rawServiceAccount) {
 }
 
 const serviceAccount = JSON.parse(rawServiceAccount);
-if (!admin.apps.length) {
-  admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount),
-  });
-}
 
-const db = admin.firestore();
+const app = getApps().length
+  ? getApps()[0]
+  : initializeApp({
+      credential: cert(serviceAccount),
+    });
+
+const db = getFirestore(app);
 
 function decodeXmlEntities(text = "") {
   return text
@@ -120,7 +122,7 @@ async function main() {
         surface: "#fbf9f5",
       },
       menu,
-      atualizadoEm: admin.firestore.FieldValue.serverTimestamp(),
+      atualizadoEm: FieldValue.serverTimestamp(),
     },
     { merge: true }
   );
